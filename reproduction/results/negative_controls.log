@@ -1,0 +1,3 @@
+stale: FATAL: tb/tb_independent.sv:21: stale/readback p=          1 a= 0 got=00000000 want=cafeabcd
+count: FATAL: tb/tb_independent.sv:22: invalidation p=          3 got=         1 expect=          3
+fixed: FATAL: tb/tb_independent.sv:36: arbiter wrap grant           2 got 1

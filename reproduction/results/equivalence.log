@@ -1,0 +1,12 @@
+PASS latency=1 scenario=baseline matches baseline scoreboards and counters
+PASS latency=1 scenario=+burst_sweep matches baseline scoreboards and counters
+PASS latency=1 scenario=+contention matches baseline scoreboards and counters
+PASS latency=1 scenario=+tag_trace matches baseline scoreboards and counters
+PASS latency=3 scenario=baseline matches baseline scoreboards and counters
+PASS latency=3 scenario=+burst_sweep matches baseline scoreboards and counters
+PASS latency=3 scenario=+contention matches baseline scoreboards and counters
+PASS latency=3 scenario=+tag_trace matches baseline scoreboards and counters
+PASS latency=6 scenario=baseline matches baseline scoreboards and counters
+PASS latency=6 scenario=+burst_sweep matches baseline scoreboards and counters
+PASS latency=6 scenario=+contention matches baseline scoreboards and counters
+PASS latency=6 scenario=+tag_trace matches baseline scoreboards and counters

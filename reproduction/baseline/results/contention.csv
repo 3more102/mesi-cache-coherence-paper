@@ -1,0 +1,7 @@
+bus_cycles,y,requests,window_cycles,ownership,invalidations,writebacks,busy_cycles,total_wait,total_service,peak_wait,peak_offer_to_response,dual_offer_cycles
+1,1,32,64,32,32,0,32,62,32,2,3,31
+1,2,32,32,0,0,0,0,31,0,1,1,31
+3,1,32,128,32,32,0,96,124,96,4,7,31
+3,2,32,32,0,0,0,0,31,0,1,1,31
+6,1,32,224,32,32,0,192,217,192,7,13,31
+6,2,32,32,0,0,0,0,31,0,1,1,31

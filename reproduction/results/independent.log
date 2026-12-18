@@ -1,0 +1,3 @@
+PASS latency=          1 operations=       1341
+PASS latency=          3 operations=       1341
+PASS latency=          6 operations=       1341

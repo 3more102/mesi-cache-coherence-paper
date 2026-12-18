@@ -1,0 +1,3 @@
+bus_cycles,y,requests,window_cycles,ownership,invalidations,writebacks,busy_cycles,total_wait,total_service,peak_wait,peak_offer_to_response,dual_offer_cycles
+FATAL: tb/tb_mesi_pair.sv:144: contention order
+       Time: 128000  Scope: tb_mesi_pair.contended

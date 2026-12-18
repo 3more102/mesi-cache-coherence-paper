@@ -1,0 +1,4 @@
+bus_cycles,mode,requests,window_cycles,tag_hits,tag_misses,shared_write_hits,local_completions,ownership,invalidations,busy_cycles
+3,0,32,32,32,0,0,32,0,0,0
+FATAL: tb/tb_mesi_pair.sv:20: exclusive ownership invariant
+       Time: 717000  Scope: tb_mesi_pair.monitor_sample
