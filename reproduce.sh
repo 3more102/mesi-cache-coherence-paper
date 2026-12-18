@@ -16,3 +16,5 @@ check run_independent.sh results/independent.log
 check run_negative_controls.sh results/negative_controls.log
 check run_pure_false_sharing.sh results/pure_false_sharing.csv
 check run_independent_wide.sh results/wide_independent.log
+
+python3 pacing/run.py

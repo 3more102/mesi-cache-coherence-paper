@@ -14,3 +14,11 @@ Private working repository for the paper and its simulation artifacts.
 Run `bash reproduce.sh` from the repository root with Bash, Icarus Verilog 12.0, and standard Unix utilities. The script compares all ten experiment groups with their reference output. Run `(cd reproduction && sha256sum -c SHA256SUMS)` to verify the bundled artifacts.
 
 In the matched scenario with four active interfaces and three-cycle bus service, 64 writes to distinct words took 256 cycles on one cache line and 64 cycles on separate lines. These are simulation results for blocking testbench ports, not measurements of a multicore processor or hardware.
+
+## Follow-up: paced arrivals
+
+The [paced-write supplement](reproduction/pacing/README.md) adds a 60-condition
+RTL sweep that separates source queueing, arbitration, and service delay.
+It includes the [measured CSV](reproduction/pacing/paced_writes.csv), a
+[figure](reproduction/pacing/figure.svg), and an independent queue-model
+check. The original PDF and results have not been overwritten.
