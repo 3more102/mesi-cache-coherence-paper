@@ -2,7 +2,9 @@
 
 Private working repository for the paper and its simulation artifacts.
 
+- [Final paper (PDF)](paper/MESI_Cache_Coherence_Final.pdf)
 - [Reviewed paper (PDF)](paper/MESI_Cache_Coherence_Reviewed.pdf)
+- Jittered arrival experiment: run `python3 reproduction/pacing/run_jitter.py` from the repository root; see [results CSV](reproduction/pacing/jittered_writes.csv).
 - [Editable manuscript (Google Docs)](https://docs.google.com/document/d/1V0sw759i1yqsEA78TuSz8c5Tzapm_TBWOLne44PsJV8/edit), with separate existing access permissions
 - [Reproduction instructions](reproduction/README.md)
 - [SystemVerilog RTL and testbenches](reproduction/rtl), plus the [original two-interface baseline](reproduction/baseline)
