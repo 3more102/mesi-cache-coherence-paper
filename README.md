@@ -33,3 +33,12 @@ contention probe from a real RTL reset. Run
 `bash reproduce_exhaustive.sh` to regenerate vectors, compare an independent
 concrete cache-data model, and replay six Icarus configurations.
 This is representative-history finite coverage, not formal RTL equivalence.
+
+## Sustained traffic and cycle accounting
+
+The [external cycle ledger](reproduction/CYCLE_LEDGER.md) compares an
+analytically predicted saturated dirty-conflict workload with actual
+native cycle traces, then verifies long asymmetric contention, wait bounds,
+response/service timing, reset cancellations and event conservation.
+Run `bash reproduce_cycle_ledger.sh`; original paper results and RTL are
+unchanged. This is synthetic simulation evidence, not processor timing.

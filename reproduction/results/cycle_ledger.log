@@ -1,0 +1,83 @@
+CAPTURE ports=2 words=2 latency=1 bursts=32 random_cycles=5000 seed=1 cycles=5390 live_resets=13
+PASS ports=2 words=2 latency=1 cycles=5390 accepts=2521 completes=2508 canceled=13 canceled_offers=13 live_resets=13 max_wait=3 bound=5 max_intervening=1 saturated_cycles=192 saturated_transactions=64 interval=3 inv_events=223 inv_copies=223 writeback=924 hits=469
+DIGEST 2-2-1-1 raw=0bba0ca42742f53e068370982412424a28651d594c95fd37e19b004683938b5e ledger=469442ffc2c613e682621de80adb78f8ece56b8e1bb558f088352c64ac3be901
+CAPTURE ports=2 words=2 latency=1 bursts=32 random_cycles=5000 seed=173 cycles=5391 live_resets=13
+PASS ports=2 words=2 latency=1 cycles=5391 accepts=2478 completes=2465 canceled=13 canceled_offers=13 live_resets=13 max_wait=3 bound=5 max_intervening=1 saturated_cycles=192 saturated_transactions=64 interval=3 inv_events=233 inv_copies=233 writeback=947 hits=414
+DIGEST 2-2-1-173 raw=f7f32ada38b9bd4c2a017c14528285fd829bc65d50329033dceb9ed2797a930e ledger=e9b5e4a930ba9de8d9b64ae66cd99edcf6e89ce5b07c192fdc169bf2f8fd9b97
+CAPTURE ports=2 words=2 latency=3 bursts=32 random_cycles=5000 seed=1 cycles=5791 live_resets=13
+PASS ports=2 words=2 latency=3 cycles=5791 accepts=1341 completes=1328 canceled=13 canceled_offers=13 live_resets=13 max_wait=7 bound=13 max_intervening=1 saturated_cycles=448 saturated_transactions=64 interval=7 inv_events=111 inv_copies=111 writeback=457 hits=257
+DIGEST 2-2-3-1 raw=59c2eb5e4264505feaacac6244b55847571669507581d764a864bde2ffc47e80 ledger=a90e96204ff9179361efe4ad52b5e683d9f845c8eb4967b7019aaa49d235054d
+CAPTURE ports=2 words=2 latency=3 bursts=32 random_cycles=5000 seed=173 cycles=5799 live_resets=13
+PASS ports=2 words=2 latency=3 cycles=5799 accepts=1321 completes=1308 canceled=13 canceled_offers=13 live_resets=13 max_wait=7 bound=13 max_intervening=1 saturated_cycles=448 saturated_transactions=64 interval=7 inv_events=105 inv_copies=105 writeback=471 hits=250
+DIGEST 2-2-3-173 raw=067387292f7a09ae3b09e2a0ad71cbace4c91e2a6642ff0478a72a73d0b8b1e7 ledger=faa4cbbdffcb164e9da85d4887d2a3846cffb118f7ef6eabbeea38b95db86bc8
+CAPTURE ports=2 words=2 latency=6 bursts=32 random_cycles=5000 seed=1 cycles=6388 live_resets=13
+PASS ports=2 words=2 latency=6 cycles=6388 accepts=831 completes=818 canceled=13 canceled_offers=13 live_resets=13 max_wait=13 bound=25 max_intervening=1 saturated_cycles=832 saturated_transactions=64 interval=13 inv_events=44 inv_copies=44 writeback=282 hits=160
+DIGEST 2-2-6-1 raw=981a59d481709193c894f0c52e04a53ac29c52812714d6f35624284d32fbc80d ledger=a8c08729654cfb86e553a931648030f29295c3422074240286a6dacb6c633250
+CAPTURE ports=2 words=2 latency=6 bursts=32 random_cycles=5000 seed=173 cycles=6368 live_resets=13
+PASS ports=2 words=2 latency=6 cycles=6368 accepts=829 completes=816 canceled=13 canceled_offers=13 live_resets=13 max_wait=13 bound=25 max_intervening=1 saturated_cycles=832 saturated_transactions=64 interval=13 inv_events=57 inv_copies=57 writeback=282 hits=160
+DIGEST 2-2-6-173 raw=d100344bba1a5e869de0ed9f06c7445247ec057185c160c30ddd7d0bec6266f3 ledger=35da1a23095e74132ac96caf8908bb89a1d4ce28beb4d4f8de016873c550dff8
+CAPTURE ports=2 words=4 latency=1 bursts=32 random_cycles=5000 seed=1 cycles=5356 live_resets=13
+PASS ports=2 words=4 latency=1 cycles=5356 accepts=2657 completes=2644 canceled=13 canceled_offers=13 live_resets=13 max_wait=3 bound=5 max_intervening=1 saturated_cycles=192 saturated_transactions=64 interval=3 inv_events=347 inv_copies=347 writeback=897 hits=684
+DIGEST 2-4-1-1 raw=9f59e7bf72590d254b0efe2b54e5d3dc932685d29893e3954a13d850ec2c43ce ledger=671f2a41172337aa1c3231495057dd4a22c1dd87b690962aed394e52687da3d3
+CAPTURE ports=2 words=4 latency=1 bursts=32 random_cycles=5000 seed=173 cycles=5362 live_resets=13
+PASS ports=2 words=4 latency=1 cycles=5362 accepts=2633 completes=2620 canceled=13 canceled_offers=13 live_resets=13 max_wait=3 bound=5 max_intervening=1 saturated_cycles=192 saturated_transactions=64 interval=3 inv_events=358 inv_copies=358 writeback=893 hits=623
+DIGEST 2-4-1-173 raw=20aced78508bf727bb393293f41fb57b4cc1ba2f7e2042ed5af4195cb70956fe ledger=f190ea614faf26520e7cc2d4ca8f0bde0651d595ec42565be3ab1b81e2b341e2
+CAPTURE ports=2 words=4 latency=3 bursts=32 random_cycles=5000 seed=1 cycles=5693 live_resets=13
+PASS ports=2 words=4 latency=3 cycles=5693 accepts=1428 completes=1415 canceled=13 canceled_offers=13 live_resets=13 max_wait=7 bound=13 max_intervening=1 saturated_cycles=448 saturated_transactions=64 interval=7 inv_events=192 inv_copies=192 writeback=443 hits=367
+DIGEST 2-4-3-1 raw=4c49ada81c17b367fa6c51900b73240c37228da648ce5aded2536965f4af25a1 ledger=f66ef57a84442c92d4bd1e54407033a97392656e728ebe643bcd666d42fa437d
+CAPTURE ports=2 words=4 latency=3 bursts=32 random_cycles=5000 seed=173 cycles=5686 live_resets=13
+PASS ports=2 words=4 latency=3 cycles=5686 accepts=1424 completes=1411 canceled=13 canceled_offers=13 live_resets=13 max_wait=7 bound=13 max_intervening=1 saturated_cycles=448 saturated_transactions=64 interval=7 inv_events=169 inv_copies=169 writeback=466 hits=377
+DIGEST 2-4-3-173 raw=13ef3170032973c781f93fadec5ece09f5ba4cd131208e641f7bf33e0c3e6589 ledger=d43e164091fca1206ec341829f48083e2d563952c9524d886a48fe774f6e44b3
+CAPTURE ports=2 words=4 latency=6 bursts=32 random_cycles=5000 seed=1 cycles=6181 live_resets=13
+PASS ports=2 words=4 latency=6 cycles=6181 accepts=897 completes=884 canceled=13 canceled_offers=13 live_resets=13 max_wait=13 bound=25 max_intervening=1 saturated_cycles=832 saturated_transactions=64 interval=13 inv_events=90 inv_copies=90 writeback=271 hits=245
+DIGEST 2-4-6-1 raw=55e1a25dc0a3d5e545ad9c2c265fb16cb1386d75b8d4018fca11c2822f45f129 ledger=d749a203667f123cda706ee2d0bbc2b41a6979c7cca406f0bec2919ae85abfcc
+CAPTURE ports=2 words=4 latency=6 bursts=32 random_cycles=5000 seed=173 cycles=6170 live_resets=13
+PASS ports=2 words=4 latency=6 cycles=6170 accepts=889 completes=876 canceled=13 canceled_offers=13 live_resets=13 max_wait=13 bound=25 max_intervening=1 saturated_cycles=832 saturated_transactions=64 interval=13 inv_events=87 inv_copies=87 writeback=274 hits=235
+DIGEST 2-4-6-173 raw=6d62a9e07a879bcc57b49e443450bb0e49c5106746cbe7910836665c2ea94dff ledger=4ea0aad92b3cefd00235a6a16f804a03b67cdda459d3f1c816e1e42f72d8e7c0
+CAPTURE ports=4 words=2 latency=1 bursts=32 random_cycles=5000 seed=1 cycles=5792 live_resets=13
+PASS ports=4 words=2 latency=1 cycles=5792 accepts=2734 completes=2721 canceled=13 canceled_offers=25 live_resets=13 max_wait=9 bound=11 max_intervening=3 saturated_cycles=384 saturated_transactions=128 interval=3 inv_events=457 inv_copies=529 writeback=911 hits=377
+DIGEST 4-2-1-1 raw=454bfac6e4ee415e490597a47eebc0621058abab6404da044a1f940fa54da7f6 ledger=b11bc5850f2ebc0bdaf4edc94fa7521faf708603aea0d7e8e4c28046a59603da
+CAPTURE ports=4 words=2 latency=1 bursts=32 random_cycles=5000 seed=173 cycles=5786 live_resets=13
+PASS ports=4 words=2 latency=1 cycles=5786 accepts=2740 completes=2727 canceled=13 canceled_offers=23 live_resets=13 max_wait=9 bound=11 max_intervening=3 saturated_cycles=384 saturated_transactions=128 interval=3 inv_events=455 inv_copies=538 writeback=911 hits=399
+DIGEST 4-2-1-173 raw=574eb8726fcf707ee29755f231f087bbe4e77bb9a7b32bc93a0fa9fa7038cf13 ledger=bedd72db1761715c2ccd889062d81240aa0777a5e96802f1ee1604a72c5315c8
+CAPTURE ports=4 words=2 latency=3 bursts=32 random_cycles=5000 seed=1 cycles=6574 live_resets=13
+PASS ports=4 words=2 latency=3 cycles=6574 accepts=1522 completes=1509 canceled=13 canceled_offers=28 live_resets=13 max_wait=21 bound=27 max_intervening=3 saturated_cycles=896 saturated_transactions=128 interval=7 inv_events=210 inv_copies=256 writeback=489 hits=219
+DIGEST 4-2-3-1 raw=33dbe1cb653956e3b49a763b2007f1a8dc550ed563f945a5be63148bff163337 ledger=311e48e78027b5faf205604eb682306a7d5e5b1d43f150c651de814c2f88ffcc
+CAPTURE ports=4 words=2 latency=3 bursts=32 random_cycles=5000 seed=173 cycles=6577 live_resets=13
+PASS ports=4 words=2 latency=3 cycles=6577 accepts=1544 completes=1531 canceled=13 canceled_offers=31 live_resets=13 max_wait=21 bound=27 max_intervening=3 saturated_cycles=896 saturated_transactions=128 interval=7 inv_events=212 inv_copies=264 writeback=491 hits=249
+DIGEST 4-2-3-173 raw=ecb82bdedc6dc8038a6c3c8c0bc1bf9e42b6f77d036842556b3cf0f459b2ea88 ledger=067b39ac13d7d77a16198c565bff53a02616bf72356f7545957f7adddb218d67
+CAPTURE ports=4 words=2 latency=6 bursts=32 random_cycles=5000 seed=1 cycles=7746 live_resets=13
+PASS ports=4 words=2 latency=6 cycles=7746 accepts=1042 completes=1029 canceled=13 canceled_offers=37 live_resets=13 max_wait=39 bound=51 max_intervening=3 saturated_cycles=1664 saturated_transactions=128 interval=13 inv_events=106 inv_copies=123 writeback=318 hits=180
+DIGEST 4-2-6-1 raw=f2a239246697e433ef9e09a44932bdb75c359c803a1cae9a7be31522d8df9de4 ledger=64496a416fda713ac4ef9573f1882cb0a372fb8297853991a53eee37638ce64f
+CAPTURE ports=4 words=2 latency=6 bursts=32 random_cycles=5000 seed=173 cycles=7764 live_resets=13
+PASS ports=4 words=2 latency=6 cycles=7764 accepts=1052 completes=1039 canceled=13 canceled_offers=32 live_resets=13 max_wait=39 bound=51 max_intervening=3 saturated_cycles=1664 saturated_transactions=128 interval=13 inv_events=127 inv_copies=154 writeback=312 hits=187
+DIGEST 4-2-6-173 raw=9e4dffd1ac16805d3985d37c05b68a4d15e629f1bc49e520f0f7fcaa00c81336 ledger=e91ce30ebb4b6fad3b6a840742677fce040ee5ffa6f006d919c1f4f67b2d8af1
+CAPTURE ports=4 words=4 latency=1 bursts=32 random_cycles=5000 seed=1 cycles=5716 live_resets=13
+PASS ports=4 words=4 latency=1 cycles=5716 accepts=2866 completes=2853 canceled=13 canceled_offers=28 live_resets=13 max_wait=9 bound=11 max_intervening=3 saturated_cycles=384 saturated_transactions=128 interval=3 inv_events=647 inv_copies=780 writeback=893 hits=579
+DIGEST 4-4-1-1 raw=ab1271d9d7270cb6791029c8b63317e4a3ab807c3048cb130db036d0541f7fc1 ledger=437c5ec53b24eeb54f0f1f5b60e66d9e6264fb25e0002daad249f1f9ccd189a2
+CAPTURE ports=4 words=4 latency=1 bursts=32 random_cycles=5000 seed=173 cycles=5720 live_resets=13
+PASS ports=4 words=4 latency=1 cycles=5720 accepts=2875 completes=2862 canceled=13 canceled_offers=21 live_resets=13 max_wait=9 bound=11 max_intervening=3 saturated_cycles=384 saturated_transactions=128 interval=3 inv_events=638 inv_copies=759 writeback=852 hits=579
+DIGEST 4-4-1-173 raw=e785a45e926d13450e99003469bf6c215d3e5c9cf787e9aba976e88940dfa5fa ledger=c5cbd63072edd576232c3bbd64f015a6b293b1a914f3a36ff7c4c069d45c7319
+CAPTURE ports=4 words=4 latency=3 bursts=32 random_cycles=5000 seed=1 cycles=6385 live_resets=13
+PASS ports=4 words=4 latency=3 cycles=6385 accepts=1603 completes=1590 canceled=13 canceled_offers=32 live_resets=13 max_wait=21 bound=27 max_intervening=3 saturated_cycles=896 saturated_transactions=128 interval=7 inv_events=311 inv_copies=383 writeback=478 hits=339
+DIGEST 4-4-3-1 raw=b70cc57de72f9fa6c6ac3a60bccbc5e9bffeaed0b6a79ed629e3c92852cd9917 ledger=4069942ad384ab743feded8288ee94be7f4865b345ed02e539994d8d0487871c
+CAPTURE ports=4 words=4 latency=3 bursts=32 random_cycles=5000 seed=173 cycles=6377 live_resets=13
+PASS ports=4 words=4 latency=3 cycles=6377 accepts=1607 completes=1594 canceled=13 canceled_offers=31 live_resets=13 max_wait=21 bound=27 max_intervening=3 saturated_cycles=896 saturated_transactions=128 interval=7 inv_events=304 inv_copies=360 writeback=506 hits=355
+DIGEST 4-4-3-173 raw=68c3ebf3afdec8d3bf08bbbae94104f5ed05c93843ecb1ac9c5d421de55ccf19 ledger=3acd4315a693ade8a6db73f6fe4772968b077d0b4915dc50f5b8055d0c798690
+CAPTURE ports=4 words=4 latency=6 bursts=32 random_cycles=5000 seed=1 cycles=7359 live_resets=13
+PASS ports=4 words=4 latency=6 cycles=7359 accepts=1100 completes=1087 canceled=13 canceled_offers=33 live_resets=13 max_wait=39 bound=51 max_intervening=3 saturated_cycles=1664 saturated_transactions=128 interval=13 inv_events=173 inv_copies=210 writeback=314 hits=276
+DIGEST 4-4-6-1 raw=5fc88d99d2d01d843c3c6c4b6f70a8a0abd323e7366d4abfe89f231fa3ccc9a3 ledger=fb91d46fcedd8544db14f7ed99bdbb65523d28cb33c582f7c27fc5752be83d5a
+CAPTURE ports=4 words=4 latency=6 bursts=32 random_cycles=5000 seed=173 cycles=7374 live_resets=13
+PASS ports=4 words=4 latency=6 cycles=7374 accepts=1084 completes=1071 canceled=13 canceled_offers=36 live_resets=13 max_wait=39 bound=51 max_intervening=3 saturated_cycles=1664 saturated_transactions=128 interval=13 inv_events=172 inv_copies=215 writeback=319 hits=273
+DIGEST 4-4-6-173 raw=7773b06d563662c9c22e6d45bebb32baae9e36cef5f34071767072e762c4307e ledger=095cc4aef4ba2fe8f70f32cc0b5b7a30ffd743925364d363872b838b5c805b5c
+PASS trace-missing-cycle: REJECT(non-contiguous cycle)
+PASS trace-duplicate-grant: REJECT(round-robin grant)
+PASS trace-changed-held-data: REJECT(unstable waiting offer)
+PASS trace-wrong-busy: REJECT(post-edge busy)
+PASS trace-missing-writeback: REJECT(dirty-eviction interval)
+PASS trace-response-corruption: REJECT(architectural response data)
+PASS trace-unknown-value: REJECT(unknown trace field)
+PASS native-fixed-priority: REJECT(round-robin grant)
+PASS native-extra-bus-service-cycle: REJECT(unexpected service interval)
+PASS native-ownership-event-suppressed: REJECT(ownership accounting mismatch)
+SUMMARY sha256=f2999b5fed3725f22b8da7a794f01296bbab65f1397b27265f2c0239873116fe
