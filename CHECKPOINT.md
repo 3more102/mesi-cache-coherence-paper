@@ -55,6 +55,9 @@ All default to 0, which reproduces V1.
   source provenance are in `results/sweep-v1-recovery.md`.
 - `checkpoint/raw/sweep-superseded-pre-ride.csv` predates riding. Do not cite it.
 - `results/fpga-ecp5-v1-PARTIAL.csv` (superseded by complete results) is superseded by the complete `results/fpga-ecp5-v1.csv`.
+- Full-text related-work verification is blocked in this environment:
+  `webSearch` and `webFetch` returned HTTP 402, and browser-based PDF reading
+  could not be started. No new source-backed novelty claim was added.
 - V2's earlier random data-fault test caught 33 of 35 mutations. The current
   combined suite rejects 35/35: directed session tests catch both prior
   survivors in RAM=0 and RAM=1 modes. The old-owner mutant violates the
@@ -226,7 +229,8 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    Archive its reports only after the process exits and results are checked.
 3. Record grant-time rider-batch sizes and bank waiting time before fitting
    the analytical model. Complete the full-text related-work review before
-   making any priority claim; continue manuscript edits as evidence supports.
+   making any priority claim; the latest review attempt is blocked as noted
+   above. Continue manuscript edits as evidence supports.
 4. Keep V3 ideas isolated until the V2 design and evidence are frozen.
 
 `checkpoint/scripts/` holds the one-off scripts from `/tmp`. They contain
