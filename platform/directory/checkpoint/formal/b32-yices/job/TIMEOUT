@@ -1,0 +1,4 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:56:41 (3401)
+Elapsed process time [H:MM:SS (secs)]: 0:00:33 (33)
+engine_0 (smtbmc --unroll yices) returned pass for basecase
+engine_0 did not produce any traces

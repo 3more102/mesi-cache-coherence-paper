@@ -85,6 +85,12 @@ session 128/24 4,613. Worst pilot loss against riding: about 3%.
   `checkpoint/proto-directory-snapshot-20270101/`; `SHA256SUMS` verifies the
   copy. Only disposable `__pycache__` and `.pyc` files were excluded. This is
   a WIP snapshot, not a replacement for the canonical V1 or V2 trees.
+- The original `/tmp/b32` Yices attempt's generated design, SBY job and text
+  metadata are archived under `checkpoint/formal/b32-yices/`; the 300 KB
+  `status.sqlite` tool database was omitted because it is not a solver
+  checkpoint. The requested `/tmp/fm2.err`, `/tmp/layout.err`, and
+  `/tmp/fpga.err` logs were hash-checked against their archived copies in
+  `checkpoint/logs/` and already match.
 
 An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
 (`checkpoint/logs/fm2_v1.err`).
