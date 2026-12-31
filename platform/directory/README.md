@@ -1,9 +1,9 @@
 # Banked directory MESI with concurrent misses
 
 > **Work in progress.** All evidence is being regenerated on RTL revision
-> `4e8c70c`. Archived so far: `mutants.txt` (complete) and
-> `formal/outcomes.txt` (partial). The simulation matrix, the sweep and the
-> physical results are not archived yet. `results/pilot_*.txt` are pilots on
+> `4e8c70c`. Archived so far: `verify.txt` and `mutants.txt` (complete) and
+> `formal/outcomes.txt` (partial). The sweep and the physical results are not
+> archived yet. `results/pilot_*.txt` are pilots on
 > earlier revisions with one seed, not measurements to cite.
 
 Everything else in this repository serves one bus transaction at a time and,
@@ -53,7 +53,7 @@ from issue to fill. A request waits at its L1 until its bank takes it.
 |---|---|
 | Dirty eviction | The line moves to a victim buffer, which still answers probes while the PUTM travels |
 | PUTM overtaken by another request | A probe takes the buffered data. Home finds a different owner and ignores the stale PUTM |
-| Upgrade loses a race | The probe invalidates the S copy. The grant always carries data, so the store completes |
+| Upgrade | Gives up its S copy when issued. The grant always carries data, so a lost race needs no special case |
 | Clean eviction | Silent. Sharer information is a superset. An owner that lost its E copy can request the line again |
 | Grant racing a later probe | The bank stays closed until the requester acknowledges the fill |
 | Probe racing core hits | One wins each cycle. Neither loses two contested cycles in a row |

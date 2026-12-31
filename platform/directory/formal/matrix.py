@@ -37,8 +37,11 @@ LARGE_FAULTS = [("skip-first-sharer-probe", 16, 10), ("rider-store-lost", 16, 12
 jobs = [(f"prove{i:02d}", f"--mode prove --depth 2 {x}")
         for i, x in enumerate(PROVE + ([] if a.quick else PROVE_MORE))]
 jobs.append(("cover", f"--mode cover --depth 20 {SMALL}"))
+jobs.append(("cover-riders", f"--mode cover --depth 20 --PORTS 4 {SMALL}"))
 jobs.append(("cover-banks", f"--mode cover --depth 20 --BANKS 2 --SETS 2 --LINE_WORDS 1 --AW 2 --DW 1"))
-jobs += [(m, f"--mode bmc --depth 18 --mutant {m} {SMALL}") for m in MUTATIONS]
+# With two cores a store waits for one reply, so this fault needs four.
+jobs += [(m, f"--mode bmc --depth 18 --mutant {m} {SMALL}"
+          + (" --PORTS 4" if m == "close-on-first-reply" else "")) for m in MUTATIONS]
 jobs += [(m, f"--mode bmc --depth 18 --mutant {m} --HOLD 3 {SMALL}"
           + (" --PORTS 4" if m == "open-rider-set" else "")) for m in PROGRESS_MUTATIONS]
 if not a.quick:

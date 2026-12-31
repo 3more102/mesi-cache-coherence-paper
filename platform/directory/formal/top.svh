@@ -121,7 +121,7 @@ always @(posedge clk) if(f_started) begin
   cover(h_get && h_kind==1 && h_sup && f_golden!=0);                        // dirty forward to writer
   if(RIDE%2==1) begin
     cover(|(ev_ride & f_commit) && h_sup);                                  // store rides on a dirty forward
-    cover(|(ev_ride & f_load) && h_closed && f_golden!=0);                   // load rides after a store rider
+    if(PORTS>2) cover(|(ev_ride & f_load) && h_closed && f_golden!=0);       // load rides after an earlier rider
   end
   if(RIDE/2==1) cover(h_get && h_kind==0 && h_closed && f_golden!=0);         // reader rides, E becomes S
   if(BANKS>1) cover(&bank_busy && fb_fsm[2:0]==5 && fb_fsm[5:3]==5);          // concurrent grants

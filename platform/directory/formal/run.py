@@ -2,6 +2,7 @@
 """Instrument disposable copies of the directory RTL and run one SBY job."""
 import argparse
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -108,8 +109,7 @@ with (out / "sby.log").open("w") as log:
 text = (out / "sby.log").read_text()
 label = f"{a.solver} {a.mode} depth={a.depth} mutant={a.mutant} {params.replace('-set ', '')}"
 if a.mode == "cover":
-    reached = {line.split(" at ")[1].split()[0] for line in text.splitlines()
-               if "eached cover statement" in line}
+    reached = set(re.findall(r"Reached cover statement in step \d+ at .*?: (\S+)", text))
     label += f" covers={len(reached)}"
 if a.mutant != "none":
     hit = [line.split("design.sv:")[-1].split(".")[0] for line in text.splitlines()
