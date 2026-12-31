@@ -38,3 +38,33 @@ jobs:
         with:
           name: platform-review-${{ github.sha }}
           path: review-logs/
+  adaptive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: disabled, enable: 0, mutant: none, depth: 16}
+          - {name: enabled, enable: 1, mutant: none, depth: 24}
+          - {name: corrupt, enable: 1, mutant: corrupt-copy, depth: 80}
+          - {name: skip, enable: 1, mutant: skip-copy, depth: 80}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install formal dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y yosys z3 python3
+          git clone --depth 1 https://github.com/YosysHQ/sby.git /tmp/sby
+          sudo make -C /tmp/sby install
+          mkdir -p adaptive-logs
+          { git rev-parse HEAD; git -C /tmp/sby rev-parse HEAD; yosys -V; z3 --version; } > adaptive-logs/versions.txt
+      - name: Execute adaptive check
+        run: |
+          set -o pipefail
+          timeout 900 python3 platform/formal/run_adaptive.py --enable ${{ matrix.enable }} --mutant ${{ matrix.mutant }} --depth ${{ matrix.depth }} --out adaptive-logs/job 2>&1 | tee adaptive-logs/run.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-${{ matrix.name }}-${{ github.sha }}
+          path: adaptive-logs/
