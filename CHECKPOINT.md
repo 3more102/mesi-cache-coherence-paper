@@ -80,6 +80,12 @@ session 128/24 4,613. Worst pilot loss against riding: about 3%.
 | ECP5 routing of V1 | All 16 design configurations completed, 3 seeds each. See `platform/directory/results/fpga-ecp5-v1.csv`; exact compressed route logs and synthesis logs are in `checkpoint/fpga-ecp5/`. No configuration inferred BRAM. |
 | 32-core response bound | Yices passed the base case but timed out during induction after 56:41; ABC-PDR on a minimal geometry timed out at 300 s after frame 9. Neither produced a counterexample. See `checkpoint/formal/b32.log` and `checkpoint/formal/b32-abcpdr/`. |
 
+- The separate `/proto/directory` working tree was not a Git checkout. Its 39
+  source, report and data files were byte-compared and archived under
+  `checkpoint/proto-directory-snapshot-20270101/`; `SHA256SUMS` verifies the
+  copy. Only disposable `__pycache__` and `.pyc` files were excluded. This is
+  a WIP snapshot, not a replacement for the canonical V1 or V2 trees.
+
 An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
 (`checkpoint/logs/fm2_v1.err`).
 
