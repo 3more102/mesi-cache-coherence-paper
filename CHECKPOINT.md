@@ -222,7 +222,10 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    routes finished with -187.1 ps and -576.6 ps setup slack, respectively;
    both are archived under `checkpoint/layout-v2-core-only-p8p16/`. The latter
    changes both `RIDE` and session settings, so it is not a session-only
-   ablation. P16 baseline/session are still running or queued. Do not duplicate.
+   ablation. The P8 baseline critical path maps from bank 2's `left[1]` to
+   bank 3's `mem[3][1]`; the RIDE/session path maps from core 1's
+   `out_left[1]` to `req_ready[1]`. Intermediate mapped logic is still generic.
+   P16 baseline/session are still running or queued. Do not duplicate.
    Summary output is `/tmp/v2-layout-core-p8p16.csv`, per-design
    logs/artifacts are under `/tmp/v2-layout-core-p8p16/`, and stderr is
    `/tmp/v2-layout-core-p8p16.stderr`. Command:

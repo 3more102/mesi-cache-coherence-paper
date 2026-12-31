@@ -23,11 +23,12 @@ batch.
 | Vectorless dynamic power | 21.4584 mW |
 | Vectorless leakage power | 0.5583 mW |
 
-The setup-critical path is register-to-register (`_25403_` to `_26583_` in
-the mapped netlist) and traverses a multi-stage logic path. The current
-post-route report does not map those synthesized cell names back to RTL.
-This route misses the 1.2 ns target by 187.1 ps. Power is vectorless under the
-flow's fixed 10% activity assumption; this is not signoff.
+The setup-critical path is register-to-register: `_25403_` maps to
+`g_bank[2].bank.left[1]` and `_26583_` maps to
+`g_bank[3].bank.mem[3][1]`. The intermediate mapped cells are generic; full
+RTL-cone attribution remains open. This route misses the 1.2 ns target by
+187.1 ps. Power is vectorless under the flow's fixed 10% activity assumption;
+this is not signoff.
 
 `directory_p8/` preserves the final DEF/SPEF, synthesis and route logs, empty
 router DRC report, and per-file hashes. Generated `net.v`, `final.v`, and
@@ -53,11 +54,13 @@ session-only ablation against the baseline because RIDE is also enabled.
 | Vectorless dynamic power | 23.5251 mW |
 | Vectorless leakage power | 0.6467 mW |
 
-The setup-critical path starts at mapped cell `_29560_` and ends at output
-`req_ready[1]`; source mapping is not complete. This route misses the target by
-576.6 ps. As with the baseline, vectorless power uses a fixed activity
-assumption and is not signoff. `directory_session_p8/` preserves final
-DEF/SPEF, synthesis and route logs, the empty DRC report, and its hash manifest.
+The setup-critical path starts at `_29560_`, which maps to
+`g_core[1].l1.out_left[1]`, and ends at output `req_ready[1]`. The intermediate
+mapped cells are generic; full RTL-cone attribution remains open. This route
+misses the target by 576.6 ps. As with the baseline, vectorless power uses a
+fixed activity assumption and is not signoff. `directory_session_p8/` preserves
+final DEF/SPEF, synthesis and route logs, the empty DRC report, and its hash
+manifest.
 
 ## Reproduction and frozen inputs
 
