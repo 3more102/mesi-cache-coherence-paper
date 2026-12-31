@@ -32,6 +32,10 @@ def points():
         for extra in (dict(ARCH=0, BANKS=1), dict(ARCH=1, BANKS=1), dict(BANKS=1), dict(BANKS=b),
                       dict(BANKS=b, ORDERED=1), dict(BANKS=b, RIDE=3)):
             yield dict(P=p, **extra), ALL, (0, 4)
+    # Riding on the faster directory, and with the hold, at every size.
+    for p in (2, 4, 8, 16, 32):
+        for extra in (dict(ORDERED=1, RIDE=3), dict(HOLD=32, GAP=2, RIDE=3)):
+            yield dict(P=p, BANKS=p // 2, **extra), ALL, (0, 4)
     # Ablation at 16 cores.
     for extra in (dict(), dict(RIDE=1), dict(RIDE=2), dict(RIDE=3), dict(HOLD=32, GAP=2), dict(HOLD=32),
                   dict(HOLD=32, GAP=2, RIDE=3), dict(ORDERED=1), dict(ORDERED=1, RIDE=3), dict(ARCH=1, BANKS=1)):

@@ -32,8 +32,8 @@ PROVE_MORE = [
     f"--PORTS 16 {TINY}", "--PORTS 16 --BANKS 2", f"--PORTS 16 --RIDE 0 {TINY}",
     f"--PORTS 32 {TINY}", f"--PORTS 32 --RIDE 0 {TINY}", f"--PORTS 32 --GRAIN 4 {TINY}"]
 # The same checks must still reject faults at the largest sizes.
-LARGE_FAULTS = [("skip-first-sharer-probe", 16, 10), ("rider-store-lost", 16, 12),
-                ("skip-first-sharer-probe", 32, 10), ("rider-store-lost", 32, 12)]
+LARGE_FAULTS = [("skip-first-sharer-probe", 16, 12), ("rider-store-lost", 16, 12),
+                ("skip-first-sharer-probe", 32, 12), ("rider-store-lost", 32, 12)]
 jobs = [(f"prove{i:02d}", f"--mode prove --depth 2 {x}")
         for i, x in enumerate(PROVE + ([] if a.quick else PROVE_MORE))]
 jobs.append(("cover", f"--mode cover --depth 20 {SMALL}"))

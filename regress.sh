@@ -15,6 +15,9 @@ bash platform/model/run.sh
 bash platform/rtl/protocol_semantics.sh
 bash platform/rtl/adaptive.sh | diff -u platform/rtl/adaptive.txt -
 echo "MATCH adaptive migration and reset controls"
+bash platform/directory/verify.sh | diff -u platform/directory/verify.txt -
+python3 platform/directory/mutants.py | diff -u platform/directory/mutants.txt -
+echo "MATCH 207 directory and parallel-snooper runs and 22 injected faults"
 if [[ ${FORMAL:-0} == 1 ]]; then
   python3 platform/formal/run.py
   (cd platform/formal/build && sha256sum -c ../evidence/generated.sha256)

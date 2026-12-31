@@ -22,6 +22,8 @@ banks overlap, plus a stronger snooping control to compare it with.
 | `sweep.py`, `analyze.py`, `results/` | Measurements, tables and figures |
 | `physical.py` | Nangate45 mapping, STA and iCE40 routing |
 | `layout.py`, `route.tcl`, `pdk.sha256` | Nangate45 place and route with OpenROAD |
+| `netlist_sim.py` | Runs routed netlists in the harness and compares them with the RTL |
+| `figures.py` | Schematic figures |
 
 ## Run
 
@@ -37,6 +39,8 @@ python3 platform/directory/physical.py --lib build/typ.lib --out build/dir-phys
 Tested with Icarus 12.0, Verilator 5.032, Yosys 0.52, SymbiYosys 0.52
 (1b36b27d), Yices 2.7.0, Z3 4.13.3, OpenSTA 2.0.17 and nextpnr-ice40 0.9. `physical.py`
 checks the same Liberty blob as [the earlier flow](../physical/README.md).
+
+![Structure](results/architecture.svg)
 
 ## Protocol
 
@@ -123,6 +127,8 @@ there:
    giving its core a copy. The original requester then gets the line in M.
 3. When the grant for a load is due, waiting loads get S copies in the same
    transaction. An E grant becomes S.
+
+![Timing](results/ride-timing.svg)
 
 The set of riders is fixed on the first grant cycle, so later arrivals cannot
 delay the requester. A rider's completion is its linearization point. There
