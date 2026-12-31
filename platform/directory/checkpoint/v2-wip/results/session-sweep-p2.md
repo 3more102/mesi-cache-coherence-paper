@@ -24,7 +24,7 @@ The padded control remained unchanged at a mean 5,068 cycles and 1.020
 cycles/request, with zero riders, for all session settings and both storage
 modes. Across all 30 matched configuration/seed pairs, every output field was
 identical between `RAM=0` and `RAM=1`. The ten `SESSION=0`, `RAM=0` rows also
-matched all V1 integer measurements exactly.
+matched all 14 V1 integer metrics exactly.
 
 The results show strong parameter sensitivity, not a general V2 win. Only P2,
 two synthetic workloads, and five seeds are covered. No session-enabled

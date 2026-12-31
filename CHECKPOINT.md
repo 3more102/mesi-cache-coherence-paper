@@ -1,4 +1,4 @@
-# Checkpoint, 2026-12-31
+# Checkpoint, 2027-01-01
 
 Branch `research/directory-coherence-20261231`, draft PR #2. `main` is untouched (44ccf75).
 
@@ -20,7 +20,16 @@ All default to 0, which reproduces V1.
 - V1 proofs: 69 of 69 jobs (`formal/outcomes.txt`), 2 to 32 cores at small fixed sizes.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
+- Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
+  analysis pushed in `cc70c9c` on the research branch. `main` remains
+  unchanged.
 - Locality-Aware baseline: 48 of 48 checks, 1,580 runs, `results/locality.csv`.
+- The existing Locality-Aware matrix was reused rather than rerun; its
+  validator confirms all 1,580 planned keys and 490 matched RIDE comparisons.
+  At PCT=4, RIDE's geometric-mean cycle ratio is 1.265× at P2, 1.398× at P4,
+  1.549× at P8, 1.704× at P16, and 1.874× at P32. P16 thresholds 2/4/8 yield
+  1.643×/1.704×/1.910×. See `results/locality-analysis.md`; this is only a
+  simplified simulation reimplementation, not the authors' code.
 - V1 Nangate45 layouts at 2, 4 and 8 cores: `results/layout-v1.csv`. No router violations. All 4- and 8-core designs miss the 1.2 ns target.
 - V1 mapped cells and iCE40: `results/physical.csv`.
 - V2 with sessions off matches all 207 V1 runs byte for byte.
@@ -69,7 +78,7 @@ session 128/24 4,613. Worst pilot loss against riding: about 3%.
 | Job | Last state |
 |---|---|
 | ECP5 routing of V1 | All 16 design configurations completed, 3 seeds each. See `platform/directory/results/fpga-ecp5-v1.csv`; exact compressed route logs and synthesis logs are in `checkpoint/fpga-ecp5/`. No configuration inferred BRAM. |
-| 32-core response bound | Yices passed the base case but timed out during induction after 56:41 wall clock; no proof or counterexample. See `checkpoint/formal/b32.log`. |
+| 32-core response bound | Yices passed the base case but timed out during induction after 56:41; ABC-PDR on a minimal geometry timed out at 300 s after frame 9. Neither produced a counterexample. See `checkpoint/formal/b32.log` and `checkpoint/formal/b32-abcpdr/`. |
 
 An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
 (`checkpoint/logs/fm2_v1.err`).
@@ -121,8 +130,12 @@ An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
   zero router violations. The session variant's critical path is from the
   bank line register to L1 `req_ready[1]`; the original V1 layout's limiting
   P4/P8 paths instead ended at `ev_dirty`, a measurement-only output. These
-  are one-corner comparative routes, not signoff. Reports are in
-  `checkpoint/layout-v2-core-only-p4/`.
+  are one-corner comparative routes, not signoff. A matched 45% requested
+  utilization sensitivity route worsened both periods: default 1.2439 ns
+  (-43.9 ps slack), session 1.2142 ns (-14.2 ps). The current worst paths
+  end at the home-bank `left` and `mem` registers. Logs, final DEF and SPEF
+  are in `checkpoint/layout-v2-core-only-p4/` and
+  `checkpoint/layout-v2-core-only-p4-util45/`.
 - The V1 manuscript now has a preliminary abstract, measured false-sharing
   cycle, latency and fairness tables, a scoped related-work section, two
   paired-seed SVG charts, and a V2 line-session protocol diagram. The
@@ -157,15 +170,16 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
 
 Next steps, in order:
 
-1. Push the completed V2 300-row matrix, reproducible analysis, and updated
-   checkpoint as a separate WIP increment. The V1 recovery and provenance
-   were pushed in commit `3ab3000`; both rounded/incomplete predecessors
-   remain preserved.
+1. Run the 1,240 missing keys in the 9,110-row extended sweep. `/tmp/sweep_final.csv`
+   currently duplicates the original rounded raw file; it is archived at
+   `checkpoint/raw/`. Seed the resumable output from corrected `results/sweep.csv`
+   so the run does not repeat the 7,870 validated experiments.
 2. Expand active-session proofs across 2–32 cores and both RAM modes. The
    P2 `SESSION=128` proof passes; P4 Yices/Z3/ABC-PDR attempts time out.
-   Continue the 32-core liveness proof with a better invariant/engine.
-3. Compare the core-only P4 route at lower utilization, then route 8/16-core
-   matched designs and report the critical paths without changing constraints.
+   The V1 32-core Yices proof and a minimal ABC-PDR attempt also time out
+   without counterexamples; review the rank invariant and proof decomposition.
+3. Route 8/16-core matched designs and report critical paths without changing
+   constraints; neither P4 utilization tested so far meets 1.2 ns.
 4. Extend the analytical model and manuscript only when corrected V1 and
    multi-seed V2 measurements support the claims. Complete full-text related
    work review before any priority claim.

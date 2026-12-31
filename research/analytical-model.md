@@ -64,9 +64,11 @@ arrival at its home; `A` adds request traversal from issue; and `K` covers a
 dirty eviction followed by the miss. The proof checks that each waiting
 request's rank decreases and that `age + rank <= K`. This is a safe upper
 bound, not a latency estimate. V1's end-to-end response-bound proof is
-inductive through 16 cores. The 32-core induction timed out after passing its
-base case, with no counterexample. V2's session-enabled response bound passes
-at two cores for `SESSION=128`, `LINGER=24`, `RAM=0`. The default-geometry
+inductive through 16 cores. At 32 cores, the long Yices induction timed out
+after 56:41 and a minimal-geometry ABC-PDR attempt timed out at 300 seconds
+after frame 9; neither produced a counterexample. V2's session-enabled
+response bound passes at two cores for `SESSION=128`, `LINGER=24`, `RAM=0`.
+The default-geometry
 four-core, two-bank Yices proof and the minimal one-word four-core Z3 and
 ABC-PDR proofs each timed out without a counterexample.
 

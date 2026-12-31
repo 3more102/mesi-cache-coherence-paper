@@ -82,8 +82,6 @@ def main():
             if v1 is None:
                 p.error(f"no V1 comparator for baseline row: {r}")
             for name in integer_metrics:
-                if name == "ops":
-                    continue
                 if int(r[name]) != int(v1[name]):
                     p.error(f"V1 mismatch in {name}: V2={r[name]} V1={v1[name]} key={key}")
             compared += 1
@@ -91,7 +89,7 @@ def main():
         if compared != required_comparisons:
             p.error(f"checked {compared} V1 baseline rows, expected {required_comparisons}")
     print(f"PASS {len(data)} rows; exact matrix; {len(ram_pairs)} RAM pairs match; "
-          f"{compared} V1-compatible integer-metric matches")
+          f"{compared} V1 rows match all {len(integer_metrics)} integer metrics")
 
 
 if __name__ == "__main__":

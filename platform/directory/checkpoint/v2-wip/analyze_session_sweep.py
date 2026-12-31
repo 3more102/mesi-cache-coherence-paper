@@ -70,7 +70,7 @@ def main():
         "",
         "This report is generated from the 300-row, five-seed matrix. The",
         "validator checks exact matrix coverage, 150 register/RAM pairs, and",
-        "50 session-off integer-metric matches against V1. Workload 3 is",
+        "50 session-off rows matching all 14 V1 integer metrics. Workload 3 is",
         "false sharing; workload 13 is its padded control. The control is",
         "identical across all session settings for every reported metric.",
         "",
