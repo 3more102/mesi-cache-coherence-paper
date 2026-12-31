@@ -70,6 +70,12 @@ An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
 
 ## Continued verification
 
+- After adding the directed checks, the V2 `SESSION=0` replay again matched
+  all 207 archived runs byte for byte (`JOBS=2 bash verify.sh`). Totals:
+  297,360 operations, 9,979,534 checks, 8,021 stale-PUTM cases, 8,021
+  victim-buffer probes, 3,158 refetches, 27,836 forwarded stores, 278,944
+  overlapping-bank cycles, and 14,943 rides. This does not validate sessions
+  enabled.
 - V2 directed session test: store requests open a session; a later read to the
   session line competes with a pending request to another line. The control
   passes. The two formerly surviving mutations fail the directed test under

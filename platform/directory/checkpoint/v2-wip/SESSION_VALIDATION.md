@@ -48,8 +48,16 @@ checkpoint's `formal/` directory.
 
 ## Still needed
 
-- The full V2 207-run default replay is running after adding the assertions.
 - Run a complete matrix with sessions enabled at 2, 4, 8, 16 and 32 cores.
 - Repeat bounded-response proof at `SESSION=128`, `LINGER=24`.
 - Extend V2 parameter combinations in the data sweep before claiming a
   release.
+
+## Default-configuration replay
+
+After adding the directed session assertions, `JOBS=2 bash verify.sh` still
+matches the archived 207-run output byte for byte. Observed totals:
+297,360 operations, 9,979,534 checks, 8,021 stale-writeback cases,
+8,021 victim-buffer probes, 3,158 refetches, 27,836 forwarded stores,
+278,944 overlapping-bank cycles and 14,943 rides. This replay uses the
+default `SESSION=0`; it does not validate active sessions.
