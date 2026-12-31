@@ -1,0 +1,6 @@
+PASS miss-grants-shared-instead-of-exclusive: old-independent=ACCEPT new-scoreboard=REJECT(STATE)
+PASS dirty-eviction-event-suppressed: old-independent=ACCEPT new-scoreboard=REJECT(EVENT)
+PASS dirty-eviction-intermediate-valid: old-independent=ACCEPT new-scoreboard=REJECT(STATE)
+PASS local-hit-event-suppressed: old-independent=ACCEPT new-scoreboard=REJECT(EVENT)
+PASS ownership-event-suppressed: old-independent=ACCEPT new-scoreboard=REJECT(EVENT)
+PASS backing-memory-not-reset-after-first-reset: old-independent=ACCEPT new-scoreboard=REJECT(MEMORY)

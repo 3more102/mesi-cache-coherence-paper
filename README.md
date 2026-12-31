@@ -14,3 +14,12 @@ Private working repository for the paper and its simulation artifacts.
 Run `bash reproduce.sh` from the repository root with Bash, Icarus Verilog 12.0, and standard Unix utilities. The script compares all ten experiment groups with their reference output. Run `(cd reproduction && sha256sum -c SHA256SUMS)` to verify the bundled artifacts.
 
 In the matched scenario with four active interfaces and three-cycle bus service, 64 writes to distinct words took 256 cycles on one cache line and 64 cycles on separate lines. These are simulation results for blocking testbench ports, not measurements of a multicore processor or hardware.
+
+## Additional cycle-level protocol verification
+
+The additive [protocol scoreboard](reproduction/PROTOCOL_SCOREBOARD.md)
+checks concurrent offers, exact grant/response and event timing, cache
+directory/data, backing memory and mid-transaction reset behavior. Run
+`bash reproduce_protocol.sh` for 24 deterministic Icarus runs and six
+negative controls that the previous independent suite accepted. Original
+RTL and paper measurements are unchanged; these checks are simulation-only.
