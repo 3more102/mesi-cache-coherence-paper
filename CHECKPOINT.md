@@ -112,8 +112,10 @@ An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
   in the continuing-work checkpoint when committed.
 - V2 progress mutations: 10/10 rejected at bounded depth 40. This is bounded
   mutation evidence, not an unbounded liveness proof.
-- V2 end-to-end response bound at `SESSION=128`, `LINGER=24`, 2 cores, 1 bank,
-  and `RAM=0` now passes inductively with Z3. A default-geometry P4/two-bank
+- V2 end-to-end response bound at `SESSION=128`, `LINGER=24`, 2 cores, 1 bank
+  now passes inductively with Z3 for both `RAM=0` and `RAM=1`. The RAM=1 proof
+  completed in 18 s; exact source hashes and text proof artifacts are in
+  `checkpoint/formal/v2-session128-p2-ram1/`. A default-geometry P4/two-bank
   Yices proof passed its base case but timed out at 200 s. Minimal one-word
   P4/two-bank proofs passed their base cases but timed out with Z3 after
   300 s and ABC-PDR after 300 s (frame 37). None of the timeouts produced a
@@ -200,9 +202,10 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
 ## Next steps, in order
 
 1. Expand active-session proofs across 2–32 cores and both RAM modes. The
-   P2 `SESSION=128` proof passes; P4 Yices/Z3/ABC-PDR attempts time out.
-   The V1 32-core Yices proof and minimal ABC-PDR attempt also time out
-   without counterexamples; review the rank invariant and proof decomposition.
+   P2 `SESSION=128`, `LINGER=24` induction passes with Z3 in both RAM modes;
+   P4 Yices/Z3/ABC-PDR attempts time out. The V1 P32 Yices and minimal
+   ABC-PDR attempts also time out without counterexamples; review the rank
+   invariant and proof decomposition.
 2. The matched P8/P16 core-only Nangate45 route is currently running in this
    sandbox at the same 1.2 ns target and 55% requested utilization as P4.
    Do not duplicate it while active. Summary output is
