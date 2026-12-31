@@ -14,11 +14,14 @@ def main():
     p.add_argument("--mode", choices=("bmc","prove","cover"), default="bmc")
     p.add_argument("--depth", type=int, default=32)
     p.add_argument("--generate-only", action="store_true")
+    p.add_argument("--mutant", choices=("none","corrupt-copy","skip-copy"), default="none")
     a = p.parse_args()
     if a.depth < 2:
         p.error("depth must be at least two")
     if a.mode == "cover" and not a.enable:
         p.error("migration covers require ENABLE=1")
+    if a.mutant != "none" and (a.mode != "bmc" or not a.enable):
+        p.error("mutants require enabled adaptive BMC")
     if not a.generate_only:
         for tool in ("sby","yosys","z3"):
             if not shutil.which(tool):
@@ -28,6 +31,17 @@ def main():
     bridge = (here.parent / "rtl/adaptive_bridge.sv").read_text()
     if bridge.count("endmodule") != 1:
         raise ValueError("unexpected bridge module layout")
+    mutations = {
+        "corrupt-copy": ("copy_data<=lo[DW*port_id+:DW];",
+                         "copy_data<=~lo[DW*port_id+:DW];"),
+        "skip-copy": ("phase<=cursor==WORDS-1 ? FINISH : SRC;",
+                      "phase<=FINISH;"),
+    }
+    if a.mutant != "none":
+        old, new = mutations[a.mutant]
+        if bridge.count(old) != 1:
+            raise ValueError("mutation site missing or ambiguous")
+        bridge = bridge.replace(old, new)
     props = (here / "adaptive_properties.svh").read_text()
     (out / "bridge.sv").write_text(bridge.replace("endmodule", props+"\nendmodule\n"))
     shutil.copyfile(here.parent / "rtl/mesi_scalable.sv", out / "mesi_scalable.sv")
@@ -35,6 +49,7 @@ def main():
     (out / "adaptive.sby").write_text(f"""[options]
 mode {a.mode}
 depth {a.depth}
+expect {"pass" if a.mutant == "none" else "fail"}
 
 [engines]
 smtbmc --unroll z3
@@ -57,6 +72,19 @@ bridge.sv
         print("GENERATED ONLY: no verification performed")
         return
     subprocess.run(["sby","adaptive.sby"], cwd=out, check=True)
+    if a.mutant != "none":
+        fail = out / "adaptive/FAIL"
+        trace = out / "adaptive/engine_0/trace.vcd"
+        if not fail.is_file() or not trace.is_file():
+            raise RuntimeError("expected assertion failure and counterexample trace")
+        target = ("assert(copy_data==" if a.mutant == "corrupt-copy"
+                  else "assert(phase==SRC);")
+        lines = [i for i, line in enumerate((out / "bridge.sv").read_text().splitlines(), 1)
+                 if target in line]
+        if len(lines) != 1 or f"bridge.sv:{lines[0]}." not in fail.read_text():
+            raise RuntimeError("mutant failed at an unexpected assertion")
+        print(f"DETECTED {a.mutant}: counterexample retained")
+        return
     if not (out / "adaptive/PASS").is_file():
         raise RuntimeError("missing solver PASS marker")
     print(f"PASS {a.mode}: ports={a.ports}, enable={a.enable}, depth={a.depth}")
