@@ -1,0 +1,435 @@
+=== direct ===
+   Number of cells:               1164
+     DFF_X1                        205
+   Chip area for module '\mesi_scalable': 2012.024000
+Startpoint: req_valid[0] (input port clocked by sys)
+Endpoint: _2112_ (rising edge-triggered flip-flop clocked by sys)
+Path Group: sys
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   1.0000    1.0000 ^ input external delay
+   0.0000    1.0000 ^ req_valid[0] (in)
+   0.0327    1.0327 ^ _1851_/ZN (AND2_X1)
+   0.0453    1.0779 ^ _1853_/ZN (OR2_X1)
+   0.0366    1.1145 v _1865_/ZN (AOI211_X1)
+   0.6151    1.7297 ^ _1909_/ZN (NOR4_X1)
+   0.0737    1.8033 ^ _1911_/ZN (AND2_X1)
+   0.0167    1.8201 v _1917_/ZN (NOR3_X1)
+   0.1311    1.9512 ^ _1918_/ZN (NOR4_X1)
+   0.1155    2.0666 v _1925_/ZN (AOI22_X1)
+   0.4214    2.4880 ^ _1951_/ZN (NOR3_X1)
+  -0.0105    2.4775 v _1965_/ZN (NOR2_X1)
+   0.2293    2.7068 ^ _1968_/ZN (OAI21_X1)
+   0.1307    2.8375 v _1970_/ZN (NAND2_X1)
+   0.0580    2.8954 ^ _1986_/ZN (OAI22_X1)
+   0.0000    2.8954 ^ _2112_/D (DFF_X1)
+             2.8954   data arrival time
+
+  10.0000   10.0000   clock sys (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 ^ _2112_/CK (DFF_X1)
+  -0.0388    9.9612   library setup time
+             9.9612   data required time
+-------------------------------------------------------------
+             9.9612   data required time
+            -2.8954   data arrival time
+-------------------------------------------------------------
+             7.0657   slack (MET)
+
+
+Startpoint: _2113_ (rising edge-triggered flip-flop clocked by sys)
+Endpoint: _2113_ (rising edge-triggered flip-flop clocked by sys)
+Path Group: sys
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _2113_/CK (DFF_X1)
+   0.0815    0.0815 v _2113_/Q (DFF_X1)
+   0.0127    0.0941 ^ _1722_/ZN (INV_X1)
+   0.0100    0.1042 v _2000_/ZN (OAI22_X1)
+   0.0000    0.1042 v _2113_/D (DFF_X1)
+             0.1042   data arrival time
+
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000   clock reconvergence pessimism
+             0.0000 ^ _2113_/CK (DFF_X1)
+   0.0016    0.0016   library hold time
+             0.0016   data required time
+-------------------------------------------------------------
+             0.0016   data required time
+            -0.1042   data arrival time
+-------------------------------------------------------------
+             0.1025   slack (MET)
+
+
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power
+------------------------------------------------------------------------
+Sequential           1.869175e-04 4.819181e-06 1.621803e-05 2.079548e-04  63.0%
+Combinational        6.777243e-05 2.946386e-05 2.503531e-05 1.222716e-04  37.0%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                2.546898e-04 3.428310e-05 4.125316e-05 3.302261e-04 100.0%
+                            77.1%        10.4%        12.5%
+     SB_DFFE                        36
+     SB_DFFESR                     160
+     SB_DFFSR                        9
+     SB_LUT4                       475
+Info: 	         ICESTORM_LC:     650/   7680     8%
+Info: 	        ICESTORM_RAM:       0/     32     0%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 68.67 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 73.20 MHz (PASS at 25.00 MHz)
+Info: Program finished normally.
+=== two ===
+   Number of cells:               1779
+     DFF_X1                        290
+   Chip area for module '\mesi_scalable': 2915.360000
+Startpoint: req_valid[0] (input port clocked by sys)
+Endpoint: _3531_ (rising edge-triggered flip-flop clocked by sys)
+Path Group: sys
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   1.0000    1.0000 ^ input external delay
+   0.0000    1.0000 ^ req_valid[0] (in)
+   0.0314    1.0314 ^ _1970_/ZN (AND2_X1)
+   0.0453    1.0767 ^ _1972_/ZN (OR2_X1)
+   0.0219    1.0986 v _1986_/ZN (AOI21_X1)
+   0.6656    1.7642 ^ _1987_/ZN (NOR3_X1)
+   0.2312    1.9954 v _2058_/ZN (AOI21_X1)
+   0.7570    2.7524 ^ _2076_/ZN (AOI211_X1)
+   0.0616    2.8140 ^ _2078_/ZN (AND2_X1)
+   0.0362    2.8502 ^ _2082_/ZN (OR4_X1)
+   0.0222    2.8723 v _2087_/ZN (AOI21_X1)
+   0.1139    2.9862 v _2090_/ZN (OR3_X1)
+   0.3855    3.3718 ^ _2107_/ZN (AOI21_X1)
+   0.1909    3.5626 v _2203_/ZN (NAND2_X1)
+   0.0845    3.6471 ^ _3236_/ZN (OAI22_X1)
+   0.0000    3.6471 ^ _3531_/D (DFF_X1)
+             3.6471   data arrival time
+
+  10.0000   10.0000   clock sys (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 ^ _3531_/CK (DFF_X1)
+  -0.0422    9.9578   library setup time
+             9.9578   data required time
+-------------------------------------------------------------
+             9.9578   data required time
+            -3.6471   data arrival time
+-------------------------------------------------------------
+             6.3107   slack (MET)
+
+
+Startpoint: _3325_ (rising edge-triggered flip-flop clocked by sys)
+Endpoint: _3325_ (rising edge-triggered flip-flop clocked by sys)
+Path Group: sys
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _3325_/CK (DFF_X1)
+   0.0836    0.0836 v _3325_/Q (DFF_X1)
+   0.0133    0.0969 ^ _1834_/ZN (INV_X1)
+   0.0101    0.1070 v _2777_/ZN (OAI22_X1)
+   0.0000    0.1070 v _3325_/D (DFF_X1)
+             0.1070   data arrival time
+
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000   clock reconvergence pessimism
+             0.0000 ^ _3325_/CK (DFF_X1)
+   0.0016    0.0016   library hold time
+             0.0016   data required time
+-------------------------------------------------------------
+             0.0016   data required time
+            -0.1070   data arrival time
+-------------------------------------------------------------
+             0.1054   slack (MET)
+
+
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power
+------------------------------------------------------------------------
+Sequential           2.644845e-04 8.275842e-06 2.294250e-05 2.957029e-04  60.7%
+Combinational        1.087316e-04 4.566330e-05 3.709833e-05 1.914932e-04  39.3%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.732160e-04 5.393922e-05 6.004066e-05 4.871959e-04 100.0%
+                            76.6%        11.1%        12.3%
+     SB_DFFE                        24
+     SB_DFFESR                     257
+     SB_DFFSR                        9
+     SB_LUT4                       677
+Info: 	         ICESTORM_LC:     928/   7680    12%
+Info: 	        ICESTORM_RAM:       0/     32     0%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 55.91 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 55.89 MHz (PASS at 25.00 MHz)
+Info: Program finished normally.
+=== monitor ===
+   Number of cells:                915
+     DFF_X1                        184
+   Chip area for module '\sharing_monitor': 1599.458000
+Startpoint: line[0] (input port clocked by sys)
+Endpoint: transfers[7] (output port clocked by sys)
+Path Group: sys
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   1.0000    1.0000 ^ input external delay
+   0.0000    1.0000 ^ line[0] (in)
+   0.0246    1.0246 v _1037_/ZN (INV_X1)
+   0.4876    1.5122 ^ _1051_/ZN (NOR2_X1)
+   0.0551    1.5673 v _1105_/ZN (AOI22_X1)
+   0.0893    1.6567 ^ _1107_/ZN (NAND2_X1)
+   0.0000    1.6567 ^ transfers[7] (out)
+             1.6567   data arrival time
+
+  10.0000   10.0000   clock sys (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+  -1.0000    9.0000   output external delay
+             9.0000   data required time
+-------------------------------------------------------------
+             9.0000   data required time
+            -1.6567   data arrival time
+-------------------------------------------------------------
+             7.3433   slack (MET)
+
+
+Startpoint: _1610_ (rising edge-triggered flip-flop clocked by sys)
+Endpoint: _1610_ (rising edge-triggered flip-flop clocked by sys)
+Path Group: sys
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _1610_/CK (DFF_X1)
+   0.0823    0.0823 v _1610_/Q (DFF_X1)
+   0.0129    0.0952 ^ _0876_/ZN (INV_X1)
+   0.0101    0.1053 v _1138_/ZN (OAI22_X1)
+   0.0000    0.1053 v _1610_/D (DFF_X1)
+             0.1053   data arrival time
+
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000   clock reconvergence pessimism
+             0.0000 ^ _1610_/CK (DFF_X1)
+   0.0016    0.0016   library hold time
+             0.0016   data required time
+-------------------------------------------------------------
+             0.0016   data required time
+            -0.1053   data arrival time
+-------------------------------------------------------------
+             0.1036   slack (MET)
+
+
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power
+------------------------------------------------------------------------
+Sequential           1.677510e-04 3.745040e-06 1.455668e-05 1.860527e-04  68.0%
+Combinational        4.834289e-05 2.107736e-05 1.828855e-05 8.770880e-05  32.0%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                2.160938e-04 2.482240e-05 3.284506e-05 2.737613e-04 100.0%
+                            78.9%         9.1%        12.0%
+     SB_DFFE                        45
+     SB_DFFESR                     139
+     SB_LUT4                       266
+Info: 	         ICESTORM_LC:     465/   7680     6%
+Info: 	        ICESTORM_RAM:       0/     32     0%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 117.32 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 123.37 MHz (PASS at 25.00 MHz)
+Info: Program finished normally.
+=== off ===
+   Number of cells:               2166
+     DFF_X1                        384
+   Chip area for module '\adaptive_bridge': 3636.220000
+Startpoint: rst (input port clocked by sys)
+Endpoint: req_ready[1] (output port clocked by sys)
+Path Group: sys
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   1.0000    1.0000 v input external delay
+   0.0000    1.0000 v rst (in)
+   0.5562    1.5562 ^ _2191_/ZN (INV_X1)
+   0.3137    1.8699 v _2596_/ZN (OAI211_X1)
+   0.3371    2.2070 ^ _2600_/ZN (NOR3_X1)
+   0.0000    2.2070 ^ req_ready[1] (out)
+             2.2070   data arrival time
+
+  10.0000   10.0000   clock sys (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+  -1.0000    9.0000   output external delay
+             9.0000   data required time
+-------------------------------------------------------------
+             9.0000   data required time
+            -2.2070   data arrival time
+-------------------------------------------------------------
+             6.7930   slack (MET)
+
+
+Startpoint: _4231_ (rising edge-triggered flip-flop clocked by sys)
+Endpoint: _3923_ (rising edge-triggered flip-flop clocked by sys)
+Path Group: sys
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _4231_/CK (DFF_X1)
+   0.0689    0.0689 ^ _4231_/QN (DFF_X1)
+   0.0090    0.0779 v _2556_/ZN (NOR2_X1)
+   0.0000    0.0779 v _3923_/D (DFF_X1)
+             0.0779   data arrival time
+
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000   clock reconvergence pessimism
+             0.0000 ^ _3923_/CK (DFF_X1)
+   0.0016    0.0016   library hold time
+             0.0016   data required time
+-------------------------------------------------------------
+             0.0016   data required time
+            -0.0779   data arrival time
+-------------------------------------------------------------
+             0.0762   slack (MET)
+
+
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power
+------------------------------------------------------------------------
+Sequential           3.502998e-04 1.290036e-05 3.037898e-05 3.935791e-04  63.7%
+Combinational        1.297490e-04 4.988975e-05 4.422506e-05 2.238638e-04  36.3%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                4.800485e-04 6.279022e-05 7.460387e-05 6.174427e-04 100.0%
+                            77.7%        10.2%        12.1%
+     SB_DFF                          9
+     SB_DFFE                        28
+     SB_DFFESR                     337
+     SB_DFFSR                        8
+     SB_LUT4                       746
+Info: 	         ICESTORM_LC:    1030/   7680    13%
+Info: 	        ICESTORM_RAM:       0/     32     0%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 57.40 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 59.61 MHz (PASS at 25.00 MHz)
+Info: Program finished normally.
+=== on ===
+   Number of cells:               3690
+     DFF_X1                        676
+   Chip area for module '\adaptive_bridge': 6293.560000
+Startpoint: rst (input port clocked by sys)
+Endpoint: _7146_ (rising edge-triggered flip-flop clocked by sys)
+Path Group: sys
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   1.0000    1.0000 v input external delay
+   0.0000    1.0000 v rst (in)
+   0.7422    1.7422 ^ _3718_/ZN (INV_X1)
+   0.2303    1.9725 v _3991_/ZN (NAND3_X1)
+   0.1635    2.1360 ^ _4059_/ZN (OAI33_X1)
+   0.1048    2.2408 ^ _5043_/ZN (AND4_X1)
+   0.1593    2.4000 ^ _5611_/ZN (AND2_X1)
+   0.0765    2.4766 v _5618_/Z (MUX2_X1)
+   0.0438    2.5204 ^ _6224_/ZN (NOR2_X1)
+   0.1356    2.6559 v _6225_/ZN (OAI211_X1)
+   0.1486    2.8045 ^ _6226_/ZN (NAND2_X1)
+   0.0292    2.8336 v _6227_/ZN (OAI22_X1)
+   0.0000    2.8336 v _7146_/D (DFF_X1)
+             2.8336   data arrival time
+
+  10.0000   10.0000   clock sys (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 ^ _7146_/CK (DFF_X1)
+  -0.0519    9.9481   library setup time
+             9.9481   data required time
+-------------------------------------------------------------
+             9.9481   data required time
+            -2.8336   data arrival time
+-------------------------------------------------------------
+             7.1144   slack (MET)
+
+
+Startpoint: _6727_ (rising edge-triggered flip-flop clocked by sys)
+Endpoint: _6756_ (rising edge-triggered flip-flop clocked by sys)
+Path Group: sys
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _6727_/CK (DFF_X1)
+   0.0690    0.0690 ^ _6727_/QN (DFF_X1)
+   0.0126    0.0816 v _6657_/ZN (OAI33_X1)
+   0.0000    0.0816 v _6756_/D (DFF_X1)
+             0.0816   data arrival time
+
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000   clock reconvergence pessimism
+             0.0000 ^ _6756_/CK (DFF_X1)
+   0.0017    0.0017   library hold time
+             0.0017   data required time
+-------------------------------------------------------------
+             0.0017   data required time
+            -0.0816   data arrival time
+-------------------------------------------------------------
+             0.0799   slack (MET)
+
+
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power
+------------------------------------------------------------------------
+Sequential           6.165694e-04 2.222652e-05 5.347954e-05 6.922755e-04  65.1%
+Combinational        2.131568e-04 8.441282e-05 7.431908e-05 3.718887e-04  34.9%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                8.297261e-04 1.066390e-04 1.277990e-04 1.064164e-03 100.0%
+                            78.0%        10.0%        12.0%
+     SB_DFF                          9
+     SB_DFFE                        28
+     SB_DFFESR                     626
+     SB_DFFSR                       11
+     SB_LUT4                      1266
+Info: 	         ICESTORM_LC:    1816/   7680    23%
+Info: 	        ICESTORM_RAM:       0/     32     0%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 49.62 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 50.08 MHz (PASS at 25.00 MHz)
+Info: Program finished normally.
