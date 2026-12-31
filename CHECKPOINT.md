@@ -206,11 +206,13 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    P4 Yices/Z3/ABC-PDR attempts time out. The V1 P32 Yices and minimal
    ABC-PDR attempts also time out without counterexamples; review the rank
    invariant and proof decomposition.
-2. The matched P8/P16 core-only Nangate45 route is currently running in this
-   sandbox at the same 1.2 ns target and 55% requested utilization as P4.
-   Do not duplicate it while active. Summary output is
-   `/tmp/v2-layout-core-p8p16.csv`, per-design logs/artifacts are under
-   `/tmp/v2-layout-core-p8p16/`, and stderr is
+2. The matched P8/P16 core-only Nangate45 batch is active at the same 1.2 ns
+   target and 55% requested utilization as P4. P8 default directory finished
+   with -187.1 ps setup slack and is partially archived under
+   `checkpoint/layout-v2-core-only-p8p16/directory_p8/`; P8 session and both
+   P16 designs are still running or queued. Do not duplicate the batch.
+   Summary output is `/tmp/v2-layout-core-p8p16.csv`, per-design
+   logs/artifacts are under `/tmp/v2-layout-core-p8p16/`, and stderr is
    `/tmp/v2-layout-core-p8p16.stderr`. Command:
    `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /tmp/v2-layout-core-p8p16 --jobs 1 --threads 1 --ports 8 16 --period 1.2 --util 55 --core-only --only directory_p8 directory_session_p8 directory_p16 directory_session_p16`.
    Archive its reports only after the process exits and results are checked.
