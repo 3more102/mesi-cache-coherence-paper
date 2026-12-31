@@ -30,15 +30,15 @@ several requests are served by one trip. Both parts are old.
 | J. Laudon and D. Lenoski, "The SGI Origin: A ccNUMA Highly Scalable Server," ISCA 1997. [text](https://www.cs.umd.edu/class/fall2019/cmsc714/readings/SGI-Origin-2000.pdf) | Software-selected fetch-and-op at memory | Selected by software, atomics only |
 | S. Kaxiras and J. R. Goodman, "The GLOW cache coherence protocol extensions for widely shared data," ICS 1996. [doi](https://doi.org/10.1145/237578.237583) | Request combining for widely shared data | RIDE bit 1, readers sharing one transaction, is closest to this |
 | Z. Fang et al., "Active Memory Operations," ICS 2007. [text](https://users.cs.utah.edu/~map/papers/ics07.pdf) | Atomics at the home memory controller, with a small coalescer cache that absorbs repeated operations on one word | Special operations written into the program. The coalescer already gives the few-cycles-per-operation behavior of riders |
-| G. Kurian, O. Khan and S. Devadas, "The Locality-Aware Adaptive Cache Coherence Protocol," ISCA 2013. [doi](https://doi.org/10.1145/2485922.2485967) | Hardware profiles each line and caches privately only lines with high locality; others are accessed at the shared cache | **Closest for ordinary loads and stores.** It learns a mode from past locality. RIDE has no profile and decides from requests waiting now |
+| G. Kurian, O. Khan and S. Devadas, "The Locality-Aware Adaptive Cache Coherence Protocol," ISCA 2013. [doi](https://doi.org/10.1145/2485922.2485967) | Hardware profiles each line and caches privately only lines with high locality; others are accessed at the shared cache | **Closest for ordinary loads and stores.** Each core is a private or remote sharer of each line, chosen by comparing its past use with a threshold (4 in the paper). Remote sharers read and write single words at home. The directory keeps a mode, a utilization counter and a timestamp per tracked core. RIDE keeps none of these and decides from requests waiting now. [Re-implemented here](../platform/directory/locality/README.md) as a baseline |
 | G. Zhang, W. Horn and D. Sanchez, "Exploiting Commutativity to Reduce the Cost of Updates to Shared Data in Cache-Coherent Systems," MICRO 2015. [text](https://people.csail.mit.edu/sanchez/papers/2015.coup.micro.pdf) | Many cores buffer commutative updates at once | New instructions, commutative updates only |
 | V. Patel, S. Biswas and M. Chaudhuri, "Leveraging Cache Coherence to Detect and Repair False Sharing On-the-Fly," MICRO 2024. [text](https://www.cse.iitk.ac.in/users/swarnendu/files/papers/micro24.pdf) | Detects false sharing and lets cores keep private copies, with byte-level access metadata | Removes later false-sharing misses entirely, which RIDE does not. It ends privatization on true sharing, which RIDE also serves |
 | "VAMOs: Versatile Atomic Memory Operations for High-Performance Many-core Architectures," MICRO 2026. [text](https://webs.um.es/aros/papers/pdfs/jferrer-micro26.pdf) | **Closest use of the home queue.** Searches the incoming request queue at home for the same line and sends a contention hint that trains a near/far predictor | Atomics only. The queue does not change how the current request is served; the paper says so. RIDE serves the queued requests in the current transaction |
 | B. Ocalan et al., "PhasedStore," HPCA 2026. [text](https://iacoma.cs.uiuc.edu/iacoma-papers/hpca26_2.pdf) | Overlapped write-through stores with directory support and write coalescing | Different goal: ordering under TSO, not contention |
 
-The abstracts, and for VAMOs, Active Memory Operations and FSLite selected
-sections, were read. The Locality-Aware paper was checked from its abstract
-only. Read it in full before submission, since it is the nearest neighbor.
+The abstracts of all of these were read. For the Locality-Aware paper, VAMOs,
+Active Memory Operations and FSLite the relevant sections were also read. Read
+all of them in full before submission.
 
 ## What can be claimed
 
@@ -57,9 +57,10 @@ Not defensible:
 
 - "First to combine requests," "first to serve contended data at home" or
   "first to use the home queue as a contention signal."
-- Better than Locality-Aware coherence, Lease/Release, FSLite, Protozoa or
-  VAMOs. None was reproduced here. Only a bounded hold, similar to a lease,
-  was compared.
+- Better than Lease/Release, FSLite, Protozoa or VAMOs. None was reproduced
+  here. Only a bounded hold, similar to a lease, was compared.
+- Better than Locality-Aware coherence in general. The re-implementation is
+  simplified, and the comparison covers contended synthetic traffic only.
 - Any claim about real applications. All workloads are synthetic.
 
 ## Other mechanisms

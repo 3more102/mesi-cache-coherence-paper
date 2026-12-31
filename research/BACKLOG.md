@@ -2,8 +2,8 @@
 
 Ordered by expected value. State is tracked in `status.json`.
 
-1. Reproduce the nearest protocol, Locality-Aware coherence (ISCA 2013), in
-   this harness. Without it no claim of improvement over prior work is safe.
+1. Measure the re-implemented Locality-Aware baseline and close its gaps:
+   timestamps, limited classifier and eviction notices.
 2. Atomic read-modify-write operations. Riders already have the merge path,
    but fetch-and-op also needs the old value returned. Then compare with
    far atomics and VAMOs-style prediction.
