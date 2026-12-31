@@ -3,6 +3,8 @@
 import argparse
 import csv
 import itertools
+import os
+import signal
 from pathlib import Path
 import shutil
 import subprocess
@@ -40,12 +42,28 @@ def main():
             rc = ""
             with log.open("w") as stream:
                 try:
-                    result = subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT,
-                                            timeout=a.timeout)
-                    rc = result.returncode
-                    status = "PASS" if rc == 0 else "NONPASS"
-                except subprocess.TimeoutExpired:
-                    status = "TIMEOUT"
+                    with subprocess.Popen(cmd, stdout=stream, stderr=subprocess.STDOUT,
+                                          start_new_session=True) as job:
+                        try:
+                            rc = job.wait(timeout=a.timeout)
+                            status = "PASS" if rc == 0 else "NONPASS"
+                        except subprocess.TimeoutExpired:
+                            try:
+                                os.killpg(job.pid, signal.SIGKILL)
+                            except ProcessLookupError:
+                                pass
+                            rc = job.wait()
+                            status = "TIMEOUT"
+                        except BaseException:
+                            try:
+                                os.killpg(job.pid, signal.SIGKILL)
+                            except ProcessLookupError:
+                                pass
+                            job.wait()
+                            raise
+                except OSError as exc:
+                    print(f"Launch error: {exc}", file=stream)
+                    status = "ERROR"
             writer.writerow([ports, proto, ways, a.mode, a.depth, status,
                              rc, round(time.monotonic()-start, 3), log.name])
             f.flush()
