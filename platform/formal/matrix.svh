@@ -45,3 +45,33 @@ generate for (fm_i=0; fm_i<NT; fm_i=fm_i+1) begin : fm_slot
     end
   end
 end endgenerate
+
+// Count grants to other requesters, not elapsed cycles. Withdrawal resets
+// the obligation; arbitrary external stalls remain legal.
+genvar fm_p;
+generate if (ARB==0) begin : fm_rr
+  for (fm_p=0; fm_p<PORTS; fm_p=fm_p+1) begin : fm_wait
+    reg [PW:0] bypass;
+    always @(posedge clk) begin
+      if (rst || !req_valid[fm_p] || req_ready[fm_p]) bypass <= 0;
+      else if (accept) bypass <= bypass + 1'b1;
+      if (fm_started) assert(bypass < PORTS);
+    end
+  end
+end endgenerate
+wire [CW:0] fm_rank = !bus_busy ? 0 :
+    {1'b0,left} + (phase==EVICT ? {1'b0,refill_time} : 0);
+always @(posedge clk) if (fm_started) begin
+  assert(phase==IDLE || phase==EVICT || phase==SNOOP);
+  assert(accept == (!bus_busy && |req_valid));
+  assert((req_ready & ~req_valid)==0);
+  assert((req_ready & (req_ready-1'b1))==0);
+  if (bus_busy) begin
+    assert(left>0 && refill_time>0);
+    assert(fm_rank>0);
+  end
+  if (!$past(rst) && $past(bus_busy)) begin
+    if ($past(stall)) assert(fm_rank==$past(fm_rank));
+    else assert(fm_rank+1'b1==$past(fm_rank));
+  end
+end
