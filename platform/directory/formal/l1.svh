@@ -7,6 +7,7 @@ assign f_word=cache[f_ws][f_ww*DW+:DW];
 assign f_vb=vb_valid && vb_line==f_wl;
 assign f_vbword=vb_data[f_ww*DW+:DW];
 assign f_fsm=fsm;
+assign fl_turn=core_turn; assign fl_hold=hold_left; assign fl_left=out_left;
 assign f_pending=out_pending;
 assign f_commit=!rst && ((local_hit && req_write && req_addr==f_watch) ||
     (gr_valid && fsm==WAITGET && wr && addr==f_watch));

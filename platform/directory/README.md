@@ -1,8 +1,9 @@
 # Banked directory MESI with concurrent misses
 
 > **Work in progress.** All evidence is being regenerated on RTL revision
-> `4e8c70c`. Archived so far: `verify.txt` and `mutants.txt` (complete) and
-> `formal/outcomes.txt` (partial). The sweep and the physical results are not
+> `4e8c70c`. Archived so far: `verify.txt`, `mutants.txt` and
+> `formal/outcomes.txt` (69 jobs, before the cross-bank and response-bound
+> proofs were added). The sweep and the physical results are not
 > archived yet. `results/pilot_*.txt` are pilots on
 > earlier revisions with one seed, not measurements to cite.
 
@@ -96,7 +97,7 @@ Verification status, using the labels of the research brief:
 |---|---|
 | Data value, single writer, ownership uniqueness, sharer superset, stale PUTM rejection, no lost or duplicated request | **Inductively proven** for every configuration listed as `prove` in `formal/outcomes.txt`, any traffic, unlimited time |
 | Bank arbitration bypass bound, bounded probe deferral, bank progress | Component lemmas **inductively proven** for the same configurations |
-| End-to-end deadlock and starvation freedom | **Argued** below from those lemmas, not machine-checked as one property |
+| Every accepted request is answered within an explicit cycle bound, which excludes deadlock, livelock and starvation | **Inductively proven** for the `bound` configurations, up to 8 cores so far. Larger sizes are argued from the component lemmas |
 | 16 cores beyond four two-word lines, 32 cores beyond two one-bit lines, 32 cores with several banks | **Simulation-tested** only |
 | Parallel snooper | **Simulation-tested** only |
 | Synthesized netlist equivalence | **Unverified** |
@@ -108,10 +109,23 @@ Most use four two-word lines, two-bit data and two sets. The 32-core proofs
 use two one-bit lines that share one set. That is the smallest memory with
 an eviction conflict, and it is not a proof for larger memories.
 
-Progress argument: a waiting request is bypassed fewer than PORTS times. An
-open transaction advances every cycle except while a probe waits at an L1.
-That wait ends, because a hold is timed and restarts only on a fill, probes
-from different banks rotate, and the core cannot win twice in a row.
+The progress proof (`formal/progress.svh`) gives each waiting core a
+countdown: an upper bound on the cycles until its answer. The countdown must
+fall every cycle, whatever the other cores do. With H = HOP, P = PORTS,
+B = BANKS, M = MEM_CYCLES, R = P − 1 when riding is built in and 0 otherwise,
+and X = HOLD + 2 when holding is built in and 0 otherwise:
+
+- one transaction takes at most T = 4H + (5 + X)B + M + R cycles;
+- one request takes at most Q = T + P(T + 1) cycles from its arrival at home;
+- a miss with a dirty eviction takes at most 2(H − 1 + Q) + 1 cycles.
+
+The bound is safe, not tight. An idle L1 also accepts an offered request
+within two cycles.
+
+Extending this proof exposed a hole in the earlier matrix. SETS was always a
+multiple of BANKS, so a victim and the line replacing it shared a home bank.
+The cross-bank case is now covered. One auxiliary assertion was too strong
+there and was corrected. The RTL did not change.
 
 ## Ride-along service
 

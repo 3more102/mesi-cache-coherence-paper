@@ -17,6 +17,10 @@ wire [PWF*BANKS-1:0] fb_src;
 wire [2*BANKS-1:0] fb_kind;
 wire [PORTS*BANKS-1:0] fb_pend;
 wire [LA*BANKS-1:0] fb_line;
+wire [PORTS-1:0] fl_turn;
+wire [16*PORTS-1:0] fl_hold, fl_left;
+wire [PORTS*BANKS-1:0] fb_riders;
+wire [16*BANKS-1:0] fb_turn, fb_left;
 // Select the home of the watched line.
 wire [BW-1:0] fh=f_wl%BANKS;
 wire h_owned=fb_owned[fh], h_sup=fb_sup[fh], h_closed=fb_closed[fh];
@@ -102,8 +106,9 @@ generate for(fp=0;fp<PORTS;fp=fp+1) begin : f_core
     if(h_get && h_kind==0 && h_owned) assert(h_gs==2);
     // Without E, a registered owner really holds a dirty line.
     if(PROTOCOL==0) assert(!f_e[fp] && (!home || own || (src && h_get)));
-    // Responses to one core never arrive back to back.
-    if(!$past(rst)) assert(!($past(g_core[fp].gv) && g_core[fp].gv));
+    // Fills and rider replies to one core never arrive back to back. A
+    // writeback reply can be followed at once by a ride at another bank.
+    if(!$past(rst)) assert(!($past(g_core[fp].gv && !g_core[fp].gput) && g_core[fp].gv));
   end
   for(fq=fp+1;fq<PORTS;fq=fq+1) begin : f_pair
     wire oq=f_m[fq] || f_e[fq] || f_vb[fq];

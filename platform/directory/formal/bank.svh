@@ -8,6 +8,7 @@ assign f_memw=mem[f_wx][f_ww*DW+:DW];
 assign f_grw=gr_data[f_ww*DW+:DW];
 assign f_dataw=data[f_ww*DW+:DW];
 assign f_line=line; assign f_fsm=fsm; assign f_src=src; assign f_kind=kind;
+assign f_riders=riders; assign f_turn=turn; assign f_left=left;
 assign f_pend=pend; assign f_closed=closed; assign f_gs=gr_state; assign f_sup=supplied_q;
 reg f_started=0;
 always @(posedge clk) begin
@@ -15,6 +16,7 @@ always @(posedge clk) begin
   if(f_started) begin
     assert(fsm<=UNBLOCK);
     assert(turn<PORTS && src<PORTS && kind<=PUTM);
+    if(fsm>=PROBE) assert(fsm==MEMORY ? left<MEM_CYCLES : left<HOP);
     assert(left<=HOP+MEM_CYCLES);
     assert((rq_take & (rq_take-1'b1))==0 && (rq_take & ~rq_valid)==0);
     if(fsm==PROBE) assert(pend!=0 && !pend[src]);

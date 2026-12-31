@@ -23,7 +23,10 @@ TINY = "--SETS 1 --LINE_WORDS 1 --AW 1 --DW 1"   # two one-bit lines that confli
 PROVE = ["", "--RIDE 0", "--RIDE 1", "--RIDE 2", "--PROTOCOL 0", "--BANKS 2 --HOP 2 --MEM_CYCLES 2",
          "--SETS 1 --LINE_WORDS 1 --AW 2 --DW 4", "--HOLD 3", "--ORDERED 1", "--HOLD 3 --GAP 2 --BANKS 2",
          "--solver z3", "--solver z3 --RIDE 0", "--solver z3 --PROTOCOL 0"]
-PROVE_MORE = [
+# SETS below BANKS puts a victim and the line replacing it in different banks.
+CROSS = "--SETS 1 --BANKS 2 --AW 3 --DW 1"
+PROVE += [CROSS, f"{CROSS} --RIDE 0", f"{CROSS} --ORDERED 1", f"{CROSS} --HOLD 3 --GAP 2"]
+PROVE_MORE = [f"--PORTS 4 {CROSS}", f"--PORTS 8 {CROSS}",
     "--PORTS 4", "--PORTS 4 --RIDE 0", "--PORTS 4 --GRAIN 2", "--PORTS 4 --BANKS 2",
     "--PORTS 4 --BANKS 2 --PROTOCOL 0", "--PORTS 4 --BANKS 2 --HOLD 3 --GAP 2",
     "--PORTS 4 --BANKS 2 --ORDERED 1", "--PORTS 4 --BANKS 2 --solver z3",
@@ -31,11 +34,18 @@ PROVE_MORE = [
     "--PORTS 8 --BANKS 2 --HOLD 3 --GAP 2",
     f"--PORTS 16 {TINY}", "--PORTS 16 --BANKS 2", f"--PORTS 16 --RIDE 0 {TINY}",
     f"--PORTS 32 {TINY}", f"--PORTS 32 --RIDE 0 {TINY}", f"--PORTS 32 --GRAIN 4 {TINY}"]
+# End-to-end response bound. It excludes deadlock and starvation.
+BOUND = [SMALL, f"{SMALL} --RIDE 0", f"{SMALL} --HOLD 3", f"{SMALL} --HOLD 3 --GAP 2",
+         f"{SMALL} --HOP 2 --MEM_CYCLES 2 --ORDERED 1", f"{SMALL} --HOP 2 --MEM_CYCLES 2 --RIDE 0",
+         f"{SMALL} --PROTOCOL 0", CROSS, f"{CROSS} --HOP 2 --HOLD 3"]
+BOUND_MORE = [f"--PORTS 4 {SMALL}", f"--PORTS 4 {CROSS} --HOLD 3 --GAP 2", f"--PORTS 8 {CROSS}", f"--PORTS 16 {TINY}"]
 # The same checks must still reject faults at the largest sizes.
 LARGE_FAULTS = [("skip-first-sharer-probe", 16, 12), ("rider-store-lost", 16, 12),
                 ("skip-first-sharer-probe", 32, 12), ("rider-store-lost", 32, 12)]
 jobs = [(f"prove{i:02d}", f"--mode prove --depth 2 {x}")
         for i, x in enumerate(PROVE + ([] if a.quick else PROVE_MORE))]
+jobs += [(f"bound{i:02d}", f"--progress --mode prove --depth 2 {x}")
+         for i, x in enumerate(BOUND + ([] if a.quick else BOUND_MORE))]
 jobs.append(("cover", f"--mode cover --depth 20 {SMALL}"))
 jobs.append(("cover-riders", f"--mode cover --depth 20 --PORTS 4 {SMALL}"))
 jobs.append(("cover-banks", f"--mode cover --depth 20 --BANKS 2 --SETS 2 --LINE_WORDS 1 --AW 2 --DW 1"))
