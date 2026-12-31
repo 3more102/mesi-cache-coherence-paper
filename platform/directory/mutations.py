@@ -1,0 +1,18 @@
+"""Single-edit faults. Each site must occur exactly once in its file."""
+L1, BANK, TOP = "dir_l1.sv", "dir_bank.sv", "mesi_directory.sv"
+MUTATIONS = {
+    "accept-stale-putm": (BANK, "if(mine) begin", "if(1'b1) begin"),
+    "drop-putm-data": (BANK, "mem[x]<=data; owned[x]<=0;", "owned[x]<=0;"),
+    "forget-owner-as-sharer": (BANK, "(is_owned ? owner_bit : entry)|src_bit", "(is_owned ? 0 : entry)|src_bit"),
+    "forget-new-sharer": (BANK, "(is_owned ? owner_bit : entry)|src_bit", "(is_owned ? owner_bit : entry)"),
+    "skip-first-sharer-probe": (BANK, "(kind==GETM && entry[t/GRAIN])", "(kind==GETM && t!=0 && entry[t/GRAIN])"),
+    "exclusive-with-sharers": (BANK, "(!is_owned && entry==0 && PROTOCOL!=0)", "(!is_owned && PROTOCOL!=0)"),
+    "ignore-dirty-reply": (BANK, "gr_data<=merged; supplied_q<=1;", "supplied_q<=1;"),
+    "lose-dirty-downgrade": (BANK, "if(kind==GETS) mem[x]<=merged;", ""),
+    "victim-buffer-silent": (L1, "assign pr_dirty=pr_vb ||", "assign pr_dirty="),
+    "probe-keeps-copy": (L1, "state[pset]<=pr_inv ? I : S;", "state[pset]<=S;"),
+    "downgrade-keeps-owner": (L1, "state[pset]<=pr_inv ? I : S;", "if(pr_inv) state[pset]<=I;"),
+    "store-hit-in-shared": (L1, "(!req_write || state[rset]>=E)", "(!req_write || state[rset]>=S)"),
+    "drop-dirty-victim": (L1, "wire victim_dirty=!hit && state[rset]==M;", "wire victim_dirty=1'b0;"),
+    "fill-drops-store": (L1, "if(wr) filled[aword*DW+:DW]=value;", ""),
+}
