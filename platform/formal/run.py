@@ -38,12 +38,15 @@ for job in args.jobs:
         props = props[:props.index("     cover(")] + "   end\n end\n"
         source = rtl.replace("endmodule", props + "endmodule\n")
         (out / "word0.sv").write_text(source)
-        (out / "word0.ys").write_text("""read_verilog -formal -sv word0.sv
+        # Older Yosys emits native $assert cells and lacks chformal -lower.
+        help_text = subprocess.check_output(["yosys", "-Q", "-T", "-p", "help chformal"], text=True)
+        lower = "chformal -lower" if "-lower" in help_text else ""
+        (out / "word0.ys").write_text(f"""read_verilog -formal -sv word0.sv
 prep -top mesi_multi
 delete -output o:*
 opt_clean
 async2sync
-chformal -lower
+{lower}
 memory_map
 opt -full
 sat -set-assumes -prove-asserts -verify -tempinduct -seq 1 -maxsteps 4
