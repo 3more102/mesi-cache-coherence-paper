@@ -21,7 +21,8 @@ banks overlap, plus a stronger snooping control to compare it with.
 | `mutations.py`, `mutants.py`, `mutants.txt` | Injected faults and simulation outcomes |
 | `formal/` | Instrumentation, proof matrix and outcomes |
 | `sweep.py`, `analyze.py`, `results/` | Measurements, tables and figures |
-| `physical.py` | Nangate45 mapping, STA and iCE40 routing |
+| `physical.py`, `results/physical.csv` | Nangate45 mapping, STA and iCE40 routing |
+| `fpga.py` | ECP5 place and route at 2 to 16 cores |
 | `layout.py`, `route.tcl`, `pdk.sha256` | Nangate45 place and route with OpenROAD |
 | `netlist_sim.py` | Runs routed netlists in the harness and compares them with the RTL |
 | `figures.py` | Schematic figures |
@@ -97,7 +98,7 @@ Verification status, using the labels of the research brief:
 |---|---|
 | Data value, single writer, ownership uniqueness, sharer superset, stale PUTM rejection, no lost or duplicated request | **Inductively proven** for every configuration listed as `prove` in `formal/outcomes.txt`, any traffic, unlimited time |
 | Bank arbitration bypass bound, bounded probe deferral, bank progress | Component lemmas **inductively proven** for the same configurations |
-| Every accepted request is answered within an explicit cycle bound, which excludes deadlock, livelock and starvation | **Inductively proven** for the `bound` configurations, up to 8 cores so far. Larger sizes are argued from the component lemmas |
+| Every accepted request is answered within an explicit cycle bound, which excludes deadlock, livelock and starvation | **Inductively proven** for the `bound` configurations, up to 16 cores. Larger sizes are argued from the component lemmas |
 | 16 cores beyond four two-word lines, 32 cores beyond two one-bit lines, 32 cores with several banks | **Simulation-tested** only |
 | Parallel snooper | **Simulation-tested** only |
 | Synthesized netlist equivalence | **Unverified** |

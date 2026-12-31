@@ -123,6 +123,26 @@ table("Coarse sharer map over the full map, 32 cores, think 0", ["4 cores per bi
 say("\nDirectory metadata per 128-bit line at 32 cores, computed as 1 + max(sharer bits, 5): "
     + ", ".join(f"{g} per bit {1 + max((31 + g) // g, 5)} bits ({(1 + max((31 + g) // g, 5)) / 1.28:.1f}%)"
                 for g in (1, 4, 32)) + ".")
+
+
+def bound(d):
+    """Proven cycles from acceptance to answer. See README.md, Checking."""
+    held = d["hold"] + 2 if d["hold"] else 0
+    t = 4 * d["hop"] + (5 + held) * d["banks"] + d["mem"] + (d["ports"] - 1 if d["ride"] else 0)
+    return 2 * (d["hop"] - 1 + t + d["ports"] * (t + 1)) + 1
+
+
+tight = []
+for k, seeds in index.items():
+    d = dict(zip(KEY, k))
+    if d["arch"] == 2:
+        # Two more cycles for acceptance by an idle L1 and one for the response register.
+        tight.append((max(r["max_latency"] for r in seeds.values()) / (bound(d) + 3), len(seeds)))
+if max(tight)[0] > 1:
+    sys.exit("a run exceeded the proven response bound")
+say(f"\n## Proven response bound\n\nAcross {sum(n for _, n in tight)} directory runs the longest observed latency is "
+    f"{100 * max(tight)[0]:.0f}% of the bound for its configuration. The bound is machine-checked at the sizes in "
+    "formal/outcomes.txt and only extrapolated to the larger simulated parameters.")
 # Every loss of riding against either directory, so none is hidden in a table.
 losses = []
 for k, new in index.items():
