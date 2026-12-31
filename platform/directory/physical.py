@@ -98,10 +98,10 @@ def build(d):
     row = dict(design=name, ports=ports,
                cells=re.findall(r"Number of cells:\s+(\d+)", area)[-1],
                flops=sum(map(int, re.findall(r"^ +S?DFF\w* +(\d+)", area[area.rindex("Number of cells"):], re.M))),
-               area_um2=re.findall(r"Chip area for (?:top )?module .*: ([\d.]+)", area)[-1],
+               area_um2=round(float(re.findall(r"Chip area for (?:top )?module .*: ([\d.]+)", area)[-1]), 3),
                period_proxy_ns=round(10 - setup, 4), hold_slack_ns=hold,
                dynamic_uW=round(1e6 * (float(power[0]) + float(power[1])), 2),
-               leakage_uW=round(1e6 * float(power[2]), 2), ice_lut4="", ice_ff="", ice_lc="", ice_fmax_MHz="")
+               leakage_uW=round(1e6 * float(power[2]), 2), ice_lut4="", ice_ff="", ice_lc="", ice_bram="", ice_fmax_MHz="")
     if ports in a.fpga_ports:
         ice = run(["yosys", "-p", f"{read}; synth_ice40 -flatten -top {top} -json fpga.json"], w, "ice.log")
         ice = ice[ice.rindex("Number of cells"):]
@@ -112,6 +112,7 @@ def build(d):
         if "Program finished normally" not in route:
             raise RuntimeError(f"{name}: routing failed")
         row["ice_lc"] = re.findall(r"ICESTORM_LC:\s+(\d+)/", route)[-1]
+        row["ice_bram"] = re.findall(r"ICESTORM_RAM:\s+(\d+)/", route)[-1]
         row["ice_fmax_MHz"] = re.findall(r"Max frequency for clock .*: ([\d.]+) MHz", route)[-1]
     print(name, "done", file=sys.stderr, flush=True)
     return row
