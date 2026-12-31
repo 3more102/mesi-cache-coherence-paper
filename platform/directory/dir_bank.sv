@@ -5,7 +5,10 @@ module dir_bank #(
     HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1, OFF=1,
     // Bit 0: waiting accesses ride on a store transaction for their line.
     // Bit 1: waiting loads ride on a load transaction.
-    RIDE=0
+    RIDE=0,
+    // 1 reopens the bank right after the grant. That is safe only on an
+    // ordered response path, which this model has. 0 waits for the unblock.
+    ORDERED=0
 )(
     input wire clk, rst,
     input wire [PORTS-1:0] rq_valid,
@@ -190,7 +193,7 @@ module dir_bank #(
                 end else if(left==0) begin
                     closed<=0;
                     // Unblock closes the grant/probe race on this line.
-                    fsm<=kind==PUTM ? IDLE : UNBLOCK; left<=HOP-1;
+                    fsm<=kind==PUTM || ORDERED!=0 ? IDLE : UNBLOCK; left<=HOP-1;
                 end
                 UNBLOCK: if(left==0) fsm<=IDLE;
                 default: fsm<=IDLE;

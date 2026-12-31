@@ -19,16 +19,30 @@ p.add_argument("--quick", action="store_true", help="two-core proofs and faults 
 a = p.parse_args()
 
 SMALL = "--SETS 1 --AW 2 --DW 1"
-PROVE = ["", "--PROTOCOL 0", "--BANKS 2 --HOP 2 --MEM_CYCLES 2", "--SETS 1 --LINE_WORDS 1 --AW 2 --DW 4",
-         "--HOLD 3", "--HOLD 3 --GAP 2 --BANKS 2",
-         "--PORTS 4", "--PORTS 4 --GRAIN 2", "--PORTS 4 --BANKS 2", "--PORTS 4 --BANKS 2 --PROTOCOL 0",
-         "--PORTS 8 --BANKS 2 --GRAIN 4", "--PORTS 8 --BANKS 2"]
-if a.quick:
-    PROVE = PROVE[:6]
-jobs = [(f"prove{i}", f"--mode prove --depth 2 {x}") for i, x in enumerate(PROVE)]
-jobs.append(("cover", f"--mode cover --depth 24 {SMALL}"))
+TINY = "--SETS 1 --LINE_WORDS 1 --AW 1 --DW 1"   # two one-bit lines that conflict
+PROVE = ["", "--RIDE 0", "--RIDE 1", "--RIDE 2", "--PROTOCOL 0", "--BANKS 2 --HOP 2 --MEM_CYCLES 2",
+         "--SETS 1 --LINE_WORDS 1 --AW 2 --DW 4", "--HOLD 3", "--ORDERED 1", "--HOLD 3 --GAP 2 --BANKS 2",
+         "--solver z3", "--solver z3 --RIDE 0", "--solver z3 --PROTOCOL 0"]
+PROVE_MORE = [
+    "--PORTS 4", "--PORTS 4 --RIDE 0", "--PORTS 4 --GRAIN 2", "--PORTS 4 --BANKS 2",
+    "--PORTS 4 --BANKS 2 --PROTOCOL 0", "--PORTS 4 --BANKS 2 --HOLD 3 --GAP 2",
+    "--PORTS 4 --BANKS 2 --ORDERED 1", "--PORTS 4 --BANKS 2 --solver z3",
+    "--PORTS 8", "--PORTS 8 --BANKS 2 --ORDERED 1", "--PORTS 8 --BANKS 2", "--PORTS 8 --BANKS 2 --GRAIN 4", "--PORTS 8 --BANKS 4 --SETS 4 --AW 4",
+    "--PORTS 8 --BANKS 2 --HOLD 3 --GAP 2",
+    f"--PORTS 16 {TINY}", "--PORTS 16 --BANKS 2", f"--PORTS 16 --RIDE 0 {TINY}",
+    f"--PORTS 32 {TINY}", f"--PORTS 32 --RIDE 0 {TINY}", f"--PORTS 32 --GRAIN 4 {TINY}"]
+# The same checks must still reject faults at the largest sizes.
+LARGE_FAULTS = [("skip-first-sharer-probe", 16, 10), ("rider-store-lost", 16, 12),
+                ("skip-first-sharer-probe", 32, 10), ("rider-store-lost", 32, 12)]
+jobs = [(f"prove{i:02d}", f"--mode prove --depth 2 {x}")
+        for i, x in enumerate(PROVE + ([] if a.quick else PROVE_MORE))]
+jobs.append(("cover", f"--mode cover --depth 20 {SMALL}"))
+jobs.append(("cover-banks", f"--mode cover --depth 20 --BANKS 2 --SETS 2 --LINE_WORDS 1 --AW 2 --DW 1"))
 jobs += [(m, f"--mode bmc --depth 18 --mutant {m} {SMALL}") for m in MUTATIONS]
-jobs += [(m, f"--mode bmc --depth 18 --mutant {m} --HOLD 3 {SMALL}") for m in PROGRESS_MUTATIONS]
+jobs += [(m, f"--mode bmc --depth 18 --mutant {m} --HOLD 3 {SMALL}"
+          + (" --PORTS 4" if m == "open-rider-set" else "")) for m in PROGRESS_MUTATIONS]
+if not a.quick:
+    jobs += [(f"{m}-p{n}", f"--mode bmc --depth {d} --mutant {m} --PORTS {n} {TINY}") for m, n, d in LARGE_FAULTS]
 a.out.mkdir(parents=True, exist_ok=False)
 
 

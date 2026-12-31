@@ -17,12 +17,13 @@ p.add_argument("--mode", choices=("prove", "bmc", "cover"), default="prove")
 p.add_argument("--depth", type=int, default=2)
 p.add_argument("--mutant", choices=("none", *MUTATIONS), default="none")
 p.add_argument("--timeout", type=int, default=3000)
+p.add_argument("--solver", choices=("yices", "z3"), default="yices")
 for name, value in dict(PORTS=2, BANKS=1, LINE_WORDS=2, SETS=2, AW=3, DW=2,
                         HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1,
-                        HOLD=0, GAP=0).items():
+                        HOLD=0, GAP=0, RIDE=3, ORDERED=0).items():
     p.add_argument("--" + name, type=int, default=value)
 a = p.parse_args()
-names = "PORTS BANKS LINE_WORDS SETS AW DW HOP MEM_CYCLES GRAIN PROTOCOL HOLD GAP".split()
+names = "PORTS BANKS LINE_WORDS SETS AW DW HOP MEM_CYCLES GRAIN PROTOCOL HOLD GAP RIDE ORDERED".split()
 params = " ".join(f"-set {n} {getattr(a, n)}" for n in names)
 
 
@@ -53,22 +54,22 @@ l1 = once(l1, "endmodule", (here / "l1.svh").read_text() + "\nendmodule")
 top = once(files["mesi_directory.sv"], ".local_hit(ev_hit[p]));", ".local_hit(ev_hit[p])" + conn + ");")
 
 decl, conn = ports(
-    ["input wire [AW-1:0] f_watch", "output wire f_owned,f_sup",
+    ["input wire [AW-1:0] f_watch", "output wire f_owned,f_sup,f_closed",
      "output wire [IW-1:0] f_info", "output wire [DW-1:0] f_memw,f_grw,f_dataw",
      "output wire [AW-OFF-1:0] f_line", "output wire [2:0] f_fsm,f_gs",
      "output wire [PW-1:0] f_src", "output wire [1:0] f_kind",
      "output wire [PORTS-1:0] f_pend"],
-    [("f_watch", "f_watch"), ("f_owned", "fb_owned[b]"), ("f_sup", "fb_sup[b]"),
+    [("f_watch", "f_watch"), ("f_owned", "fb_owned[b]"), ("f_sup", "fb_sup[b]"), ("f_closed", "fb_closed[b]"),
      ("f_info", "fb_info[IWF*b+:IWF]"), ("f_line", "fb_line[LA*b+:LA]"),
      ("f_fsm", "fb_fsm[3*b+:3]"), ("f_gs", "fb_gs[3*b+:3]"),
      ("f_src", "fb_src[PWF*b+:PWF]"), ("f_kind", "fb_kind[2*b+:2]"),
      ("f_pend", "fb_pend[PORTS*b+:PORTS]")]
     + [(f"f_{n}", f"fb_{n}[DW*b+:DW]") for n in ("memw", "grw", "dataw")])
 bank = once(files["dir_bank.sv"], "output wire busy\n);", "output wire busy" + decl + "\n);")
-bank = once(bank, "PROTOCOL=1, OFF=1\n", "PROTOCOL=1, OFF=1, INDEX=0\n")
+bank = once(bank, "PROTOCOL=1, OFF=1,\n", "PROTOCOL=1, OFF=1, INDEX=0,\n")
 bank = once(bank, "endmodule", (here / "bank.svh").read_text() + "\nendmodule")
 top = once(top, ".busy(bank_busy[b]));", ".busy(bank_busy[b])" + conn + ");")
-top = once(top, ".OFF(OFF)) bank(", ".OFF(OFF),.INDEX(b)) bank(")
+top = once(top, ".ORDERED(ORDERED)) bank(", ".ORDERED(ORDERED),.INDEX(b)) bank(")
 # Declare observers before the instances that drive them.
 props = (here / "top.svh").read_text()
 cut = props.index("// Select the home")
@@ -87,7 +88,7 @@ timeout {a.timeout}
 expect {expect}
 
 [engines]
-smtbmc --unroll z3
+smtbmc --unroll {a.solver}
 
 [script]
 read -formal -sv {define} design.sv
@@ -105,7 +106,7 @@ with (out / "sby.log").open("w") as log:
     code = subprocess.run(["sby", "-f", "job.sby"], cwd=out, stdout=log,
                           stderr=subprocess.STDOUT).returncode
 text = (out / "sby.log").read_text()
-label = f"{a.mode} depth={a.depth} mutant={a.mutant} {params.replace('-set ', '')}"
+label = f"{a.solver} {a.mode} depth={a.depth} mutant={a.mutant} {params.replace('-set ', '')}"
 if a.mode == "cover":
     reached = {line.split(" at ")[1].split()[0] for line in text.splitlines()
                if "eached cover statement" in line}

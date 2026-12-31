@@ -4,7 +4,7 @@
 module tb_arch #(
     parameter integer ARCH=2, P=4, BANKS=1, L=4, SETS=16, A=12, D=32,
     BUS=3, HOP=1, M=0, GRAIN=1, PROTO=1, WL=6, N=1000, SEED=1, CHECK=1, GAPS=0,
-    HOLD=0, GAP=0, RIDE=0
+    HOLD=0, GAP=0, RIDE=0, ORDERED=0
 );
     localparam integer OFF=$clog2(L), NL=(1<<A)/L, NT=P*SETS;
     integer wl=WL, seed=SEED, think=0;   // +wl= and +seed= override without a rebuild
@@ -76,7 +76,7 @@ module tb_arch #(
     end else begin : g_dir
         wire [BANKS-1:0] busy;
         wire [P-1:0] h,g,w,pr,u,d,gr,rd;
-        mesi_directory #(P,BANKS,L,SETS,A,D,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE) dut(
+        mesi_directory #(P,BANKS,L,SETS,A,D,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE,ORDERED) dut(
             clk,rst,valid,wr,addr,data,ready,resp,result,busy,h,g,w,pr,u,d,gr,rd);
         integer n;
         // Store requests carry their word only when riding is built in.
@@ -89,7 +89,7 @@ module tb_arch #(
             useful=useful+ones(u); dirty=dirty+ones(d); puts=puts+ones(w);
             rides=rides+ones(rd);
             // Request, grant and unblock headers; probe and reply headers.
-            bytes=bytes+ones(g)*8+ones(g & otw)*WB+(ones(gr)-ones(rd))*(16+LB)+ones(rd)*(8+WB)
+            bytes=bytes+ones(g)*8+ones(g & otw)*WB+(ones(gr)-ones(rd))*((ORDERED!=0 ? 8 : 16)+LB)+ones(rd)*(8+WB)
                 +ones(pr)*16+ones(d)*LB+ones(w)*(16+LB);
             for(n=0;n<BANKS;n=n+1) if(busy[n]) busy_cycles=busy_cycles+1;
         end
@@ -323,11 +323,11 @@ module tb_arch #(
         for(i=0;i<P;i=i+1) begin
             js=js+N/port_sum[i]; jq=jq+(N/port_sum[i])*(N/port_sum[i]);
         end
-        if(CHECK) $display("PASS arch=%0d P=%0d B=%0d L=%0d S=%0d hop=%0d mem=%0d grain=%0d proto=%0d hold=%0d gap=%0d ride=%0d wl=%0d seed=%0d ops=%0d txns=%0d probes=%0d dirty=%0d puts=%0d checks=%0d stale=%0d vbprobe=%0d lostupg=%0d refetch=%0d fwd=%0d parallel=%0d rides=%0d",
-            ARCH,P,BANKS,L,SETS,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE,wl,seed,N*P,txns,lookups,dirty,puts,checks,
+        if(CHECK) $display("PASS arch=%0d P=%0d B=%0d L=%0d S=%0d hop=%0d mem=%0d grain=%0d proto=%0d hold=%0d gap=%0d ride=%0d ordered=%0d wl=%0d seed=%0d ops=%0d txns=%0d probes=%0d dirty=%0d puts=%0d checks=%0d stale=%0d vbprobe=%0d lostupg=%0d refetch=%0d fwd=%0d parallel=%0d rides=%0d",
+            ARCH,P,BANKS,L,SETS,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE,ORDERED,wl,seed,N*P,txns,lookups,dirty,puts,checks,
             c_stale,c_vb,c_upg,c_refetch,c_fwd,c_par,rides);
-        else $display("ROW,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0.4f,%0d,%0d,%0d,%0.5f,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
-            ARCH,P,BANKS,L,SETS,BUS,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE,wl,seed,think,N*P,cyc,
+        else $display("ROW,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0.4f,%0d,%0d,%0d,%0.5f,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
+            ARCH,P,BANKS,L,SETS,BUS,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE,ORDERED,wl,seed,think,N*P,cyc,
             sum_lat/(N*P),p50,p99,worst,js*js/(P*jq),
             hits,txns,lookups,useful,dirty,puts,busy_cycles,rides,bytes);
         $finish;

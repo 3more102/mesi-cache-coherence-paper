@@ -8,7 +8,7 @@ from mutations import MUTATIONS
 here = Path(__file__).resolve().parent
 SOURCES = ["dir_l1.sv", "dir_bank.sv", "mesi_directory.sv", "mesi_snoop_parallel.sv",
            "../rtl/mesi_scalable.sv", "tb_arch.sv"]
-CONFIGS = [dict(P=4, BANKS=2, SETS=2, L=2, A=5, WL=9, N=600, GAPS=g, SEED=s)
+CONFIGS = [dict(P=4, BANKS=2, SETS=2, L=2, A=5, WL=9, N=600, GAPS=g, SEED=s, RIDE=3)
            for g, s in ((0, 1), (1, 2), (0, 3))]
 
 

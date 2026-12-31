@@ -9,7 +9,7 @@ wire [PORTS-1:0] f_commit, f_load, f_m, f_e, f_s, f_vb, f_pending;
 wire [DW*PORTS-1:0] f_cdata, f_loadword, f_word, f_vbword;
 wire [3*PORTS-1:0] f_st;
 wire [2*PORTS-1:0] f_fsm;
-wire [BANKS-1:0] fb_owned, fb_sup;
+wire [BANKS-1:0] fb_owned, fb_sup, fb_closed;
 wire [IWF*BANKS-1:0] fb_info;
 wire [DW*BANKS-1:0] fb_memw, fb_grw, fb_dataw;
 wire [3*BANKS-1:0] fb_fsm, fb_gs;
@@ -19,7 +19,7 @@ wire [PORTS*BANKS-1:0] fb_pend;
 wire [LA*BANKS-1:0] fb_line;
 // Select the home of the watched line.
 wire [BW-1:0] fh=f_wl%BANKS;
-wire h_owned=fb_owned[fh], h_sup=fb_sup[fh];
+wire h_owned=fb_owned[fh], h_sup=fb_sup[fh], h_closed=fb_closed[fh];
 wire [IWF-1:0] h_info=fb_info[IWF*fh+:IWF];
 wire [DW-1:0] h_mem=fb_memw[DW*fh+:DW], h_gr=fb_grw[DW*fh+:DW], h_data=fb_dataw[DW*fh+:DW];
 wire [2:0] h_fsm=fb_fsm[3*fh+:3], h_gs=fb_gs[3*fh+:3];
@@ -43,8 +43,9 @@ always @(posedge clk) begin
   if(f_started) begin
     assert((f_commit & (f_commit-1'b1))==0);
     if(h_owned) assert(h_info[PWF-1:0]<PORTS);
-    // Home memory is current unless a dirty copy or a forwarded store exists.
-    if(!f_dirty && !(h_get && h_kind==1 && h_sup)) assert(h_mem==f_golden);
+    // Home memory is current unless a dirty copy, a forwarded store or a
+    // rider's store exists. The last two live in the pending grant.
+    if(!f_dirty && !(h_get && h_kind==1 && (h_sup || h_closed))) assert(h_mem==f_golden);
     if(!h_owned) assert(!(|f_m) && !(|f_e) || (h_t && h_fsm==2));
     if(PROTOCOL==0 && h_get) assert(h_gs!=2);
     if(h_get) begin
@@ -90,9 +91,8 @@ generate for(fp=0;fp<PORTS;fp=fp+1) begin : f_core
                    (src && h_kind==2 && h_after));
     if(own && src) assert(h_fsm==6 || h_kind==2);
     if(own && src && h_kind==2 && h_after) assert(h_mem==f_golden && !h_owned);
-    if(f_s[fp]) assert(probed || (!h_owned && h_info[fp/GRAIN]) ||
-                       (src && h_kind==1 && h_after));
-    if(f_s[fp] && h_after && h_kind==1) assert(probed || src);
+    if(f_s[fp]) assert(probed || (!h_owned && h_info[fp/GRAIN]));
+    if(f_s[fp] && h_after && h_kind==1) assert(probed);
     if(own && h_get) assert(probed);
     if(probed && h_kind==0) assert(!h_owned && h_info[fp/GRAIN]);
     // A writeback whose data was already taken must stay stale.
@@ -119,8 +119,11 @@ always @(posedge clk) if(f_started) begin
   cover(|(f_vb & pready) && h_t && h_fsm==2 && f_golden!=0);                 // probe hits victim buffer
   cover(h_t && h_fsm==1 && h_kind==0 && h_owned && h_info[PWF-1:0]==h_src); // silent E drop, refetch
   cover(h_get && h_kind==1 && h_sup && f_golden!=0);                        // dirty forward to writer
-  cover(h_get && h_kind==1 && h_fsm==5 && |h_info && f_s[h_src]);           // upgrade keeps S
-  cover(|h_pend && h_fsm==2 && h_kind==1 && |(f_s & h_pend) && |(f_pending & h_pend)); // lost upgrade
+  if(RIDE%2==1) begin
+    cover(|(ev_ride & f_commit) && h_sup);                                  // store rides on a dirty forward
+    cover(|(ev_ride & f_load) && h_closed && f_golden!=0);                   // load rides after a store rider
+  end
+  if(RIDE/2==1) cover(h_get && h_kind==0 && h_closed && f_golden!=0);         // reader rides, E becomes S
   if(BANKS>1) cover(&bank_busy && fb_fsm[2:0]==5 && fb_fsm[5:3]==5);          // concurrent grants
 end
 `endif

@@ -27,7 +27,7 @@ always @(posedge clk) begin
     end
     if(fsm==WAITGET) begin
       assert(out_type==(wr ? GETM : GETS) && out_line==aline);
-      assert(state[aset]==I || (wr && state[aset]==S && tags[aset]==aline));
+      assert(state[aset]==I);
     end
     // Exactly one response per accepted request.
     if(!$past(rst)) assert(resp_valid==$past(local_hit || (gr_valid && fsm==WAITGET)));

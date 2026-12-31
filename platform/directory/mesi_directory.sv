@@ -3,7 +3,7 @@
 module mesi_directory #(
     parameter integer PORTS=2, BANKS=1, LINE_WORDS=2, SETS=4, AW=6, DW=32,
     HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1,
-    HOLD=0, GAP=0, RIDE=0
+    HOLD=0, GAP=0, RIDE=0, ORDERED=0
 )(
     input wire clk, rst,
     input wire [PORTS-1:0] req_valid, req_write,
@@ -40,7 +40,7 @@ module mesi_directory #(
         end
         dir_bank #(.PORTS(PORTS),.BANKS(BANKS),.LINE_WORDS(LINE_WORDS),.AW(AW),
             .DW(DW),.HOP(HOP),.MEM_CYCLES(MEM_CYCLES),.GRAIN(GRAIN),
-            .PROTOCOL(PROTOCOL),.OFF(OFF),.RIDE(RIDE)) bank(
+            .PROTOCOL(PROTOCOL),.OFF(OFF),.RIDE(RIDE),.ORDERED(ORDERED)) bank(
             .clk(clk),.rst(rst),.rq_valid(rqv),.rq_type(otype),.rq_line(oline),
             .rq_data(odata),.rq_word(oword),.rq_value(ovalue),.rq_take(take[b]),.pr_valid(prv[b]),
             .pr_inv(prinv[b]),.pr_line(prline[b]),.pr_ready(prack[b]),
