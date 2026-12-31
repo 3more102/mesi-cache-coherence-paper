@@ -1,11 +1,11 @@
 # Partial matched P8/P16 core-only Nangate45 route
 
 This directory is a WIP checkpoint from the four-design batch. At this
-checkpoint, the P8 default-directory and RIDE/session routes have finished.
-Both route logs contain `RESULT vias_wires done`, both detailed-route DRC
-reports are empty, and the flow reported zero router violations. The two P16
-designs are still running or queued in the sandbox; do not launch a duplicate
-batch.
+checkpoint, the P8 default-directory and RIDE/session routes and P16
+default-directory route have finished. Their route logs contain
+`RESULT vias_wires done`, their detailed-route DRC reports are empty, and the
+flow reported zero router violations. The P16 RIDE/session route is still
+active; do not launch a duplicate batch.
 
 ## Completed P8 default-directory result (`RIDE=0`, sessions off)
 
@@ -34,6 +34,28 @@ this is not signoff.
 router DRC report, and per-file hashes. Generated `net.v`, `final.v`, and
 route-guide files were omitted to keep the archive focused on final physical
 evidence.
+
+## Completed P16 default-directory result (`RIDE=0`, sessions off)
+
+| Metric | Result |
+|---|---:|
+| Target period | 1.2000 ns |
+| Setup slack | -0.6510 ns |
+| Hold slack | +0.0364 ns |
+| Achieved period | 1.8510 ns |
+| Maximum frequency | 540.2 MHz |
+| Area | 47,896 µm² |
+| Reported utilization | 65% |
+| Routed wire length | 722,473 µm |
+| Router violations | 0 |
+| Vectorless dynamic power | 40.6190 mW |
+| Vectorless leakage power | 1.1034 mW |
+
+The setup-critical path is register-to-register, from generic mapped register
+`_47243_` to `g_bank[2].bank.mem[3][8]`; the startpoint and intermediate logic
+are not fully mapped to RTL. This route misses the 1.2 ns target by 651.0 ps.
+`directory_p16/` preserves final DEF/SPEF, synthesis and route logs, the empty
+DRC report, and its hash manifest.
 
 ## Completed P8 RIDE/session result
 
@@ -75,11 +97,10 @@ python3 platform/directory/checkpoint/v2-wip/layout.py \
   --only directory_p8 directory_session_p8 directory_p16 directory_session_p16
 ```
 
-Both P8 designs use `BANKS=4`, `AW=5`, `DW=8`, `SETS=4`,
-`LINE_WORDS=2`, `MEM_CYCLES=0`, and default `HOP=2`. The baseline has
-`RIDE=0` and sessions off; the comparison variant uses `RIDE=3`,
-`SESSION=128`, and `LINGER=24`. The common script checks `/opt/pdk` against
-`pdk.sha256`. Source hashes at launch:
+P8 and P16 use `BANKS=4`, `AW=5`, `DW=8`, `SETS=4`, `LINE_WORDS=2`,
+`MEM_CYCLES=0`, and default `HOP=2`. Baselines use `RIDE=0` and sessions off;
+each comparison variant uses `RIDE=3`, `SESSION=128`, and `LINGER=24`. The
+common script checks `/opt/pdk` against `pdk.sha256`. Source hashes at launch:
 
 | Source | SHA-256 |
 |---|---|
