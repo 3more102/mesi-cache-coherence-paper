@@ -17,7 +17,7 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("--lib", type=Path, required=True)
 p.add_argument("--out", type=Path, required=True)
 p.add_argument("--jobs", type=int, default=2)
-p.add_argument("--fpga-ports", type=int, nargs="*", default=[2])
+p.add_argument("--fpga-ports", type=int, nargs="*", default=[2, 4])
 a = p.parse_args()
 blob = subprocess.run(["git", "hash-object", a.lib], capture_output=True, text=True, check=True).stdout.strip()
 if blob != LIB_BLOB:
@@ -26,19 +26,19 @@ lib = a.lib.resolve()
 DIR = [here / n for n in ("dir_l1.sv", "dir_bank.sv", "mesi_directory.sv")]
 COMMON = "-set AW 5 -set DW 8 -set SETS 4 -set LINE_WORDS 2 -set MEM_CYCLES 0"
 designs = []
-for ports in (2, 4, 8):
+for ports in (2, 4, 8, 16):
     n = f"-set PORTS {ports} {COMMON}"
+    b = f" -set BANKS {min(4, ports // 2)}"
     designs += [
         (f"snoop_serial_p{ports}", ports, "mesi_scalable", [here.parent / "rtl/mesi_scalable.sv"], n),
         (f"snoop_parallel_p{ports}", ports, "mesi_snoop_parallel", [here / "mesi_snoop_parallel.sv"], n),
-        (f"directory_b1_p{ports}", ports, "mesi_directory", DIR, n)]
-    if ports > 2:
-        designs.append((f"directory_b{ports // 2}_p{ports}", ports, "mesi_directory", DIR,
-                        n + f" -set BANKS {ports // 2}"))
-    designs.append((f"directory_b{ports // 2}_hold_p{ports}", ports, "mesi_directory", DIR,
-                    n + f" -set BANKS {ports // 2} -set HOLD 32 -set GAP 2"))
-designs.append(("directory_b4_coarse4_p8", 8, "mesi_directory", DIR,
-                f"-set PORTS 8 {COMMON} -set BANKS 4 -set GRAIN 4"))
+        (f"directory_p{ports}", ports, "mesi_directory", DIR, n + b),
+        (f"directory_ride_p{ports}", ports, "mesi_directory", DIR, n + b + " -set RIDE 3")]
+    if ports == 8:
+        designs += [
+            (f"directory_ride_stores_p{ports}", ports, "mesi_directory", DIR, n + b + " -set RIDE 1"),
+            (f"directory_hold_p{ports}", ports, "mesi_directory", DIR, n + b + " -set HOLD 32 -set GAP 2"),
+            (f"directory_coarse4_p{ports}", ports, "mesi_directory", DIR, n + b + " -set GRAIN 4")]
 STA = """read_liberty {lib}
 read_verilog net.v
 link_design {top}

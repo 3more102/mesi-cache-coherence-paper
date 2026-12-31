@@ -1,11 +1,10 @@
 # Banked directory MESI with concurrent misses
 
-> **Work in progress.** Ride-along service (`RIDE`) was added after the last
-> complete proof run. Its proofs, fault injection, full sweep and physical
-> runs are not finished. `verify.txt`, `mutants.txt`, `formal/outcomes.txt`,
-> `results/sweep.csv` and `results/physical.csv` are not archived yet, and the
-> statuses below describe the target, not the current commit. Only the pilot
-> data in `results/` exists so far.
+> **Work in progress.** All evidence is being regenerated on RTL revision
+> `4e8c70c`. Archived so far: `mutants.txt` (complete) and
+> `formal/outcomes.txt` (partial). The simulation matrix, the sweep and the
+> physical results are not archived yet. `results/pilot_*.txt` are pilots on
+> earlier revisions with one seed, not measurements to cite.
 
 Everything else in this repository serves one bus transaction at a time and,
 in the scalable snooper, one request at a time. This directory adds a design
@@ -21,7 +20,8 @@ banks overlap, plus a stronger snooping control to compare it with.
 | `mutations.py`, `mutants.py`, `mutants.txt` | Injected faults and simulation outcomes |
 | `formal/` | Instrumentation, proof matrix and outcomes |
 | `sweep.py`, `analyze.py`, `results/` | Measurements, tables and figures |
-| `physical.py`, `results/physical.csv` | Nangate45 mapping, STA and iCE40 routing |
+| `physical.py` | Nangate45 mapping, STA and iCE40 routing |
+| `layout.py`, `route.tcl`, `pdk.sha256` | Nangate45 place and route with OpenROAD |
 
 ## Run
 
@@ -35,7 +35,7 @@ python3 platform/directory/physical.py --lib build/typ.lib --out build/dir-phys
 ```
 
 Tested with Icarus 12.0, Verilator 5.032, Yosys 0.52, SymbiYosys 0.52
-(1b36b27d), Z3 4.13.3, OpenSTA 2.0.17 and nextpnr-ice40 0.9. `physical.py`
+(1b36b27d), Yices 2.7.0, Z3 4.13.3, OpenSTA 2.0.17 and nextpnr-ice40 0.9. `physical.py`
 checks the same Liberty blob as [the earlier flow](../physical/README.md).
 
 ## Protocol
@@ -72,6 +72,8 @@ speculation, store buffers or an ISA memory model.
 | PROTOCOL | 0 MSI, 1 MESI. MOESI is not implemented here |
 | GRAIN | Cores per sharer bit. GRAIN = PORTS makes store probes a broadcast |
 | HOLD, GAP | Bounded ownership hold, described below. HOLD = 0 disables it |
+| RIDE | Ride-along service, described below. Bit 0: on store transactions. Bit 1: on load transactions |
+| ORDERED | 1 reopens a bank right after its grant. Safe here only because responses to a core stay in order |
 
 Reset clears all arrays, following the convention of the other designs. That
 keeps them in registers. An SRAM version would need an initialization walk.
@@ -91,19 +93,53 @@ Verification status, using the labels of the research brief:
 | Data value, single writer, ownership uniqueness, sharer superset, stale PUTM rejection, no lost or duplicated request | **Inductively proven** for every configuration listed as `prove` in `formal/outcomes.txt`, any traffic, unlimited time |
 | Bank arbitration bypass bound, bounded probe deferral, bank progress | Component lemmas **inductively proven** for the same configurations |
 | End-to-end deadlock and starvation freedom | **Argued** below from those lemmas, not machine-checked as one property |
-| 8 cores with 4 banks, 16 and 32 cores | **Simulation-tested** only |
+| 16 cores beyond four two-word lines, 32 cores beyond two one-bit lines, 32 cores with several banks | **Simulation-tested** only |
 | Parallel snooper | **Simulation-tested** only |
 | Synthesized netlist equivalence | **Unverified** |
 
 The proof uses one symbolic word that stands for every word. Its only
 assumption is one reset cycle at the start. The invariants close under
-induction, so no depth limit applies, but the parameters are fixed: four
-two-word lines, two-bit data and two sets unless stated.
+induction, so no depth limit applies, but each proof fixes its parameters.
+Most use four two-word lines, two-bit data and two sets. The 32-core proofs
+use two one-bit lines that share one set. That is the smallest memory with
+an eviction conflict, and it is not a proof for larger memories.
 
 Progress argument: a waiting request is bypassed fewer than PORTS times. An
 open transaction advances every cycle except while a probe waits at an L1.
 That wait ends, because a hold is timed and restarts only on a fill, probes
 from different banks rotate, and the core cannot win twice in a row.
+
+## Ride-along service
+
+Under contention a line crosses the network once per store, and each trip
+serves one core. By the time a grant is ready, home holds the newest data,
+no other core has a conflicting copy, and other cores are often already
+waiting at the same bank for the same line. RIDE completes those accesses
+there:
+
+1. Store misses carry their word to home.
+2. When the grant for a store is due, each waiting load or store for that
+   line is applied to the outgoing data, one per cycle, and answered without
+   giving its core a copy. The original requester then gets the line in M.
+3. When the grant for a load is due, waiting loads get S copies in the same
+   transaction. An E grant becomes S.
+
+The set of riders is fixed on the first grant cycle, so later arrivals cannot
+delay the requester. A rider's completion is its linearization point. There
+is no predictor, no threshold and no added directory state. An uncontended
+access behaves as before.
+
+A lemma proved with the coherence invariants states the service bound: with
+bit 0 set, a load or store waiting for a line when a store transaction for
+that line starts completes within that transaction.
+
+Costs: store requests carry a word, and the bank gets a merge path. An
+upgrade must drop its S copy when it is issued, since riders may write the
+line first. The harness caught the first version, which kept that copy.
+
+Combining requests at memory and serving contended words at home are both
+established ideas. See [the related work notes](../../research/RELATED_WORK.md)
+before describing any part of this as new.
 
 ## Ownership hold
 
