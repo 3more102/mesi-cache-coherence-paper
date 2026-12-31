@@ -34,6 +34,7 @@ All default to 0, which reproduces V1.
   leaves both columns blank. All other columns are exact. The harness is fixed.
   **V1 fairness must be re-measured.** `results/locality.csv` is not affected.
 - `checkpoint/raw/sweep-superseded-pre-ride.csv` predates riding. Do not cite it.
+- `results/fpga-ecp5-v1-PARTIAL.csv` (superseded by complete results) is superseded by the complete `results/fpga-ecp5-v1.csv`.
 - V2 fault injection: 33 of 35 caught. `session-keeps-old-owner` and
   `handover-without-store` pass simulation. Cause not investigated. The V2
   progress faults have not been run.
@@ -42,6 +43,7 @@ All default to 0, which reproduces V1.
 - V2 4-core layout still misses 1.2 ns, by 0.0033 ns. It drops the measurement
   outputs and V1 layouts do not, so the two are not directly comparable.
 - V2 response bound at session 128, 4 cores, 2 banks: solver timed out at 200 s.
+- FPGA (ECP5-85k, out-of-context, 3 seeds): all 16 V1 configurations route, but the 16-core directory RIDE variant runs at only 35.55 MHz median and uses 19,781 LUT4s / 3,288 FFs. No design mapped directory/cache storage to BRAM. These results do not meet the 100 MHz requested target.
 - `checkpoint/formal/` holds logs of every attempt, including failed
   intermediate invariants. Only `formal/outcomes.txt` is the V1 result.
 - `README.md` in `platform/directory` still describes V1 as in progress.
@@ -50,12 +52,12 @@ All default to 0, which reproduces V1.
 V2 pilot, saturated false sharing, cycles: snooper 5,171, riding 5,789,
 session 128/24 4,613. Worst pilot loss against riding: about 3%.
 
-## Still running when saved
+## Finalized after checkpoint
 
 | Job | Last state |
 |---|---|
-| ECP5 routing of V1 | 14 of 16 designs had finished; `results/fpga-ecp5-v1-PARTIAL.csv` |
-| 32-core response bound | No answer after 30 minutes; `checkpoint/formal/b32.log` |
+| ECP5 routing of V1 | All 16 design configurations completed, 3 seeds each. See `platform/directory/results/fpga-ecp5-v1.csv`; exact compressed route logs and synthesis logs are in `checkpoint/fpga-ecp5/`. No configuration inferred BRAM. |
+| 32-core response bound | Yices passed the base case but timed out during induction after 56:41 wall clock; no proof or counterexample. See `checkpoint/formal/b32.log`. |
 
 An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
 (`checkpoint/logs/fm2_v1.err`).

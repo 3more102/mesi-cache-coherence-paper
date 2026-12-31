@@ -26,3 +26,10 @@ SBY 20:48:20 [job] engine_0.induction: ##   0:05:04  waiting for solver (5 minut
 SBY 20:53:21 [job] engine_0.induction: ##   0:10:04  waiting for solver (10 minutes)
 SBY 20:58:21 [job] engine_0.induction: ##   0:15:04  waiting for solver (15 minutes)
 SBY 21:13:21 [job] engine_0.induction: ##   0:30:04  waiting for solver (30 minutes)
+SBY 21:38:51 [job] Reached TIMEOUT (3400 seconds). Terminating all subprocesses.
+SBY 21:38:51 [job] engine_0.induction: terminating process
+SBY 21:38:51 [job] summary: Elapsed clock time [H:MM:SS (secs)]: 0:56:41 (3401)
+SBY 21:38:51 [job] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:33 (33)
+SBY 21:38:51 [job] summary: engine_0 (smtbmc --unroll yices) returned pass for basecase
+SBY 21:38:51 [job] summary: engine_0 did not produce any traces
+SBY 21:38:51 [job] DONE (TIMEOUT, rc=8)
