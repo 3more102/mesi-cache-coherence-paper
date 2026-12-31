@@ -1,0 +1,20 @@
+PASS ports=4 words=2 latency=3 seed=1 cycles=3487 accepts=828 completes=825 canceled=3 multi=2510 evict=154 dirtyread=60 upgrade=13 localE=10 inv_events=116 inv_copies=140 hits=186 states=55792 tags=46712 cache_words=93424 memory_words=223168 wait_checks=7433 clean_invariant_checks=223168
+I -> S 196
+I -> E 177
+I -> M 253
+S -> I 272
+S -> M 13
+E -> I 121
+E -> S 45
+E -> M 10
+M -> I 215
+M -> S 60
+BusRd=373 BusRdX=253 peer_refill=312 contended_grants=557 reset_evict=1 reset_snoop=2
+KILL peer retains invalid line STATE
+KILL lose adjacent word CACHE
+KILL omit dirty forwarding DATA
+KILL writeback wrong tag MEMORY
+KILL discard exclusive store STATE
+KILL count one victim EVENT
+KILL rotate backwards GRANT
+Detected 7 of 7
