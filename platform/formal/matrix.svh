@@ -63,7 +63,7 @@ wire [CW:0] fm_rank = !bus_busy ? 0 :
     {1'b0,left} + (phase==EVICT ? {1'b0,refill_time} : 0);
 always @(posedge clk) if (fm_started) begin
   assert(phase==IDLE || phase==EVICT || phase==SNOOP);
-  assert(accept == (!bus_busy && |req_valid));
+  assert(accept == (!rst && !bus_busy && |req_valid));
   assert((req_ready & ~req_valid)==0);
   assert((req_ready & (req_ready-1'b1))==0);
   if (bus_busy) begin
