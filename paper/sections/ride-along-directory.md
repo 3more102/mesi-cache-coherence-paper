@@ -1,7 +1,34 @@
 # Ride-Along Service: Completing Contended Accesses at Home in a Verified Directory Protocol
 
-Draft sections for the manuscript. The editable paper is a Google Doc outside
-this repository. RTL, proofs and data are in `platform/directory`.
+Working manuscript draft. RTL, proofs, measurements and figures are versioned
+with this paper so the claims can be reproduced from the repository.
+
+## Abstract
+
+Directory coherence serializes ownership transfers even when a home bank can
+see other requests for the same line already waiting. Ride-along service
+(RIDE) uses that queue at grant time: the bank applies waiting stores or
+returns waiting reads before it grants the line to the original requester.
+Riders receive no private copy, so the mechanism adds no directory state and
+needs no predictor. We evaluate a synthesizable MESI implementation against
+matched directory and snooping controls in a cycle-accurate simulator. The V1
+five-seed sweep spans 14 synthetic workloads and 2–32 cores. In the
+false-sharing workload with four cycles of think time, RIDE reduces simulated
+cycles by about 49% relative to a conventional directory from 4 through 32
+cores and improves mean request latency by about 2.46×; its padded control
+has no riders. Across those five core counts, observed Jain fairness for RIDE
+is 0.99965–0.99969. The result is workload-specific:
+private and low-contention cases offer little opportunity to batch. Coherence
+is inductively proven for the listed fixed parameter sets through 32 cores;
+the end-to-end response bound is proven through 16 cores. The 32-core
+response-bound induction timed out without a counterexample. A corrected
+7,870-row replay restored the fractional latency and fairness columns, and
+every retained integer metric matches the archived dataset. A later
+line-session extension is under
+formal and performance evaluation and is not included in these V1 results.
+
+**Keywords:** directory coherence, false sharing, MESI, formal verification,
+request coalescing
 
 ## Motivation
 
@@ -54,6 +81,38 @@ first. Our first version kept that copy. The self-checking harness rejected it.
 eliminate false sharing. It has no effect when nobody waits. It serves loads
 and stores only. Atomic read-modify-write operations are not implemented.
 
+## Related work and novelty boundary
+
+Combining requests is established. The NYU Ultracomputer and later
+multistage-network work combine same-address operations in the network
+[Gottlieb et al., 1983; Pfister and Norton, 1985]. Active Memory Operations
+and the SGI Origin place selected operations at memory [Fang et al., 2007;
+Laudon and Lenoski, 1997]. These designs establish both request combining
+and home-side execution, but focus on uncached shared memory or operations
+selected by software rather than ordinary accesses already queued for a
+cached MESI line.
+
+Home-side access to ordinary data is closer. GLOW and Locality-Aware
+coherence let selected reads or writes use shared data without first moving a
+private line [Kaxiras and Goodman, 1996; Kurian et al., 2013]. Their mode or
+per-core history determines which accesses remain remote. RIDE instead uses
+the current request queue: only same-line accesses already waiting when the
+grant becomes due can ride, and the original requester still receives the
+ownership grant. False-sharing repair such as Patel et al. [2024] addresses
+the later-miss problem more directly by preserving private copies with
+finer-grained access metadata; RIDE does not remove those later misses.
+
+The queue itself is not a novelty claim. VAMOs [Ferrer et al., MICRO 2026]
+searches the home queue to train a predictor for future atomic operations;
+RIDE changes service of eligible requests in the current MESI transaction.
+Ownership-delay designs such as Mirage and Lease/Release hold a page or line
+for a time window, which is a different policy from completing waiting
+requests at home. The repository's [related-work matrix](../../research/RELATED_WORK.md)
+records these differences and source-audit status. It is a targeted review:
+several entries were checked from abstracts or public summaries, so full-text
+review and a broader citation search remain necessary before submission. We
+therefore make no absolute “first” claim.
+
 ## Verification
 
 We separate what is proven from what is tested.
@@ -102,3 +161,64 @@ Fourteen synthetic workloads cover private, streaming, capacity-bound,
 uniform, read-heavy, write-heavy, producer-consumer, migratory, falsely
 shared, truly shared and mixed traffic. Ratios are means over paired seeds
 with 95% confidence intervals.
+
+## Results (preliminary; V1)
+
+The table compares the conventional directory with the same directory using
+RIDE at think time 4. Speedup is conventional-directory cycles divided by
+RIDE cycles, so values above one favor RIDE. Intervals are two-sided 95%
+Student-*t* intervals over the five paired seeds. The second metric is the
+share of false-sharing operations completed as riders. The padded
+false-sharing control produced zero riders at every size.
+
+| Cores | Cycle speedup (95% CI) | False-sharing operations served as riders |
+|---:|---:|---:|
+| 2 | 1.247 (1.239–1.255) | 20.59% (19.60–21.58%) |
+| 4 | 1.955 (1.943–1.966) | 58.82% (58.14–59.50%) |
+| 8 | 1.959 (1.938–1.980) | 58.83% (58.62–59.04%) |
+| 16 | 1.954 (1.931–1.978) | 58.76% (58.60–58.93%) |
+| 32 | 1.959 (1.948–1.971) | 58.67% (58.36–58.98%) |
+
+| Cores | Mean request latency, directory → RIDE (cycles) | Latency ratio (95% CI) | RIDE Jain mean (observed min–max) |
+|---:|---:|---:|---:|
+| 2 | 7.714 → 5.376 | 1.435 (1.423–1.447) | 0.999994 (0.999980–1.000000) |
+| 4 | 19.427 → 7.886 | 2.464 (2.442–2.485) | 0.999650 (0.999320–0.999900) |
+| 8 | 19.359 → 7.885 | 2.455 (2.439–2.472) | 0.999688 (0.999450–0.999830) |
+| 16 | 19.384 → 7.883 | 2.459 (2.441–2.477) | 0.999690 (0.999610–0.999720) |
+| 32 | 19.400 → 7.876 | 2.463 (2.454–2.472) | 0.999672 (0.999640–0.999710) |
+
+Mean latency is the average issue-to-response time over all operations. The
+latency-ratio interval is paired across seeds; the Jain interval is shown as
+the observed seed range, not a confidence interval.
+
+![False-sharing cycle speedup with paired-seed confidence intervals](../figures/ride-speedup.svg)
+
+![Share of operations completed as riders, compared with a padded control](../figures/ride-rider-share.svg)
+
+The mechanism and the measured effect are distinct claims. The simulation
+shows that queued same-line requests account for about 59% of operations in
+this false-sharing workload at four or more cores; it does not establish that
+RIDE improves all workloads or application performance. These measurements
+use exact integer cycle counts and the recovered fractional metrics from the
+7,870-row five-seed sweep. All 14 integer metrics match the preserved original
+for every experiment key; the recovered latency and Jain fields are finite
+and in their valid ranges. The original rounded file and the prior
+incomplete analysis copy are retained and labeled separately.
+
+The V2 protocol-state diagram is
+[`figures/v2-session-path.svg`](../figures/v2-session-path.svg). It documents
+the still-experimental session extension, not the V1 results above.
+
+## Limitations and evidence status
+
+All performance results here come from synthetic request streams, a
+cycle-accurate model and five seeds; no application-trace result is claimed.
+The simulator models blocking L1s and does not model speculative execution,
+store buffers or an ISA memory model. The formal proofs fix parameters and use
+one symbolic word; the 32-core proof configuration is deliberately tiny.
+Parallel snooping is simulation-tested, not inductively proven. The
+Nangate45 and ECP5 runs are comparative, out-of-context experiments rather
+than signoff. In particular, the ECP5 V1 16-core directory-RIDE build routed
+at 35.55 MHz and inferred no BRAM. V2 line sessions, RAM storage, their
+multi-seed performance, and 32-core bounded response remain open research
+items; they are not evidence for the abstract's V1 claim.

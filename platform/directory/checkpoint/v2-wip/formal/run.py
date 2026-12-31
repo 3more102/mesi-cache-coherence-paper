@@ -20,6 +20,7 @@ p.add_argument("--mutant", choices=("none", *MUTATIONS), default="none")
 p.add_argument("--timeout", type=int, default=3000)
 p.add_argument("--progress", action="store_true", help="add the end-to-end response bound")
 p.add_argument("--solver", choices=("yices", "z3"), default="yices")
+p.add_argument("--engine", choices=("smtbmc", "abc-pdr"), default="smtbmc")
 for name, value in dict(PORTS=2, BANKS=1, LINE_WORDS=2, SETS=2, AW=3, DW=2,
                         HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1,
                         HOLD=0, GAP=0, RIDE=3, ORDERED=0, SESSION=0, LINGER=0, RAM=0).items():
@@ -87,6 +88,7 @@ out.mkdir(parents=True, exist_ok=False)
 (out / "design.sv").write_text(l1 + bank + top)
 define = "-D COVERS" if a.mode == "cover" else ""
 expect = "fail" if a.mutant != "none" else "pass"
+engine = "smtbmc --unroll " + a.solver if a.engine == "smtbmc" else "abc pdr"
 (out / "job.sby").write_text(f"""[options]
 mode {a.mode}
 depth {a.depth}
@@ -94,7 +96,7 @@ timeout {a.timeout}
 expect {expect}
 
 [engines]
-smtbmc --unroll {a.solver}
+{engine}
 
 [script]
 read -formal -sv {define} design.sv
@@ -112,7 +114,7 @@ with (out / "sby.log").open("w") as log:
     code = subprocess.run(["sby", "-f", "job.sby"], cwd=out, stdout=log,
                           stderr=subprocess.STDOUT).returncode
 text = (out / "sby.log").read_text()
-label = f"{a.solver} {a.mode}{' progress' if a.progress else ''} depth={a.depth} mutant={a.mutant} {params.replace('-set ', '')}"
+label = f"{a.engine} {a.solver if a.engine == 'smtbmc' else ''} {a.mode}{' progress' if a.progress else ''} depth={a.depth} mutant={a.mutant} {params.replace('-set ', '')}".replace("  ", " ")
 if a.mode == "cover":
     reached = set(re.findall(r"Reached cover statement in step \d+ at .*?: (\S+)", text))
     label += f" covers={len(reached)}"

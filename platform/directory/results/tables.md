@@ -193,24 +193,24 @@ Workloads are synthetic. Think is the mean idle time between a response and the 
 | hot update + private | 39 / 166 / 232 | 1 / 193 / 232 | 1 / 436 / 494 | 1 / 316 / 465 | 1 / 267 / 433 | 1 / 158 / 386 |
 | mixed contention | 87 / 175 / 244 | 1 / 273 / 330 | 1 / 434 / 469 | 1 / 302 / 453 | 1 / 243 / 394 | 1 / 165 / 377 |
 
-## NOT AVAILABLE (rounded in the raw data, to be re-measured): fairness, 16 cores, think 4
+## Fairness (Jain index of per-core speed), 16 cores, think 4
 
 | Workload | serialized snooper | parallel snooper | directory, 1 bank | directory | ordered directory | directory + riding |
 |---|---|---|---|---|---|---|
-| private | nan | nan | nan | nan | nan | nan |
-| false sharing, padded | nan | nan | nan | nan | nan | nan |
-| private stream | nan | nan | nan | nan | nan | nan |
-| capacity | nan | nan | nan | nan | nan | nan |
-| uniform | nan | nan | nan | nan | nan | nan |
-| 90% private mix | nan | nan | nan | nan | nan | nan |
-| producer/consumer | nan | nan | nan | nan | nan | nan |
-| hot, 95% read | nan | nan | nan | nan | nan | nan |
-| hot, 80% write | nan | nan | nan | nan | nan | nan |
-| migratory | nan | nan | nan | nan | nan | nan |
-| false sharing | nan | nan | nan | nan | nan | nan |
-| true sharing | nan | nan | nan | nan | nan | nan |
-| hot update + private | nan | nan | nan | nan | nan | nan |
-| mixed contention | nan | nan | nan | nan | nan | nan |
+| private | 1.000 | 1.000 | 1.000 | 0.999 | 0.999 | 0.999 |
+| false sharing, padded | 1.000 | 0.997 | 0.997 | 0.997 | 0.997 | 0.997 |
+| private stream | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| capacity | 1.000 | 1.000 | 1.000 | 0.999 | 0.999 | 0.999 |
+| uniform | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 90% private mix | 1.000 | 0.997 | 0.997 | 0.995 | 0.995 | 0.997 |
+| producer/consumer | 1.000 | 0.998 | 0.999 | 0.992 | 0.992 | 0.995 |
+| hot, 95% read | 1.000 | 0.999 | 0.999 | 0.999 | 0.999 | 0.999 |
+| hot, 80% write | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| migratory | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| false sharing | 1.000 | 0.899 | 0.561 | 1.000 | 1.000 | 1.000 |
+| true sharing | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| hot update + private | 1.000 | 1.000 | 0.999 | 0.999 | 0.999 | 0.998 |
+| mixed contention | 1.000 | 0.998 | 0.998 | 0.993 | 0.993 | 0.996 |
 
 ## Miss rate, 16 cores, think 4
 
@@ -269,24 +269,24 @@ Workloads are synthetic. Think is the mean idle time between a response and the 
 | hot update + private | 77 / 308 / 416 | 1 / 370 / 440 | 1 / 880 / 990 | 1 / 691 / 948 | 1 / 590 / 843 | 1 / 331 / 898 |
 | mixed contention | 172 / 305 / 416 | 1 / 495 / 568 | 1 / 866 / 925 | 1 / 678 / 931 | 1 / 570 / 829 | 1 / 305 / 796 |
 
-## NOT AVAILABLE (rounded in the raw data, to be re-measured): fairness, 32 cores, think 4
+## Fairness (Jain index of per-core speed), 32 cores, think 4
 
 | Workload | serialized snooper | parallel snooper | directory, 1 bank | directory | ordered directory | directory + riding |
 |---|---|---|---|---|---|---|
-| private | nan | nan | nan | nan | nan | nan |
-| false sharing, padded | nan | nan | nan | nan | nan | nan |
-| private stream | nan | nan | nan | nan | nan | nan |
-| capacity | nan | nan | nan | nan | nan | nan |
-| uniform | nan | nan | nan | nan | nan | nan |
-| 90% private mix | nan | nan | nan | nan | nan | nan |
-| producer/consumer | nan | nan | nan | nan | nan | nan |
-| hot, 95% read | nan | nan | nan | nan | nan | nan |
-| hot, 80% write | nan | nan | nan | nan | nan | nan |
-| migratory | nan | nan | nan | nan | nan | nan |
-| false sharing | nan | nan | nan | nan | nan | nan |
-| true sharing | nan | nan | nan | nan | nan | nan |
-| hot update + private | nan | nan | nan | nan | nan | nan |
-| mixed contention | nan | nan | nan | nan | nan | nan |
+| private | 1.000 | 1.000 | 1.000 | 0.998 | 0.999 | 0.998 |
+| false sharing, padded | 1.000 | 0.990 | 0.989 | 0.989 | 0.991 | 0.989 |
+| private stream | 1.000 | 1.000 | 1.000 | 0.999 | 0.999 | 0.999 |
+| capacity | 1.000 | 1.000 | 1.000 | 0.999 | 0.999 | 0.999 |
+| uniform | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 90% private mix | 1.000 | 0.997 | 0.997 | 0.995 | 0.995 | 0.996 |
+| producer/consumer | 1.000 | 0.995 | 0.960 | 0.950 | 0.928 | 0.992 |
+| hot, 95% read | 1.000 | 1.000 | 1.000 | 0.999 | 0.999 | 0.999 |
+| hot, 80% write | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.999 |
+| migratory | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| false sharing | 1.000 | 0.864 | 0.499 | 1.000 | 1.000 | 1.000 |
+| true sharing | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| hot update + private | 1.000 | 1.000 | 1.000 | 0.999 | 0.999 | 0.998 |
+| mixed contention | 1.000 | 0.999 | 0.999 | 0.993 | 0.993 | 0.993 |
 
 ## Miss rate, 32 cores, think 4
 

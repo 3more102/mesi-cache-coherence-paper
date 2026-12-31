@@ -1,0 +1,4 @@
+Command: python3 session_sweep.py --out /tmp/session-smoke.csv --ports 2 --workloads 3 13 --seeds 1 --ops 32 --jobs 1
+Validator: python3 validate_session_sweep.py /tmp/session-smoke.csv --ports 2 --workloads 3 13 --seeds 1 --ops 32
+Result: PASS 12 rows; six builds; exact matrix; V1 integer comparison skipped because ops/core is 32 rather than 1,000.
+This is a script smoke test, not a performance result.

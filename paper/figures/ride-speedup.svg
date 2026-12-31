@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+<title id="title">False-sharing cycle speedup from ride-along service</title>
+<desc id="desc">RIDE cycle speedup compared with the conventional directory for 2 to 32 cores, with paired-seed 95 percent t intervals.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#18252c">
+<text x="70" y="56" font-size="29" font-weight="700">RIDE reaches 1.96× speedup on false sharing at 4–32 cores</text>
+<text x="70" y="88" font-size="16" fill="#44545d">Cycle speedup versus a matched conventional directory; V1, think time 4</text>
+<line x1="105" y1="500.0" x2="940" y2="500.0" stroke="#d9e0e3" stroke-width="1"/>
+<text x="91" y="505.0" text-anchor="end" font-size="13" fill="#44545d">0.0</text>
+<line x1="105" y1="420.5" x2="940" y2="420.5" stroke="#d9e0e3" stroke-width="1"/>
+<text x="91" y="425.5" text-anchor="end" font-size="13" fill="#44545d">0.5</text>
+<line x1="105" y1="340.9" x2="940" y2="340.9" stroke="#d9e0e3" stroke-width="1"/>
+<text x="91" y="345.9" text-anchor="end" font-size="13" fill="#44545d">1.0</text>
+<line x1="105" y1="261.4" x2="940" y2="261.4" stroke="#d9e0e3" stroke-width="1"/>
+<text x="91" y="266.4" text-anchor="end" font-size="13" fill="#44545d">1.5</text>
+<line x1="105" y1="181.8" x2="940" y2="181.8" stroke="#d9e0e3" stroke-width="1"/>
+<text x="91" y="186.8" text-anchor="end" font-size="13" fill="#44545d">2.0</text>
+<polygon points="105.0,302.9 313.8,190.8 522.5,191.7 731.2,192.9 940.0,190.1 940.0,186.5 731.2,185.3 522.5,185.1 313.8,187.2 105.0,300.3" fill="#8CCEDE" opacity="0.48"/>
+<polyline points="105.0,301.6 313.8,189.0 522.5,188.4 731.2,189.1 940.0,188.3" fill="none" stroke="#3C7686" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="105.0" cy="301.6" r="6" fill="#61A9BD" stroke="#3C7686" stroke-width="2"/>
+<text x="105.0" y="286.6" text-anchor="middle" font-size="14" font-weight="700">1.25×</text>
+<text x="105.0" y="528" text-anchor="middle" font-size="14">2</text>
+<circle cx="313.8" cy="189.0" r="6" fill="#61A9BD" stroke="#3C7686" stroke-width="2"/>
+<text x="313.8" y="174.0" text-anchor="middle" font-size="14" font-weight="700">1.95×</text>
+<text x="313.8" y="528" text-anchor="middle" font-size="14">4</text>
+<circle cx="522.5" cy="188.4" r="6" fill="#61A9BD" stroke="#3C7686" stroke-width="2"/>
+<text x="522.5" y="173.4" text-anchor="middle" font-size="14" font-weight="700">1.96×</text>
+<text x="522.5" y="528" text-anchor="middle" font-size="14">8</text>
+<circle cx="731.2" cy="189.1" r="6" fill="#61A9BD" stroke="#3C7686" stroke-width="2"/>
+<text x="731.2" y="174.1" text-anchor="middle" font-size="14" font-weight="700">1.95×</text>
+<text x="731.2" y="528" text-anchor="middle" font-size="14">16</text>
+<circle cx="940.0" cy="188.3" r="6" fill="#61A9BD" stroke="#3C7686" stroke-width="2"/>
+<text x="940.0" y="173.3" text-anchor="middle" font-size="14" font-weight="700">1.96×</text>
+<text x="940.0" y="528" text-anchor="middle" font-size="14">32</text>
+<line x1="105" y1="150" x2="105" y2="500" stroke="#53636c" stroke-width="1.5"/>
+<line x1="105" y1="500" x2="940" y2="500" stroke="#53636c" stroke-width="1.5"/>
+<text x="522.5" y="558" text-anchor="middle" font-size="15">Cores</text>
+<text transform="translate(28 325.0) rotate(-90)" text-anchor="middle" font-size="15">Cycle speedup (×)</text>
+<line x1="133" y1="592" x2="169" y2="592" stroke="#3C7686" stroke-width="4"/>
+<circle cx="151" cy="592" r="5" fill="#61A9BD" stroke="#3C7686" stroke-width="2"/>
+<text x="179" y="597" font-size="13">Mean paired-seed speedup</text>
+<rect x="485" y="582" width="36" height="18" fill="#8CCEDE" opacity="0.55"/>
+<text x="531" y="597" font-size="13">95% t interval (n=5)</text>
+<text x="70" y="624" font-size="12" fill="#44545d">Mean of per-seed cycle ratios; workload 3, 1,000 operations/core, 16 sets, 4 words/line. The V1 archived cycle counters are exact.</text>
+</g></svg>
