@@ -4,7 +4,7 @@
 module dir_l1 #(
     parameter integer SETS=4, LINE_WORDS=2, AW=6, DW=32, HOP=1, OFF=1,
     // Ownership hold: 0 off, else longest probe deferral after a fill.
-    HOLD=0, ADAPT=0
+    HOLD=0, GAP=0
 )(
     input wire clk, rst,
     // Core side. Hold a request until ready. Responses cannot be stalled.
@@ -19,6 +19,8 @@ module dir_l1 #(
     output reg [1:0] out_type,
     output reg [AW-OFF-1:0] out_line,
     output wire [DW*LINE_WORDS-1:0] out_data,
+    output wire [OFF:0] out_word,
+    output wire [DW-1:0] out_value,
     input wire out_taken,
     // Probe channel. The reply is combinational in the accepting cycle.
     input wire pr_valid, pr_inv,
@@ -55,18 +57,19 @@ module dir_l1 #(
     wire [AW-OFF-1:0] rline=req_addr[AW-1:OFF], aline=addr[AW-1:OFF];
     wire [SW-1:0] rset=rline%SETS, aset=aline%SETS, pset=pr_line%SETS;
     wire [OFF:0] rword=req_addr%LINE_WORDS, aword=addr%LINE_WORDS;
+    // A store miss carries its word, so home can complete it in passing.
+    assign out_word=aword;
+    assign out_value=value;
 
-    // Bounded ownership hold. A new owner may defer probes of that line for
-    // HOLD cycles after its fill. A miss ends the hold, as no hit can follow.
-    // With ADAPT a two-bit score gates it. Losing a line and missing on it
-    // next raises the score. A deferral that earned no hit lowers it.
-    localparam integer KW=$clog2(HOLD+1)+1;
+    // Bounded ownership hold. A new owner defers probes of the line it just
+    // filled for at most HOLD cycles, and only while its hits stay less than
+    // GAP cycles apart (GAP=0 removes that test). A miss ends the hold.
+    localparam integer KW=$clog2(HOLD+1)+1, GW=$clog2(GAP+1)+1;
     reg [KW-1:0] hold_left;
-    reg [AW-OFF-1:0] hold_line, lost_line;
-    reg [1:0] score;
-    reg lost, deferred, earned;
+    reg [GW-1:0] quiet;
+    reg [AW-OFF-1:0] hold_line;
     wire defer=HOLD!=0 && hold_left!=0 && hold_line==pr_line &&
-        fsm==READY && (ADAPT==0 || score[1]);
+        fsm==READY && (GAP==0 || quiet<GAP);
 
     // The probe wins unless it also won the previous contested cycle.
     wire want_core=!rst && fsm==READY && req_valid;
@@ -94,8 +97,7 @@ module dir_l1 #(
             fsm<=READY; vb_valid<=0; out_pending<=0; out_left<=0;
             core_turn<=0; out_type<=0; out_line<=0; vb_line<=0; vb_data<=0;
             addr<=0; value<=0; wr<=0; resp_data<=0;
-            hold_left<=0; hold_line<=0; lost_line<=0; score<=0;
-            lost<=0; deferred<=0; earned<=0;
+            hold_left<=0; hold_line<=0; quiet<=0;
             for(k=0;k<SETS;k=k+1) begin
                 state[k]<=I; tags[k]<=0; cache[k]<=0;
             end
@@ -104,22 +106,11 @@ module dir_l1 #(
             if(out_taken) out_pending<=0;
             if(HOLD!=0) begin
                 if(hold_left!=0) hold_left<=hold_left-1'b1;
-                if(pr_valid && defer) begin
-                    deferred<=1;
-                    if(local_hit && rline==hold_line) earned<=1;
-                end
-                if(pr_ready && pr_line==hold_line) begin
-                    lost<=pr_hit; lost_line<=pr_line;
-                    if(deferred && !earned && score!=0) score<=score-1'b1;
-                    deferred<=0; earned<=0;
-                end
-                if(req_ready && !local_hit) begin
-                    hold_left<=0; lost<=0;
-                    if(lost && lost_line==rline && score!=3) score<=score+1'b1;
-                end
-                if(gr_valid && fsm==WAITGET && gr_state!=S) begin
-                    hold_left<=HOLD; hold_line<=aline;
-                    deferred<=0; earned<=0;
+                if(local_hit && rline==hold_line) quiet<=0;
+                else if(quiet<GAP) quiet<=quiet+1'b1;
+                if(req_ready && !local_hit) hold_left<=0;
+                if(gr_valid && fsm==WAITGET && gr_state>=E) begin
+                    hold_left<=HOLD; hold_line<=aline; quiet<=0;
                 end
             end
             if(pr_ready) core_turn<=1;
@@ -147,7 +138,9 @@ module dir_l1 #(
                 end else begin
                     // Clean victims leave silently, so home sharer
                     // information is a superset of the real sharers.
-                    if(!hit) state[rset]<=I;
+                    // An upgrade gives up its S copy too: the grant carries
+                    // data, and riders may write the line before it arrives.
+                    state[rset]<=I;
                     out_type<=req_write ? GETM : GETS; out_line<=rline;
                     fsm<=WAITGET;
                 end
@@ -159,8 +152,11 @@ module dir_l1 #(
                     out_type<=wr ? GETM : GETS; out_line<=aline;
                     fsm<=WAITGET;
                 end else begin
-                    state[aset]<=gr_state; tags[aset]<=aline;
-                    cache[aset]<=filled;
+                    // Grant state I completes the access without a copy.
+                    if(gr_state!=I) begin
+                        state[aset]<=gr_state; tags[aset]<=aline;
+                        cache[aset]<=filled;
+                    end
                     resp_valid<=1;
                     resp_data<=filled[aword*DW+:DW];
                     fsm<=READY;

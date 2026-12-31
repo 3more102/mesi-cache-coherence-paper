@@ -4,7 +4,7 @@
 module tb_arch #(
     parameter integer ARCH=2, P=4, BANKS=1, L=4, SETS=16, A=12, D=32,
     BUS=3, HOP=1, M=0, GRAIN=1, PROTO=1, WL=6, N=1000, SEED=1, CHECK=1, GAPS=0,
-    HOLD=0, ADAPT=0
+    HOLD=0, GAP=0, RIDE=0
 );
     localparam integer OFF=$clog2(L), NL=(1<<A)/L, NT=P*SETS;
     integer wl=WL, seed=SEED, think=0;   // +wl= and +seed= override without a rebuild
@@ -15,7 +15,11 @@ module tb_arch #(
     wire [P-1:0] ready, resp;
     wire [D*P-1:0] result;
     integer hits=0, txns=0, lookups=0, useful=0, dirty=0, puts=0, evicts=0;
-    integer busy_cycles=0, grants=0;
+    integer busy_cycles=0, rides=0;
+    // Message bytes: 8 per header, one word per carried store value or rider
+    // reply, one line per data transfer. A bus broadcast counts as one message.
+    integer bytes=0;
+    localparam integer WB=(D+7)/8, LB=L*WB;
     reg measuring=0;
     integer checks=0;
     // Race coverage, directory only.
@@ -38,6 +42,7 @@ module tb_arch #(
         always @(negedge clk) if(measuring) begin
             if(lh) hits=hits+1;
             if(|resp && !lh) begin
+                bytes=bytes+8+LB;   // upgrades are not distinguished here
                 txns=txns+1; lookups=lookups+P-1; useful=useful+copies;
             end
             if(busy) busy_cycles=busy_cycles+1;
@@ -48,9 +53,12 @@ module tb_arch #(
             clk,rst,valid,wr,addr,data,ready,resp,result,busy,h,u,d,txn,ev);
         always @(posedge clk) if(measuring) begin
             hits=hits+ones(h);
-            if(txn) begin txns=txns+1; lookups=lookups+P-1; end
+            if(txn) begin
+                txns=txns+1; lookups=lookups+P-1;
+                bytes=bytes+8+(dut.held ? 0 : LB);
+            end
             useful=useful+ones(u); dirty=dirty+ones(d);
-            if(ev) puts=puts+1;
+            if(ev) begin puts=puts+1; bytes=bytes+8+LB; end
             if(busy) busy_cycles=busy_cycles+1;
         end
         if(CHECK) begin : g_check
@@ -67,13 +75,22 @@ module tb_arch #(
         end
     end else begin : g_dir
         wire [BANKS-1:0] busy;
-        wire [P-1:0] h,g,w,pr,u,d,gr;
-        mesi_directory #(P,BANKS,L,SETS,A,D,HOP,M,GRAIN,PROTO,HOLD,ADAPT) dut(
-            clk,rst,valid,wr,addr,data,ready,resp,result,busy,h,g,w,pr,u,d,gr);
+        wire [P-1:0] h,g,w,pr,u,d,gr,rd;
+        mesi_directory #(P,BANKS,L,SETS,A,D,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE) dut(
+            clk,rst,valid,wr,addr,data,ready,resp,result,busy,h,g,w,pr,u,d,gr,rd);
         integer n;
+        // Store requests carry their word only when riding is built in.
+        wire [P-1:0] otw;
+        for(gp=0;gp<P;gp=gp+1) begin : g_t
+            assign otw[gp]=RIDE!=0 && dut.otype[2*gp];
+        end
         always @(posedge clk) if(measuring) begin
             hits=hits+ones(h); txns=txns+ones(g); lookups=lookups+ones(pr);
             useful=useful+ones(u); dirty=dirty+ones(d); puts=puts+ones(w);
+            rides=rides+ones(rd);
+            // Request, grant and unblock headers; probe and reply headers.
+            bytes=bytes+ones(g)*8+ones(g & otw)*WB+(ones(gr)-ones(rd))*(16+LB)+ones(rd)*(8+WB)
+                +ones(pr)*16+ones(d)*LB+ones(w)*(16+LB);
             for(n=0;n<BANKS;n=n+1) if(busy[n]) busy_cycles=busy_cycles+1;
         end
         if(CHECK) begin : g_check
@@ -144,7 +161,8 @@ module tb_arch #(
 
     // Independent stream per port.
     reg [31:0] rng [0:P-1];
-    reg [31:0] gap_rng;
+    reg [31:0] gap_rng, nap_rng [0:P-1];
+    integer nap [0:P-1];
     integer issued [0:P-1], done [0:P-1], since [0:P-1];
     reg outstanding [0:P-1];
     reg pend_wr [0:P-1];
@@ -183,6 +201,25 @@ module tb_arch #(
                     else begin ln=pend_addr[p]/L; wd=0; w=1; end
                 end
                 8: begin ln=(32*p+r1[12:8])%NL; w=r1[2:0]<3; end          // capacity
+                10: begin ln=64+16*p+(issued[p]/L)%16; wd=issued[p]%L;     // private stream, 25% store
+                    if((issued[p]/(16*L))%2==1) ln=(ln+16*P)%NL; w=(wd==L-1); end
+                11: begin ln=r1[11:8]; w=(r2[7:0]<13); end              // 95% read, 16 hot lines
+                12: begin ln=r1[11:8]; w=(r2[7:0]<205); end             // 80% write, 16 hot lines
+                13: begin ln=64+16*p; wd=p%L; w=1; end                  // false sharing, padded control
+                14: begin                                              // mixed contention
+                    w=r1[2:0]<3;
+                    if(r2[15:8]<26) begin ln=p/L; wd=p%L; w=1; end      // 10% falsely shared store
+                    else if(r2[15:8]<39) begin ln=0; wd=0; w=r1[0]; end // 5% one hot word
+                    else if(r2[15:8]<64) ln=r1[13:8];                   // 10% shared region
+                    else ln=64+16*p+r1[11:8];
+                end
+                15: begin                                              // hot read-modify-write, then private
+                    case(issued[p]%8)
+                        0: begin ln=r1[8]; wd=0; w=0; end
+                        1: begin ln=pend_addr[p]/L; wd=0; w=1; end
+                        default: ln=64+16*p+r1[11:8];
+                    endcase
+                end
                 default: begin                                         // verification mix
                     ln=r1[8] ? r1[31:9]%4 : r1[31:9]%NL;
                 end
@@ -219,6 +256,9 @@ module tb_arch #(
             if(j>worst) worst=j;
             hist[j<HB ? j : HB-1]=hist[j<HB ? j : HB-1]+1;
             outstanding[i]=0;
+            // Think time after this response, uniform with the given mean.
+            nap_rng[i]=step(nap_rng[i]);
+            nap[i]=(nap_rng[i]>>4)%(2*think+1);
         end
         for(i=0;i<P;i=i+1) if(fired[i]) begin
             valid[i]=0;
@@ -228,13 +268,15 @@ module tb_arch #(
         clk=0;
         for(i=0;i<P;i=i+1) if(!valid[i] && !outstanding[i] && issued[i]<N) begin
             gap_rng=step(gap_rng);
-            // Mean think time in cycles between a response and the next offer.
-            if((GAPS==0 || gap_rng[1:0]==0) &&
-               (think==0 || (gap_rng>>4)%(think+1)==0)) begin
+            if(nap[i]!=0) nap[i]=nap[i]-1;
+            else if(GAPS==0 || gap_rng[1:0]==0) begin
                 pick(i); issued[i]=issued[i]+1; since[i]=cyc;
             end
         end
-        if(cyc>N*P*(200*(HOP+M+BUS+1)+HOLD+think)) $fatal(1,"deadlock or livelock done=%0d",finished);
+        // Covers deadlock, livelock and starvation of any single core.
+        for(i=0;i<P;i=i+1)
+            if((valid[i] || outstanding[i]) && cyc-since[i]>64*P*(4*HOP+2*M+BUS+4)+2*P*HOLD)
+                $fatal(1,"starved port %0d after %0d cycles",i,cyc-since[i]);
         #1;
     end endtask
     task restart; begin
@@ -248,6 +290,7 @@ module tb_arch #(
             issued[i]=0; done[i]=0; outstanding[i]=0; port_sum[i]=0; since[i]=0;
             pend_wr[i]=0; pend_addr[i]=0; pend_data[i]=0;
             rng[i]=32'h9e3779b9*(seed*64+i+1)^32'h5bd1e995;
+            nap[i]=0; nap_rng[i]=32'h2545f491*(seed*64+i+1)^32'h6c078965;
         end
         gap_rng=32'h341c4d23+seed;
         cyc=0; finished=0; sum_lat=0; worst=0;
@@ -280,13 +323,13 @@ module tb_arch #(
         for(i=0;i<P;i=i+1) begin
             js=js+N/port_sum[i]; jq=jq+(N/port_sum[i])*(N/port_sum[i]);
         end
-        if(CHECK) $display("PASS arch=%0d P=%0d B=%0d L=%0d S=%0d hop=%0d mem=%0d grain=%0d proto=%0d hold=%0d adapt=%0d wl=%0d seed=%0d ops=%0d txns=%0d probes=%0d dirty=%0d puts=%0d checks=%0d stale=%0d vbprobe=%0d lostupg=%0d refetch=%0d fwd=%0d parallel=%0d",
-            ARCH,P,BANKS,L,SETS,HOP,M,GRAIN,PROTO,HOLD,ADAPT,wl,seed,N*P,txns,lookups,dirty,puts,checks,
-            c_stale,c_vb,c_upg,c_refetch,c_fwd,c_par);
-        else $display("ROW,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0.4f,%0d,%0d,%0d,%0.5f,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
-            ARCH,P,BANKS,L,SETS,BUS,HOP,M,GRAIN,PROTO,HOLD,ADAPT,wl,seed,think,N*P,cyc,
+        if(CHECK) $display("PASS arch=%0d P=%0d B=%0d L=%0d S=%0d hop=%0d mem=%0d grain=%0d proto=%0d hold=%0d gap=%0d ride=%0d wl=%0d seed=%0d ops=%0d txns=%0d probes=%0d dirty=%0d puts=%0d checks=%0d stale=%0d vbprobe=%0d lostupg=%0d refetch=%0d fwd=%0d parallel=%0d rides=%0d",
+            ARCH,P,BANKS,L,SETS,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE,wl,seed,N*P,txns,lookups,dirty,puts,checks,
+            c_stale,c_vb,c_upg,c_refetch,c_fwd,c_par,rides);
+        else $display("ROW,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0.4f,%0d,%0d,%0d,%0.5f,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
+            ARCH,P,BANKS,L,SETS,BUS,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE,wl,seed,think,N*P,cyc,
             sum_lat/(N*P),p50,p99,worst,js*js/(P*jq),
-            hits,txns,lookups,useful,dirty,puts,busy_cycles);
+            hits,txns,lookups,useful,dirty,puts,busy_cycles,rides,bytes);
         $finish;
     end
 endmodule

@@ -8,7 +8,8 @@ import sys
 here = Path(__file__).resolve().parent
 rtl = here.parent
 sys.path.insert(0, str(rtl))
-from mutations import MUTATIONS  # noqa: E402
+from mutations import MUTATIONS, PROGRESS_MUTATIONS  # noqa: E402
+MUTATIONS = {**MUTATIONS, **PROGRESS_MUTATIONS}
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("--out", type=Path, required=True)
@@ -18,10 +19,10 @@ p.add_argument("--mutant", choices=("none", *MUTATIONS), default="none")
 p.add_argument("--timeout", type=int, default=3000)
 for name, value in dict(PORTS=2, BANKS=1, LINE_WORDS=2, SETS=2, AW=3, DW=2,
                         HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1,
-                        HOLD=0, ADAPT=0).items():
+                        HOLD=0, GAP=0).items():
     p.add_argument("--" + name, type=int, default=value)
 a = p.parse_args()
-names = "PORTS BANKS LINE_WORDS SETS AW DW HOP MEM_CYCLES GRAIN PROTOCOL HOLD ADAPT".split()
+names = "PORTS BANKS LINE_WORDS SETS AW DW HOP MEM_CYCLES GRAIN PROTOCOL HOLD GAP".split()
 params = " ".join(f"-set {n} {getattr(a, n)}" for n in names)
 
 

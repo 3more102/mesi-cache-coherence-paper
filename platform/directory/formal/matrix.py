@@ -9,7 +9,7 @@ import time
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent))
-from mutations import MUTATIONS  # noqa: E402
+from mutations import MUTATIONS, PROGRESS_MUTATIONS  # noqa: E402
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("--out", type=Path, required=True)
@@ -20,7 +20,7 @@ a = p.parse_args()
 
 SMALL = "--SETS 1 --AW 2 --DW 1"
 PROVE = ["", "--PROTOCOL 0", "--BANKS 2 --HOP 2 --MEM_CYCLES 2", "--SETS 1 --LINE_WORDS 1 --AW 2 --DW 4",
-         "--HOLD 3", "--HOLD 3 --ADAPT 1 --BANKS 2",
+         "--HOLD 3", "--HOLD 3 --GAP 2 --BANKS 2",
          "--PORTS 4", "--PORTS 4 --GRAIN 2", "--PORTS 4 --BANKS 2", "--PORTS 4 --BANKS 2 --PROTOCOL 0",
          "--PORTS 8 --BANKS 2 --GRAIN 4", "--PORTS 8 --BANKS 2"]
 if a.quick:
@@ -28,6 +28,7 @@ if a.quick:
 jobs = [(f"prove{i}", f"--mode prove --depth 2 {x}") for i, x in enumerate(PROVE)]
 jobs.append(("cover", f"--mode cover --depth 24 {SMALL}"))
 jobs += [(m, f"--mode bmc --depth 18 --mutant {m} {SMALL}") for m in MUTATIONS]
+jobs += [(m, f"--mode bmc --depth 18 --mutant {m} --HOLD 3 {SMALL}") for m in PROGRESS_MUTATIONS]
 a.out.mkdir(parents=True, exist_ok=False)
 
 

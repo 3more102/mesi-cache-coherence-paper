@@ -2,13 +2,18 @@
 // Home bank: backing store, in-memory directory, one blocking transaction.
 module dir_bank #(
     parameter integer PORTS=2, BANKS=1, LINE_WORDS=2, AW=6, DW=32,
-    HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1, OFF=1
+    HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1, OFF=1,
+    // Bit 0: waiting accesses ride on a store transaction for their line.
+    // Bit 1: waiting loads ride on a load transaction.
+    RIDE=0
 )(
     input wire clk, rst,
     input wire [PORTS-1:0] rq_valid,
     input wire [2*PORTS-1:0] rq_type,
     input wire [(AW-OFF)*PORTS-1:0] rq_line,
     input wire [DW*LINE_WORDS*PORTS-1:0] rq_data,
+    input wire [(OFF+1)*PORTS-1:0] rq_word,
+    input wire [DW*PORTS-1:0] rq_value,
     output reg [PORTS-1:0] rq_take,
     output wire [PORTS-1:0] pr_valid,
     output reg pr_inv,
@@ -16,12 +21,12 @@ module dir_bank #(
     input wire [PORTS-1:0] pr_ready, pr_dirty,
     input wire [DW*LINE_WORDS*PORTS-1:0] pr_data,
     output wire [PORTS-1:0] gr_valid,
-    output reg [2:0] gr_state,
+    output wire [2:0] gr_kind,
     output reg [DW*LINE_WORDS-1:0] gr_data,
     output wire gr_put,
     output wire busy
 );
-    localparam [2:0] S=1,E=2,M=3;
+    localparam [2:0] I=0,S=1,E=2,M=3;
     localparam [1:0] GETS=0,GETM=1,PUTM=2;
     localparam [2:0] IDLE=0,LOOKUP=1,PROBE=2,ACK=3,MEMORY=4,GRANT=5,UNBLOCK=6;
     localparam integer LW=DW*LINE_WORDS, PW=$clog2(PORTS),
@@ -39,11 +44,38 @@ module dir_bank #(
     reg [AW-OFF-1:0] line;
     reg [LW-1:0] data;
     reg [PORTS-1:0] pend;
+    reg [2:0] gr_state;
     wire [XW-1:0] x=line/BANKS;
     assign busy=fsm!=IDLE;
     assign pr_line=line;
     assign pr_valid=fsm==PROBE && left==0 ? pend : 0;
-    assign gr_valid=fsm==GRANT && left==0 ? {{(PORTS-1){1'b0}},1'b1}<<src : 0;
+
+    // Riders. When the grant is due, home holds the newest data and no other
+    // core has a conflicting copy. Requests already waiting here for the same
+    // line complete first, one per cycle. The winner goes last. The set is
+    // fixed on the first grant cycle, so the winner cannot be starved.
+    wire [PORTS-1:0] elig;
+    reg [PORTS-1:0] riders, ride_bit;
+    reg [PW-1:0] rider;
+    reg closed;
+    integer e;
+    genvar g;
+    generate for(g=0;g<PORTS;g=g+1) begin : g_elig
+        assign elig[g]=RIDE!=0 && rq_valid[g] && rq_line[(AW-OFF)*g+:AW-OFF]==line &&
+            ((kind==GETM && RIDE%2==1 && rq_type[2*g+:2]!=PUTM) ||
+             (kind==GETS && RIDE/2==1 && rq_type[2*g+:2]==GETS));
+    end endgenerate
+    wire [PORTS-1:0] ride_set=closed ? riders : elig;
+    wire due=!rst && fsm==GRANT && left==0;
+    wire riding=due && ride_set!=0;
+    always @* begin
+        rider=0;
+        for(e=PORTS-1;e>=0;e=e-1) if(ride_set[e]) rider=e[PW-1:0];
+        ride_bit=0;
+        if(riding) ride_bit[rider]=1;
+    end
+    assign gr_valid=riding ? ride_bit : due ? {{(PORTS-1){1'b0}},1'b1}<<src : 0;
+    assign gr_kind=!riding ? gr_state : kind==GETM ? I : S;
     assign gr_put=kind==PUTM;
 
     reg [PW-1:0] choice;
@@ -56,6 +88,7 @@ module dir_bank #(
             if(!any && rq_valid[c]) begin any=1; choice=c[PW-1:0]; end
         end
         if(!rst && fsm==IDLE && any) rq_take[choice]=1;
+        rq_take=rq_take|ride_bit;
     end
 
     wire is_owned=owned[x];
@@ -92,6 +125,7 @@ module dir_bank #(
         if(rst) begin
             fsm<=IDLE; left<=0; turn<=0; src<=0; kind<=0; line<=0; data<=0;
             pend<=0; pr_inv<=0; gr_state<=0; gr_data<=0; supplied_q<=0;
+            closed<=0; riders<=0;
             owned<=0;
             for(k=0;k<NL;k=k+1) begin mem[k]<=0; info[k]<=0; end
         end else begin
@@ -143,7 +177,18 @@ module dir_bank #(
                 end
                 ACK: if(left==0) finish_data(supplied_q);
                 MEMORY: if(left==0) begin fsm<=GRANT; left<=HOP-1; end
-                GRANT: if(left==0) begin
+                GRANT: if(riding) begin
+                    closed<=1;
+                    riders<=ride_set & ~ride_bit;
+                    if(kind==GETS) begin
+                        // Several readers now: a sole E grant becomes S.
+                        gr_state<=S;
+                        owned[x]<=0;
+                        info[x]<=(gr_state==E ? src_bit : entry)|(one<<(rider/GRAIN));
+                    end else if(rq_type[2*rider+:2]==GETM)
+                        gr_data[rq_word[(OFF+1)*rider+:OFF+1]*DW+:DW]<=rq_value[DW*rider+:DW];
+                end else if(left==0) begin
+                    closed<=0;
                     // Unblock closes the grant/probe race on this line.
                     fsm<=kind==PUTM ? IDLE : UNBLOCK; left<=HOP-1;
                 end

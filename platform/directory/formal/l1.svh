@@ -36,6 +36,7 @@ always @(posedge clk) begin
        pr_valid && !gr_valid && !defer) assert(pr_ready);
     // A deferral is bounded: its timer restarts only on a new fill.
     assert(hold_left<=HOLD);
+    if(pr_valid && defer) assert(hold_left!=0);
     if(!$past(rst) && $past(hold_left!=0 && !gr_valid)) assert(hold_left<$past(hold_left));
   end
 end

@@ -24,7 +24,7 @@ for seed in 1 2 3; do
         queue ARCH=2 P=16 BANKS=8 SETS=8 L=4 A=7 HOP=2 WL=9 N=100 SEED=$seed GAPS=$gaps
         queue ARCH=2 P=32 BANKS=8 SETS=8 L=4 A=7 GRAIN=8 M=1 WL=9 N=60 SEED=$seed GAPS=$gaps
         queue ARCH=2 P=4 BANKS=2 SETS=2 L=2 A=5 HOLD=9 WL=9 N=400 SEED=$seed GAPS=$gaps
-        queue ARCH=2 P=8 BANKS=4 SETS=2 L=4 A=6 HOLD=20 ADAPT=1 HOP=2 WL=9 N=200 SEED=$seed GAPS=$gaps
+        queue ARCH=2 P=8 BANKS=4 SETS=2 L=4 A=6 HOLD=20 GAP=5 HOP=2 WL=9 N=200 SEED=$seed GAPS=$gaps
         queue ARCH=1 P=2 SETS=1 L=1 A=3 D=8 WL=9 N=600 SEED=$seed GAPS=$gaps
         queue ARCH=1 P=4 SETS=2 L=2 A=5 M=3 WL=9 N=400 SEED=$seed GAPS=$gaps
         queue ARCH=1 P=8 SETS=4 L=4 A=6 BUS=1 WL=9 N=200 SEED=$seed GAPS=$gaps PROTO=0
@@ -34,7 +34,7 @@ done
 # Every measured workload once per architecture with invariants enabled.
 for wl in 0 1 2 3 4 5 6 7 8; do
     for arch in 0 1 2; do queue ARCH=$arch P=8 BANKS=4 SETS=16 A=9 WL=$wl N=150; done
-    queue ARCH=2 P=8 BANKS=4 SETS=16 A=9 WL=$wl N=150 HOLD=16 ADAPT=1
+    queue ARCH=2 P=8 BANKS=4 SETS=16 A=9 WL=$wl N=150 HOLD=32 GAP=6
 done
 export SOURCES tmp
 job() {

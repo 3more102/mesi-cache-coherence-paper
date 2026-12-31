@@ -3,7 +3,7 @@
 module mesi_directory #(
     parameter integer PORTS=2, BANKS=1, LINE_WORDS=2, SETS=4, AW=6, DW=32,
     HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1,
-    HOLD=0, ADAPT=0
+    HOLD=0, GAP=0, RIDE=0
 )(
     input wire clk, rst,
     input wire [PORTS-1:0] req_valid, req_write,
@@ -14,7 +14,7 @@ module mesi_directory #(
     output wire [BANKS-1:0] bank_busy,
     // Single-cycle event strobes for measurement.
     output wire [PORTS-1:0] ev_hit, ev_get, ev_put, ev_probe, ev_useful,
-        ev_dirty, ev_grant
+        ev_dirty, ev_grant, ev_ride
 );
     localparam integer OFF=$clog2(LINE_WORDS), LA=AW-OFF, LW=DW*LINE_WORDS,
         BW=BANKS>1 ? $clog2(BANKS) : 1;
@@ -22,6 +22,8 @@ module mesi_directory #(
     wire [2*PORTS-1:0] otype;
     wire [LA*PORTS-1:0] oline;
     wire [LW*PORTS-1:0] odata, pdata;
+    wire [(OFF+1)*PORTS-1:0] oword;
+    wire [DW*PORTS-1:0] ovalue;
     // Indexed [bank][port].
     wire [PORTS-1:0] take [0:BANKS-1], prv [0:BANKS-1], prack [0:BANKS-1],
         grv [0:BANKS-1];
@@ -38,12 +40,12 @@ module mesi_directory #(
         end
         dir_bank #(.PORTS(PORTS),.BANKS(BANKS),.LINE_WORDS(LINE_WORDS),.AW(AW),
             .DW(DW),.HOP(HOP),.MEM_CYCLES(MEM_CYCLES),.GRAIN(GRAIN),
-            .PROTOCOL(PROTOCOL),.OFF(OFF)) bank(
+            .PROTOCOL(PROTOCOL),.OFF(OFF),.RIDE(RIDE)) bank(
             .clk(clk),.rst(rst),.rq_valid(rqv),.rq_type(otype),.rq_line(oline),
-            .rq_data(odata),.rq_take(take[b]),.pr_valid(prv[b]),
+            .rq_data(odata),.rq_word(oword),.rq_value(ovalue),.rq_take(take[b]),.pr_valid(prv[b]),
             .pr_inv(prinv[b]),.pr_line(prline[b]),.pr_ready(prack[b]),
             .pr_dirty(pdirty),.pr_data(pdata),.gr_valid(grv[b]),
-            .gr_state(grstate[b]),.gr_data(grdata[b]),.gr_put(grput[b]),
+            .gr_kind(grstate[b]),.gr_data(grdata[b]),.gr_put(grput[b]),
             .busy(bank_busy[b]));
     end
     for(p=0;p<PORTS;p=p+1) begin : g_core
@@ -71,13 +73,14 @@ module mesi_directory #(
             assign prack[b][p]=pready[p] && sel==b;
         end
         dir_l1 #(.SETS(SETS),.LINE_WORDS(LINE_WORDS),.AW(AW),.DW(DW),
-            .HOP(HOP),.OFF(OFF),.HOLD(HOLD),.ADAPT(ADAPT)) l1(
+            .HOP(HOP),.OFF(OFF),.HOLD(HOLD),.GAP(GAP)) l1(
             .clk(clk),.rst(rst),.req_valid(req_valid[p]),
             .req_write(req_write[p]),.req_addr(req_addr[AW*p+:AW]),
             .req_data(req_data[DW*p+:DW]),.req_ready(req_ready[p]),
             .resp_valid(resp_valid[p]),.resp_data(resp_data[DW*p+:DW]),
             .out_valid(ov[p]),.out_type(otype[2*p+:2]),.out_line(oline[LA*p+:LA]),
-            .out_data(odata[LW*p+:LW]),.out_taken(taken),
+            .out_data(odata[LW*p+:LW]),
+            .out_word(oword[(OFF+1)*p+:OFF+1]),.out_value(ovalue[DW*p+:DW]),.out_taken(taken),
             .pr_valid(any),.pr_inv(prinv[sel]),.pr_line(prline[sel]),
             .pr_ready(pready[p]),.pr_dirty(pdirty[p]),.pr_held(pheld[p]),
             .pr_data(pdata[LW*p+:LW]),.gr_valid(gv),.gr_state(gs),.gr_data(gd),
@@ -88,6 +91,7 @@ module mesi_directory #(
         assign ev_useful[p]=pready[p] && pheld[p];
         assign ev_dirty[p]=pready[p] && pdirty[p];
         assign ev_grant[p]=gv && !gput;
+        assign ev_ride[p]=gv && !gput && gs==0;
     end
     endgenerate
 endmodule
