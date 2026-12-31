@@ -788,3 +788,291 @@ Up-via summary (total 147431):
 
 
 [INFO DRT-0195] Start 4th optimization iteration.
+    Completing 10% with 162 violations.
+    elapsed time = 00:00:00, memory = 770.74 (MB).
+    Completing 20% with 162 violations.
+    elapsed time = 00:00:00, memory = 770.93 (MB).
+    Completing 30% with 126 violations.
+    elapsed time = 00:00:01, memory = 757.93 (MB).
+    Completing 40% with 126 violations.
+    elapsed time = 00:00:01, memory = 772.51 (MB).
+    Completing 50% with 126 violations.
+    elapsed time = 00:00:01, memory = 773.98 (MB).
+    Completing 60% with 95 violations.
+    elapsed time = 00:00:05, memory = 744.67 (MB).
+    Completing 70% with 95 violations.
+    elapsed time = 00:00:06, memory = 768.29 (MB).
+    Completing 80% with 32 violations.
+    elapsed time = 00:00:07, memory = 742.66 (MB).
+    Completing 90% with 32 violations.
+    elapsed time = 00:00:07, memory = 742.75 (MB).
+    Completing 100% with 1 violations.
+    elapsed time = 00:00:08, memory = 742.75 (MB).
+[INFO DRT-0199]   Number of violations = 1.
+Viol/Layer      metal2
+Short                1
+[INFO DRT-0267] cpu time = 00:00:10, elapsed time = 00:00:09, memory = 754.69 (MB), peak = 1032.22 (MB)
+Total wire length = 337246 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 82497 um.
+Total wire length on LAYER metal3 = 107065 um.
+Total wire length on LAYER metal4 = 57886 um.
+Total wire length on LAYER metal5 = 46880 um.
+Total wire length on LAYER metal6 = 28184 um.
+Total wire length on LAYER metal7 = 8462 um.
+Total wire length on LAYER metal8 = 3836 um.
+Total wire length on LAYER metal9 = 2225 um.
+Total wire length on LAYER metal10 = 208 um.
+Total number of vias = 147495.
+Up-via summary (total 147495):
+
+-----------------
+ active         0
+ metal1     63978
+ metal2     67123
+ metal3      9826
+ metal4      3978
+ metal5      1898
+ metal6       434
+ metal7       165
+ metal8        85
+ metal9         8
+-----------------
+       147495
+
+
+[INFO DRT-0195] Start 5th guides tiles iteration.
+    Completing 50% with 1 violations.
+    elapsed time = 00:00:00, memory = 752.69 (MB).
+    Completing 100% with 1 violations.
+    elapsed time = 00:00:00, memory = 752.69 (MB).
+[INFO DRT-0199]   Number of violations = 1.
+Viol/Layer      metal2
+Short                1
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 752.69 (MB), peak = 1032.22 (MB)
+Total wire length = 337246 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 82497 um.
+Total wire length on LAYER metal3 = 107065 um.
+Total wire length on LAYER metal4 = 57886 um.
+Total wire length on LAYER metal5 = 46880 um.
+Total wire length on LAYER metal6 = 28184 um.
+Total wire length on LAYER metal7 = 8462 um.
+Total wire length on LAYER metal8 = 3836 um.
+Total wire length on LAYER metal9 = 2225 um.
+Total wire length on LAYER metal10 = 208 um.
+Total number of vias = 147495.
+Up-via summary (total 147495):
+
+-----------------
+ active         0
+ metal1     63978
+ metal2     67123
+ metal3      9826
+ metal4      3978
+ metal5      1898
+ metal6       434
+ metal7       165
+ metal8        85
+ metal9         8
+-----------------
+       147495
+
+
+[INFO DRT-0195] Start 6th stubborn tiles iteration.
+    Completing 10% with 1 violations.
+    elapsed time = 00:00:03, memory = 780.12 (MB).
+    Completing 20% with 1 violations.
+    elapsed time = 00:00:05, memory = 785.84 (MB).
+    Completing 30% with 1 violations.
+    elapsed time = 00:00:07, memory = 778.54 (MB).
+    Completing 40% with 1 violations.
+    elapsed time = 00:00:09, memory = 760.69 (MB).
+    Completing 50% with 1 violations.
+    elapsed time = 00:00:14, memory = 766.52 (MB).
+    Completing 60% with 1 violations.
+    elapsed time = 00:00:16, memory = 766.81 (MB).
+    Completing 70% with 1 violations.
+    elapsed time = 00:00:19, memory = 781.24 (MB).
+    Completing 80% with 1 violations.
+    elapsed time = 00:00:21, memory = 776.36 (MB).
+    Completing 90% with 1 violations.
+    elapsed time = 00:00:23, memory = 776.36 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:33, memory = 734.41 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:46, elapsed time = 00:00:34, memory = 734.91 (MB), peak = 1032.22 (MB)
+Total wire length = 337246 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 82504 um.
+Total wire length on LAYER metal3 = 107064 um.
+Total wire length on LAYER metal4 = 57883 um.
+Total wire length on LAYER metal5 = 46883 um.
+Total wire length on LAYER metal6 = 28178 um.
+Total wire length on LAYER metal7 = 8462 um.
+Total wire length on LAYER metal8 = 3836 um.
+Total wire length on LAYER metal9 = 2225 um.
+Total wire length on LAYER metal10 = 208 um.
+Total number of vias = 147499.
+Up-via summary (total 147499):
+
+-----------------
+ active         0
+ metal1     63978
+ metal2     67128
+ metal3      9827
+ metal4      3978
+ metal5      1896
+ metal6       434
+ metal7       165
+ metal8        85
+ metal9         8
+-----------------
+       147499
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 337246 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 82504 um.
+Total wire length on LAYER metal3 = 107064 um.
+Total wire length on LAYER metal4 = 57883 um.
+Total wire length on LAYER metal5 = 46883 um.
+Total wire length on LAYER metal6 = 28178 um.
+Total wire length on LAYER metal7 = 8462 um.
+Total wire length on LAYER metal8 = 3836 um.
+Total wire length on LAYER metal9 = 2225 um.
+Total wire length on LAYER metal10 = 208 um.
+Total number of vias = 147499.
+Up-via summary (total 147499):
+
+-----------------
+ active         0
+ metal1     63978
+ metal2     67128
+ metal3      9827
+ metal4      3978
+ metal5      1896
+ metal6       434
+ metal7       165
+ metal8        85
+ metal9         8
+-----------------
+       147499
+
+
+[INFO DRT-0267] cpu time = 00:10:32, elapsed time = 00:12:09, memory = 734.91 (MB), peak = 1032.22 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 757.11s
+[INFO DPL-0001] Placed 14584 filler instances.
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file /opt/pdk/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation mesi_directory (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 80628 rc segments
+[INFO RCX-0439] Coupling Cap extraction mesi_directory ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 47% of 149541 wires extracted
+[INFO RCX-0442] 100% of 149541 wires extracted
+[INFO RCX-0045] Extract 20373 nets, 99285 rsegs, 99285 caps, 248016 ccs
+[INFO RCX-0443] 20373 nets finished
+RESULT setup_wns -3.0763136482647724e-10
+RESULT hold_wns 5.744237030480548e-11
+Startpoint: _28447_ (rising edge-triggered flip-flop clocked by sys)
+Endpoint: ev_grant[5] (output port clocked by sys)
+Path Group: sys
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.2034    0.2034   clock network delay (propagated)
+   0.0000    0.2034 ^ _28447_/CK (DFF_X1)
+   0.1143    0.3176 ^ _28447_/Q (DFF_X1)
+   0.0252    0.3428 ^ rebuffer6034/Z (BUF_X4)
+   0.0706    0.4134 v _15902_/Z (MUX2_X1)
+   0.0712    0.4846 v _15904_/Z (MUX2_X1)
+   0.0387    0.5233 v _15931_/ZN (XNOR2_X2)
+   0.1064    0.6297 v _15936_/ZN (OR4_X4)
+   0.0371    0.6668 v _15937_/ZN (AND3_X4)
+   0.0149    0.6817 ^ _15940_/ZN (NAND2_X4)
+   0.0120    0.6937 v _15941_/ZN (NOR3_X4)
+   0.0812    0.7750 ^ _16129_/ZN (AOI211_X1)
+   0.0330    0.8080 ^ place4921/Z (BUF_X1)
+   0.0188    0.8268 v _16132_/ZN (NOR2_X1)
+   0.1354    0.9622 ^ _16884_/ZN (OAI33_X1)
+   0.0449    1.0071 ^ place4712/Z (BUF_X2)
+   0.0598    1.0669 v _28342_/Z (MUX2_X1)
+   0.0591    1.1260 v _28343_/Z (MUX2_X1)
+   0.0480    1.1741 v _28344_/ZN (OR2_X2)
+   0.0333    1.2074 v _28346_/ZN (AND3_X4)
+   0.0278    1.2351 v place3580/Z (BUF_X4)
+   0.0324    1.2675 v place792/Z (BUF_X1)
+   0.0001    1.2676 v ev_grant[5] (out)
+             1.2676   data arrival time
+
+   1.2000    1.2000   clock sys (rise edge)
+   0.0000    1.2000   clock network delay (propagated)
+   0.0000    1.2000   clock reconvergence pessimism
+  -0.2400    0.9600   output external delay
+             0.9600   data required time
+-------------------------------------------------------------
+             0.9600   data required time
+            -1.2676   data arrival time
+-------------------------------------------------------------
+            -0.3076   slack (VIOLATED)
+
+
+Startpoint: req_data[62] (input port clocked by sys)
+Endpoint: _30179_ (rising edge-triggered flip-flop clocked by sys)
+Path Group: sys
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock sys (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.2400    0.2400 v input external delay
+   0.0121    0.2521 v req_data[62] (in)
+   0.0133    0.2655 ^ _15080_/ZN (INV_X1)
+   0.0131    0.2786 v _28048_/ZN (AOI21_X1)
+   0.0000    0.2786 v _30179_/D (DFF_X1)
+             0.2786   data arrival time
+
+   0.0000    0.0000   clock sys (rise edge)
+   0.2156    0.2156   clock network delay (propagated)
+   0.0000    0.2156   clock reconvergence pessimism
+             0.2156 ^ _30179_/CK (DFF_X1)
+   0.0055    0.2211   library hold time
+             0.2211   data required time
+-------------------------------------------------------------
+             0.2211   data required time
+            -0.2786   data arrival time
+-------------------------------------------------------------
+             0.0574   slack (MET)
+
+
+worst slack max -0.3076
+worst slack min 0.0574
+Design area 27812 um^2 66% utilization.
+Clock sys
+   0.22 source latency _30166_/CK ^
+  -0.20 target latency _28609_/CK ^
+   0.00 CRPR
+--------------
+   0.01 setup skew
+
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           7.041912e-03 8.722880e-04 1.476823e-04 8.061882e-03  34.2%
+Combinational        3.581589e-03 4.490156e-03 4.773515e-04 8.549097e-03  36.3%
+Clock                3.055677e-03 3.887917e-03 1.865964e-05 6.962253e-03  29.5%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.367918e-02 9.250364e-03 6.436395e-04 2.357319e-02 100.0%
+                            58.0%        39.2%         2.7%
+RESULT vias_wires done

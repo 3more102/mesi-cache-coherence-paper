@@ -21,7 +21,7 @@ total = 0
 with (OUT / "sweep.csv").open() as f:
     for r in csv.DictReader(f):
         total += 1
-        r = {k: float(v) if k in ("mean_latency", "jain") else int(v) for k, v in r.items()}
+        r = {k: float(v or "nan") if k in ("mean_latency", "jain") else int(v) for k, v in r.items()}
         index.setdefault(tuple(r[k] for k in KEY), {})[r["seed"]] = r
 BASE = dict(arch=2, ports=16, banks=8, words=4, sets=16, bus=4, hop=2, mem=8, grain=1, proto=1,
             hold=0, gap=0, ride=0, ordered=0, think=4)

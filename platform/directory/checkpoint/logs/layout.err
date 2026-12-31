@@ -6,3 +6,8 @@ directory_p4 done
 directory_ride_p4 done
 snoop_parallel_p8 done
 directory_p8 done
+directory_ride_p8 done
+
+real	62m28.502s
+user	49m57.010s
+sys	1m37.502s

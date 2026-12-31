@@ -1,0 +1,3 @@
+V2 mutants.py, run by hand 2026-12-31: control PASS, 33 of 35 faults detected.
+Not detected in simulation: session-keeps-old-owner, handover-without-store. Cause not investigated.
+Four V2 progress faults were not run.
