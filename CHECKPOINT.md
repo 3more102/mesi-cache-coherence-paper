@@ -138,10 +138,10 @@ An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
   `checkpoint/layout-v2-core-only-p4-util45/`.
 - The V1 manuscript now has a preliminary abstract, measured false-sharing
   cycle, latency and fairness tables, a scoped related-work section, two
-  paired-seed SVG charts, a Locality-Aware reimplementation comparison with
-  explicit scope limits, and a V2 line-session protocol diagram. The
-  analytical model is in `research/analytical-model.md`. V2 pilot findings
-  remain in a separate WIP note and are not folded into the V1 claims.
+  paired-seed SVG charts, Locality-Aware results with explicit scope limits,
+  ordered-RIDE and ownership-hold ablations, and a V2 line-session protocol
+  diagram. The analytical model is in `research/analytical-model.md`. V2
+  pilot findings remain in a separate WIP note and are not folded into V1.
 - The completed 7,870-row recovery used an immutable copy of V1 commit
   `4e8c70c`; only the CSV display format in the testbench changed. The
   row-by-row validator passed before the recovered file replaced the active
@@ -169,32 +169,33 @@ python3 mutants.py
 python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4 --LINGER 2 --progress
 ```
 
-Next steps, in order:
+## Completed extended V1 sweep
 
-1. The 9,110-row extended sweep is running in the background. Do not launch a
-   duplicate. The original rounded `/tmp/sweep_final.csv` was preserved at
-   `/tmp/sweep_final.initial-rounded.csv` (SHA-256
-   `b6d562cee0496249298fe57457dbbe4cdafe5e276f4a77aa1e977c6cf1edc20d`) and
-   is also archived under `checkpoint/raw/`. The resumable output was seeded
-   from corrected `results/sweep.csv`, so only the 1,240 missing keys run.
-   Progress is logged at `/tmp/sweep-final-extended.log`. After it exits,
-   archive `/tmp/sweep_final.csv` as `results/sweep-v1-extended.csv`, run
-   `python3 validate_extended_sweep.py --csv results/sweep-v1-extended.csv`,
-   then `python3 analyze_extended_sweep.py --csv results/sweep-v1-extended.csv`.
-   These scripts validate the exact 9,110-row plan, byte-compare every
-   corrected V1 field, and analyze ordered-RIDE and hold-plus-RIDE rows.
-   The existing Locality-Aware 1,580-row matrix is already validated and was
-   intentionally not rerun.
-2. Expand active-session proofs across 2–32 cores and both RAM modes. The
+- `sweep.py --out /tmp/sweep_final.csv --jobs 2 --seeds 5 --ops 1000`
+  completed and produced `results/sweep-v1-extended.csv`: 9,110 rows across
+  62 configurations, including 1,240 new keys beyond the corrected V1 base.
+- The validator passed exact matrix coverage, no duplicates, valid fractional
+  metrics, and byte-identical field values for all 7,870 base rows. Dataset
+  SHA-256: `6351eb7888bf2d27d5fdda522e7476ddee8adcf6e110676748bf21f080cc13a4`.
+- The analysis is in `results/sweep-v1-extended-analysis.md`; command and
+  source hashes are in `results/sweep-v1-extended-provenance.md`.
+- The rounded original was preserved in `/tmp/sweep_final.initial-rounded.csv`
+  and `checkpoint/raw/` (SHA-256
+  `b6d562cee0496249298fe57457dbbe4cdafe5e276f4a77aa1e977c6cf1edc20d`).
+- The existing Locality-Aware 1,580-row matrix was validated and intentionally
+  not rerun.
+
+## Next steps, in order
+
+1. Expand active-session proofs across 2–32 cores and both RAM modes. The
    P2 `SESSION=128` proof passes; P4 Yices/Z3/ABC-PDR attempts time out.
-   The V1 32-core Yices proof and a minimal ABC-PDR attempt also time out
+   The V1 32-core Yices proof and minimal ABC-PDR attempt also time out
    without counterexamples; review the rank invariant and proof decomposition.
-3. Route 8/16-core matched designs and report critical paths without changing
+2. Route matched P8/P16 designs and report critical paths without changing
    constraints; neither P4 utilization tested so far meets 1.2 ns.
-4. Extend the analytical model and manuscript only when corrected V1 and
-   multi-seed V2 measurements support the claims. Complete full-text related
-   work review before any priority claim.
-5. Keep V3 ideas isolated until the V2 design and evidence are frozen.
+3. Extend the analytical model and manuscript as evidence supports the claims.
+   Complete full-text related-work review before any priority claim.
+4. Keep V3 ideas isolated until the V2 design and evidence are frozen.
 
 `checkpoint/scripts/` holds the one-off scripts from `/tmp`. They contain
 absolute sandbox paths and are kept as a record.

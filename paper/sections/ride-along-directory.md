@@ -219,6 +219,37 @@ documented in
 [`results/locality-analysis.md`](../../platform/directory/results/locality-analysis.md)
 and [`locality/README.md`](../../platform/directory/locality/README.md).
 
+### Ordered responses and ownership hold
+
+The extended V1 sweep adds 1,240 rows to the corrected 7,870-row base. For
+the ordered response path, we compare `ORDERED=1,RIDE=3` against
+`ORDERED=1,RIDE=0`. For the hold comparison, we compare
+`HOLD=32,GAP=2,RIDE=3` against `HOLD=0,GAP=0,RIDE=3`; this changes a combined
+hold policy and is not an isolated estimate of holding. Ratios are
+baseline/candidate cycle counts, geometrically averaged across 14 synthetic
+workloads and five paired seeds; intervals are two-sided 95% Student-*t*
+intervals across seed-level means.
+
+| Cores | Think | Ordered+RIDE cycle ratio (95% CI) | Hold+RIDE vs RIDE cycle ratio (95% CI) |
+|---:|---:|---:|---:|
+| 2 | 0 | 1.091 (1.078–1.103) | 1.060 (1.054–1.066) |
+| 2 | 4 | 1.046 (1.039–1.053) | 0.999 (0.996–1.002) |
+| 4 | 0 | 1.108 (1.102–1.115) | 1.041 (1.040–1.042) |
+| 4 | 4 | 1.135 (1.126–1.144) | 0.997 (0.994–0.999) |
+| 8 | 0 | 1.184 (1.181–1.187) | 1.041 (1.040–1.043) |
+| 8 | 4 | 1.252 (1.244–1.261) | 0.997 (0.992–1.001) |
+| 16 | 0 | 1.308 (1.305–1.312) | 1.035 (1.033–1.036) |
+| 16 | 4 | 1.393 (1.384–1.402) | 0.997 (0.994–1.000) |
+| 32 | 0 | 1.440 (1.436–1.444) | 1.031 (1.030–1.032) |
+| 32 | 4 | 1.549 (1.535–1.563) | 0.998 (0.995–1.000) |
+
+RIDE on the ordered path improves cycles in each measured size/think-time
+pair. Adding the hold policy to RIDE helps modestly at think time 0, while
+think time 4 stays near parity or regresses slightly. The full paired cycle
+and latency analysis, plus exact validation scope, is in
+[`results/sweep-v1-extended-analysis.md`](../../platform/directory/results/sweep-v1-extended-analysis.md)
+and [`results/sweep-v1-extended-provenance.md`](../../platform/directory/results/sweep-v1-extended-provenance.md).
+
 ![False-sharing cycle speedup with paired-seed confidence intervals](../figures/ride-speedup.svg)
 
 ![Share of operations completed as riders, compared with a padded control](../figures/ride-rider-share.svg)
