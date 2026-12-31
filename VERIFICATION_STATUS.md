@@ -11,7 +11,7 @@ edges occurred. Self loops are outside this denominator. S→E and M→E
 are forbidden because clean exclusive allocation requires an invalid
 requester. Replacement counts the victim and incoming line separately.
 Reset is excluded from edge counts. BusRdX excludes shared upgrades.
-Peer refill includes upgrades, where a peer can supply unchanged data.
+Peer presence includes upgrades, where a peer can supply unchanged data.
 See [counts](platform/checks/coverage.txt). Seven additional single-edit
 mutants were detected in the default four-interface configuration. This
 is a directed fault set, not a statistical estimate of defect coverage.

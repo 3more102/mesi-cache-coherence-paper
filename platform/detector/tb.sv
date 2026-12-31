@@ -25,7 +25,10 @@ module test;
   if(split!==1 || transfers!==7 || accesses!==9 || invalidations!==9 ||
      wait_sum!==16 || bus_ops!==27 || last_writer!==3) $fatal(1,"statistics");
   line=2; tick(3,2,0);
+  valid=0; tick(0,0,0); valid=1;
   if(transfers!==0 || accesses!==1) $fatal(1,"alias");
+  ownership=0; tick(0,1,0); ownership=1;
+  if(transfers!==0 || modified!==2) $fatal(1,"no ownership");
   line=0; store=0;
   repeat(260) tick(0,0,3);
   if(bus_ops!==255 || accesses!==255 || modified!==8) $fatal(1,"saturation");

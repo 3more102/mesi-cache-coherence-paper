@@ -37,7 +37,7 @@ tb = tb.replace("always @(posedge clk) begin", """
        label_state(n/4),label_state(n%4),bins_count[n]);
   end
   if(!rd || !rdx || !forward || !contended) $fatal(1,"event coverage");
-  $display("BusRd=%0d BusRdX=%0d peer_refill=%0d contended_grants=%0d reset_evict=%0d reset_snoop=%0d",
+  $display("BusRd=%0d BusRdX=%0d peer_present_snoops=%0d contended_grants=%0d reset_evict=%0d reset_snoop=%0d",
     rd,rdx,forward,contended,evict_resets,snoop_resets);
   $finish;
 """).replace("endmodule", """

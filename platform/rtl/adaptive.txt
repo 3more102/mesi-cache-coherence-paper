@@ -1,0 +1,39 @@
+PASS enable=0 P=2 W=2 gate=1 same=1 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PREFIX enable=0 P=2 gate=1 stores=4 cycles=28 ownership=4
+PASS enable=0 P=2 W=2 gate=1 same=0 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PASS randomized=1024 final_split_mask=00
+PASS enable=1 P=2 W=2 gate=1 same=1 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PREFIX enable=1 P=2 gate=1 stores=4 cycles=40 ownership=6
+PASS enable=1 P=2 W=2 gate=1 same=0 cycles=342 ownership_incl_copy=7 migration_cycles=12 split=1
+PASS randomized=1024 final_split_mask=69
+PASS reset during migration
+PASS enable=1 P=2 W=2 gate=255 same=1 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PREFIX enable=1 P=2 gate=255 stores=4 cycles=28 ownership=4
+PASS enable=1 P=2 W=2 gate=255 same=0 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PASS randomized=1024 final_split_mask=00
+PASS enable=0 P=4 W=4 gate=1 same=1 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PREFIX enable=0 P=4 gate=1 stores=4 cycles=28 ownership=4
+PASS enable=0 P=4 W=4 gate=1 same=0 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PASS randomized=1024 final_split_mask=0
+PASS enable=1 P=4 W=4 gate=1 same=1 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PREFIX enable=1 P=4 gate=1 stores=4 cycles=52 ownership=8
+PASS enable=1 P=4 W=4 gate=1 same=0 cycles=358 ownership_incl_copy=11 migration_cycles=24 split=1
+PASS randomized=1024 final_split_mask=f
+PASS reset during migration
+PASS enable=1 P=4 W=4 gate=255 same=1 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PREFIX enable=1 P=4 gate=255 stores=4 cycles=28 ownership=4
+PASS enable=1 P=4 W=4 gate=255 same=0 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PASS randomized=1024 final_split_mask=0
+PASS enable=0 P=8 W=8 gate=1 same=1 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PREFIX enable=0 P=8 gate=1 stores=4 cycles=28 ownership=4
+PASS enable=0 P=8 W=8 gate=1 same=0 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PASS randomized=1024 final_split_mask=0
+PASS enable=1 P=8 W=8 gate=1 same=1 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PREFIX enable=1 P=8 gate=1 stores=4 cycles=76 ownership=12
+PASS enable=1 P=8 W=8 gate=1 same=0 cycles=390 ownership_incl_copy=19 migration_cycles=48 split=1
+PASS randomized=1024 final_split_mask=3
+PASS reset during migration
+PASS enable=1 P=8 W=8 gate=255 same=1 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PREFIX enable=1 P=8 gate=255 stores=4 cycles=28 ownership=4
+PASS enable=1 P=8 W=8 gate=255 same=0 cycles=448 ownership_incl_copy=64 migration_cycles=0 split=0
+PASS randomized=1024 final_split_mask=0

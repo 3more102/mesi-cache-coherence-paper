@@ -9,7 +9,7 @@ E -> S 45
 E -> M 10
 M -> I 215
 M -> S 60
-BusRd=373 BusRdX=253 peer_refill=312 contended_grants=557 reset_evict=1 reset_snoop=2
+BusRd=373 BusRdX=253 peer_present_snoops=312 contended_grants=557 reset_evict=1 reset_snoop=2
 KILL peer retains invalid line STATE
 KILL lose adjacent word CACHE
 KILL omit dirty forwarding DATA

@@ -1,0 +1,2 @@
+enable 0 generic cells 1928 DFFs 384
+enable 1 generic cells 3000 DFFs 676
