@@ -119,6 +119,15 @@ module tb_arch #(
             end
             always @(posedge clk) if(measuring && (busy & (busy-1'b1))!=0) c_par=c_par+1;
             for(gb=0;gb<BANKS;gb=gb+1) begin : g_b
+                always @(posedge clk) if(measuring && SESSION!=0 &&
+                    dut.g_bank[gb].bank.fsm==7) begin
+                    if(dut.g_bank[gb].bank.owned[dut.g_bank[gb].bank.x] ||
+                       dut.g_bank[gb].bank.entry!=0)
+                        $fatal(1,"open session retains directory owner");
+                    if(dut.g_bank[gb].bank.hand &&
+                       dut.g_bank[gb].bank.rq_type[2*dut.g_bank[gb].bank.rider+:2]!=2'd1)
+                        $fatal(1,"read request used store handover");
+                end
                 always @(posedge clk) if(measuring && dut.g_bank[gb].bank.fsm==1) begin
                     if(dut.g_bank[gb].bank.kind==2 && !dut.g_bank[gb].bank.mine) c_stale=c_stale+1;
                     if(dut.g_bank[gb].bank.kind!=2 && dut.g_bank[gb].bank.mine) c_refetch=c_refetch+1;

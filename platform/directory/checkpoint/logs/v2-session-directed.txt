@@ -1,0 +1,6 @@
+control RAM=0: PASS
+session-keeps-old-owner RAM=0: rejected
+handover-without-store RAM=0: rejected
+control RAM=1: PASS
+session-keeps-old-owner RAM=1: rejected
+handover-without-store RAM=1: rejected

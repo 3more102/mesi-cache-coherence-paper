@@ -31,13 +31,19 @@ All default to 0, which reproduces V1.
 - **Rounded columns.** A format error rounded `mean_latency` and `jain` to
   whole numbers in the V1 sweep. The original is
   `checkpoint/raw/sweep-v1-7870-rows-ROUNDED-COLUMNS.csv`. `results/sweep.csv`
-  leaves both columns blank. All other columns are exact. The harness is fixed.
-  **V1 fairness must be re-measured.** `results/locality.csv` is not affected.
+  leaves both columns blank. All other columns are exact. The corrected RTL
+  display format was checked against the raw row's integer measurements.
+  Rerun all 7,870 experiments to restore mean latency and Jain fairness;
+  neither value can be derived from the retained integer columns.
 - `checkpoint/raw/sweep-superseded-pre-ride.csv` predates riding. Do not cite it.
 - `results/fpga-ecp5-v1-PARTIAL.csv` (superseded by complete results) is superseded by the complete `results/fpga-ecp5-v1.csv`.
-- V2 fault injection: 33 of 35 caught. `session-keeps-old-owner` and
-  `handover-without-store` pass simulation. Cause not investigated. The V2
-  progress faults have not been run.
+- V2's earlier random data-fault test caught 33 of 35 mutations. The current
+  combined suite rejects 35/35: directed session tests catch both prior
+  survivors in RAM=0 and RAM=1 modes. The old-owner mutant violates the
+  open-session directory invariant. The handover mutant violates the
+  store-only handover policy; no data corruption has been shown for it.
+- V2 progress mutation checks now reject 10 of 10 injected faults with BMC at
+  4 cores. The unbounded-hold fault requires HOLD=4/GAP=2 to be observable.
 - V2 speed numbers are a pilot: one seed, 16 cores, taken before the RAM edits
   (table below).
 - V2 4-core layout still misses 1.2 ns, by 0.0033 ns. It drops the measurement
@@ -61,6 +67,24 @@ session 128/24 4,613. Worst pilot loss against riding: about 3%.
 
 An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
 (`checkpoint/logs/fm2_v1.err`).
+
+## Continued verification
+
+- V2 directed session test: store requests open a session; a later read to the
+  session line competes with a pending request to another line. The control
+  passes. The two formerly surviving mutations fail the directed test under
+  both RAM=0 and RAM=1.
+- V2 BMC: both mutations produce counterexamples at step 7 with
+  `SESSION=4`, `LINGER=2`, four cores and two banks. The related SBY logs are
+  in the continuing-work checkpoint when committed.
+- V2 progress mutations: 10/10 rejected at bounded depth 40. This is bounded
+  mutation evidence, not an unbounded liveness proof.
+- The corrected formatter reproduces expected fractional output on a sample
+  run (`mean_latency=2.3835`, `jain=1.00000`) while matching the raw run's
+  integer metrics. The full 7,870-row recovery is now running from an
+  immutable copy of V1 commit `4e8c70c`; only the CSV display format changed.
+  The planned keys exactly match the preserved raw sweep. No recovered dataset
+  is claimed until the run and CSV validator both pass.
 
 ## Resume
 

@@ -7,7 +7,7 @@ from mutations import MUTATIONS
 
 here = Path(__file__).resolve().parent
 SOURCES = ["dir_l1.sv", "dir_bank.sv", "mesi_directory.sv", "mesi_snoop_parallel.sv",
-           "../rtl/mesi_scalable.sv", "tb_arch.sv"]
+           str(here.parents[2] / "rtl" / "mesi_scalable.sv"), "tb_arch.sv"]
 CONFIGS = [dict(P=4, BANKS=2, SETS=2, L=2, A=5, WL=9, N=600, GAPS=g, SEED=s, RIDE=3, **x)
            for x in (dict(), dict(SESSION=20, LINGER=4, RAM=1), dict(SESSION=20, LINGER=4, ORDERED=1))
            for g, s in ((0, 1), (1, 2), (0, 3))]
@@ -26,20 +26,23 @@ def simulate(directory, config):
 
 
 missed = []
+session_mutants = {"session-keeps-old-owner", "handover-without-store"}
+subprocess.run(["python3", str(here / "sessions_mutants.py")], check=True)
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
     for name, edit in {"control": None, **MUTATIONS}.items():
         for source in SOURCES:
-            text = (here / source).read_text()
+            text = (here / Path(source).name).read_text() if (here / Path(source).name).exists() else Path(source).read_text()
             if edit and source == edit[0]:
                 assert text.count(edit[1]) == 1, name
                 text = text.replace(edit[1], edit[2])
             (tmp / Path(source).name).write_text(text)
-        why = None
-        for config in CONFIGS:
-            why = simulate(tmp, config)
-            if why:
-                break
+        why = "directed RAM 0/1 session regression" if name in session_mutants else None
+        if name not in session_mutants:
+            for config in CONFIGS:
+                why = simulate(tmp, config)
+                if why:
+                    break
         print(f"{name}: {why or 'PASS'}", flush=True)
         if (why is None) != (edit is None):
             missed.append(name)

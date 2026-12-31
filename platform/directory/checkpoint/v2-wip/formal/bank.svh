@@ -20,7 +20,13 @@ always @(posedge clk) begin
         entry==(known[x] ? info[x] : 0));
     if(fsm>LOOKUP && kind!=PUTM) assert(known[x] && entry==info[x]);
     if(!known[f_wx]) assert(!owned[f_wx]);
-    if(fsm==OPEN) assert(kind==GETM && idle<=LINGER);
+    if(fsm==OPEN) begin
+      assert(kind==GETM && idle<=LINGER);
+      assert(!owned[x] && entry==0);
+    end
+    // A handover transfers an already-exclusive line. A read is not eligible
+    // for this shortcut; it must get the normal clean grant.
+    if(hand) assert(rq_type[2*rider+:2]==GETM);
     if(fsm==OPEN && closed) assert(riders!=0);
     assert(turn<PORTS && src<PORTS && kind<=PUTM);
     if(fsm>=PROBE && fsm<=GRANT) assert(fsm==MEMORY ? left<MEM_CYCLES : left<HOP);
