@@ -162,6 +162,26 @@ uniform, read-heavy, write-heavy, producer-consumer, migratory, falsely
 shared, truly shared and mixed traffic. Ratios are means over paired seeds
 with 95% confidence intervals.
 
+### Idealized same-line batch model
+
+For a synchronized batch of `n` eligible requests already present at one home
+bank, let `T0` be the effective no-rider service interval, from bank service
+start through requester completion and bank release. With no competing line
+and fixed `T0`, a conventional directory uses `n T0` cycles. RIDE serves the
+`n - 1` queued requests one per cycle and then grants the original requester,
+using `T0 + n - 1` cycles. The idealized throughput ratio is therefore
+`n T0 / (T0 + n - 1)`.
+
+Measured from batch admission, the directory's request responses occur at
+`T0, 2T0, ..., nT0`, for mean latency `T0(n + 1)/2`. Under RIDE, the riders
+complete at `T0, T0 + 1, ..., T0 + n - 2`, followed by the original requester
+at `T0 + n - 1`, giving mean latency `T0 + (n - 1)/2`. These are conditional
+service-model expressions, not fits or predictions for the measured workloads:
+they exclude arrival-time differences, bank contention, requests that arrive
+after the rider set closes, and variation in transaction cost. The result CSVs
+retain aggregate rider and transaction counts but not the grant-time batch
+size distribution needed to calibrate this model.
+
 ## Results (preliminary; V1)
 
 The table compares the conventional directory with the same directory using

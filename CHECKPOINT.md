@@ -20,6 +20,9 @@ All default to 0, which reproduces V1.
 - V1 proofs: 69 of 69 jobs (`formal/outcomes.txt`), 2 to 32 cores at small fixed sizes.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
+- `python3 platform/directory/validate_research_integrity.py` checks the
+  recovered and extended V1 sweeps, the V2 session matrix, five SHA-256
+  manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
   unchanged.
@@ -34,6 +37,9 @@ All default to 0, which reproduces V1.
 - V1 mapped cells and iCE40: `results/physical.csv`.
 - V2 with sessions off matches all 207 V1 runs byte for byte.
 - V2 with sessions on: coherence proven in individual runs at 2, 4, 8 and 16 cores, response bound at 4 cores with a short session.
+- The first-order batch model now includes idealized throughput and mean
+  post-admission latency for fixed and mixed batch sizes. It remains
+  uncalibrated because the CSVs do not record grant-time batch-size histograms.
 
 ## Known problems
 
@@ -41,6 +47,8 @@ All default to 0, which reproduces V1.
   `mean_latency` and `jain` is preserved as
   `checkpoint/raw/sweep-v1-7870-rows-ROUNDED-COLUMNS.csv`; the former
   incomplete analysis copy is `results/sweep-v1-incomplete-rounded.csv`.
+  The two preserved raw CSV files are checksummed in
+  `checkpoint/raw/SHA256SUMS`.
   `results/sweep.csv` now contains the corrected five-seed rerun. The
   validator confirms all 7,870 keys and all 14 integer metrics match, and
   checks finite positive latency and Jain values in `(0,1]`. Full hashes and
@@ -216,8 +224,9 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    `/tmp/v2-layout-core-p8p16.stderr`. Command:
    `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /tmp/v2-layout-core-p8p16 --jobs 1 --threads 1 --ports 8 16 --period 1.2 --util 55 --core-only --only directory_p8 directory_session_p8 directory_p16 directory_session_p16`.
    Archive its reports only after the process exits and results are checked.
-3. Extend the analytical model and manuscript as evidence supports the claims.
-   Complete full-text related-work review before any priority claim.
+3. Record grant-time rider-batch sizes and bank waiting time before fitting
+   the analytical model. Complete the full-text related-work review before
+   making any priority claim; continue manuscript edits as evidence supports.
 4. Keep V3 ideas isolated until the V2 design and evidence are frozen.
 
 `checkpoint/scripts/` holds the one-off scripts from `/tmp`. They contain
