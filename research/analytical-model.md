@@ -78,9 +78,19 @@ with five paired seeds. About 58.7%–58.8% of operations complete as riders in
 those configurations; the padded control has zero riders. These values
 support the proposed mechanism in this synthetic case, but the idealized
 formula above is not fitted to them. The recovered V1 mean-latency and
-fairness fields are validated and available. V2 session performance remains
-unmeasured at full multi-seed scale; the validated P2 subset shows that the
-choice of `SESSION` and `LINGER` can reverse the result.
+fairness fields are validated and available.
+
+The complete V2 session matrix contains 300 five-seed rows over 2–32 cores,
+two synthetic workloads, three session settings, and both RAM modes. The
+validator checked all 150 register/RAM pairs, all 50 session-off integer
+comparisons against V1, and exact result invariance on the padded control.
+For false sharing, `SESSION=32/LINGER=4` regresses at P2 (cycle ratio 0.664)
+but gives 1.037×–1.048× cycle gains at P4–P32. `SESSION=128/LINGER=24`
+gives 1.172× at P2 and 1.424×–1.427× at P4–P32; mean-latency ratios are
+1.363× and 1.861×–1.867×. This confirms substantial parameter sensitivity,
+not a workload-general prediction. The model remains unfit and the results
+remain WIP because only two synthetic workloads and one `SESSION`/`LINGER`
+pair per session length are covered.
 
 ## Scope of a next model
 

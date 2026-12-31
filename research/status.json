@@ -21,7 +21,7 @@
     {"id": "literature-comparison", "status": "PARTIAL", "evidence": "argued", "where": "research/RELATED_WORK.md", "note": "targeted comparison; full-text reading and broader citation search remain"},
     {"id": "manuscript", "status": "IN PROGRESS", "evidence": "measured", "where": "paper/sections/ride-along-directory.md", "note": "preliminary V1 results, confidence intervals, limitations and related-work boundary drafted; V2 experimental results remain separate"},
     {"id": "v2-session-formal", "status": "IN PROGRESS", "evidence": "inductively proven", "where": "platform/directory/checkpoint/formal/v2-session128/", "note": "SESSION=128/LINGER=24/RAM=0 proves at P2; P4 2-bank induction timed out"},
-    {"id": "v2-session-performance", "status": "IN PROGRESS", "evidence": "measured", "where": "platform/directory/checkpoint/v2-wip/session_sweep.py", "note": "validated P2 five-seed subset; 32/4 regresses and 128/24 improves the synthetic false-sharing case; full 2–32-core matrix is running"},
+    {"id": "v2-session-performance", "status": "IN PROGRESS", "evidence": "measured", "where": "platform/directory/checkpoint/v2-wip/results/session-sweep-v2-wip.md", "note": "300-row five-seed matrix validated: 150 exact RAM pairs and 50 V1 baseline matches; SESSION=128/24 gives 1.424–1.427x cycles at P4–P32 on false sharing; synthetic-only WIP"},
     {"id": "real-applications", "status": "NOT STARTED", "evidence": "unverified", "note": "all workloads are synthetic"},
     {"id": "atomic-operations", "status": "NOT STARTED", "evidence": "unverified"},
     {"id": "reproduce-prior-protocols", "status": "NOT STARTED", "evidence": "unverified", "note": "Locality-Aware coherence, FSLite, Lease/Release, VAMOs"}

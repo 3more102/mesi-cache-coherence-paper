@@ -45,8 +45,8 @@ All default to 0, which reproduces V1.
   store-only handover policy; no data corruption has been shown for it.
 - V2 progress mutation checks now reject 10 of 10 injected faults with BMC at
   4 cores. The unbounded-hold fault requires HOLD=4/GAP=2 to be observable.
-- V2 speed numbers are a pilot: one seed, 16 cores, taken before the RAM edits
-  (table below).
+- Historical V2 performance pilot: one seed at 16 cores, before RAM edits;
+  do not use it in place of the validated 300-row matrix below.
 - V2 4-core layout still misses 1.2 ns, by 0.0033 ns. It drops the measurement
   outputs and V1 layouts do not, so the two are not directly comparable.
 - V2 response bound at session 128, 4 cores, 2 banks: Yices timed out at
@@ -103,12 +103,18 @@ An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
   `checkpoint/v2-wip/validate_session_sweep.py`. The 12-row smoke test passed.
   A 60-row P2 five-seed subset passed exact matrix validation, all 30
   register/RAM pairs matched every output field, and 10 session-off integer
-  rows matched V1. On the false-sharing workload, `SESSION=32/LINGER=4`
-  regressed (cycle ratio 0.664, 95% CI 0.652–0.676); `128/24` improved cycles
-  1.172× (1.160–1.184) and mean request latency 1.363× (1.333–1.392). The
-  padded control stayed unchanged with zero riders. Results and limits are
-  documented in `checkpoint/v2-wip/results/session-sweep-p2.md`. The full
-  2–32-core five-seed matrix is now running, seeded from those P2 rows.
+  rows matched V1. The full 300-row 2–32-core five-seed matrix is now
+  complete: exact matrix validation passed, all 150 register/RAM pairs
+  matched every output field, and all 50 session-off integer rows matched V1.
+  `SESSION=32/LINGER=4` regressed at P2 (cycle ratio 0.664, 95% CI
+  0.652–0.676) but improved cycles modestly at P4–P32 (1.037–1.048×).
+  `SESSION=128/LINGER=24` improved cycles 1.172× at P2 and 1.424–1.427× at
+  P4–P32; mean request latency ratios were 1.363× and 1.861–1.867×,
+  respectively. The padded control was unchanged across sessions and had
+  zero riders. Both raw rows and the generated analysis are in
+  `checkpoint/v2-wip/results/session-sweep-v2-wip.{csv,md}`; the claims remain
+  WIP because the workloads are synthetic and session formal coverage is
+  incomplete.
 - Core-only Nangate45 P4 route at 1.2 ns, with measurement outputs removed:
   V2 default directory achieves 1.195 ns (+0.0050 ns slack); V2 RIDE with
   `SESSION=128`, `LINGER=24` achieves 1.2033 ns (-0.0033 ns slack). Both have
@@ -139,7 +145,7 @@ cd platform/directory
 bash verify.sh | diff verify.txt -                    # V1
 python3 formal/matrix.py --out /tmp/fm --jobs 3       # V1 proofs, extended list
 python3 analyze.py --no-figures                       # tables from the sweep
-python3 fpga.py --out /tmp/e5 --jobs 1                # finish ECP5
+python3 fpga.py --out /tmp/e5 --jobs 1                # reproduce V1 ECP5
 python3 formal/run.py --out /tmp/b32 --timeout 7200 --progress --PORTS 32 --SETS 1 --LINE_WORDS 1 --AW 1 --DW 1
 # V2: its scripts expect the repository layout, so work in place
 cp -r checkpoint/v2-wip /tmp/directory && mkdir -p /tmp/rtl && cp ../rtl/mesi_scalable.sv /tmp/rtl/
@@ -151,19 +157,19 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
 
 Next steps, in order:
 
-1. Push the validated V1 recovery, analysis tables, figure data, and
-   provenance. Preserve both rounded/incomplete predecessors.
-2. Complete the running V2 `session_sweep.py` matrix and validate the
-   `SESSION=0`/`RAM=0` rows against V1 integers plus register/RAM parity.
-3. Expand active-session proofs across 2–32 cores and both RAM modes. The
-   P2 `SESSION=128` proof passes; the 4-core two-bank induction still times
-   out. Try stronger induction/PDR and preserve every timeout.
-4. Compare the core-only P4 route at lower utilization, then route 8/16-core
+1. Push the completed V2 300-row matrix, reproducible analysis, and updated
+   checkpoint as a separate WIP increment. The V1 recovery and provenance
+   were pushed in commit `3ab3000`; both rounded/incomplete predecessors
+   remain preserved.
+2. Expand active-session proofs across 2–32 cores and both RAM modes. The
+   P2 `SESSION=128` proof passes; P4 Yices/Z3/ABC-PDR attempts time out.
+   Continue the 32-core liveness proof with a better invariant/engine.
+3. Compare the core-only P4 route at lower utilization, then route 8/16-core
    matched designs and report the critical paths without changing constraints.
-5. Extend the analytical model and manuscript only when corrected V1 and
+4. Extend the analytical model and manuscript only when corrected V1 and
    multi-seed V2 measurements support the claims. Complete full-text related
    work review before any priority claim.
-6. Keep V3 ideas isolated until the V2 design and evidence are frozen.
+5. Keep V3 ideas isolated until the V2 design and evidence are frozen.
 
 `checkpoint/scripts/` holds the one-off scripts from `/tmp`. They contain
 absolute sandbox paths and are kept as a record.
