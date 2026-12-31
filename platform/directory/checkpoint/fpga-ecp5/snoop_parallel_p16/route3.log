@@ -1,0 +1,416 @@
+Warning: Use of default value for --package is deprecated. Please add '--package CABGA381' to arguments.
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:      9137/83640    10%
+Info:         logic LUTs:   9133/83640    10%
+Info:         carry LUTs:      4/83640     0%
+Info:           RAM LUTs:      0/10455     0%
+Info:          RAMW LUTs:      0/20910     0%
+
+Info:      Total DFFs:      2126/83640     2%
+
+Info: Packing IOs..
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     879 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info: Checksum: 0xab33fdf3
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:       0/    365     0%
+Info: 	                DCCA:       0/     56     0%
+Info: 	              DP16KD:       0/    208     0%
+Info: 	          MULT18X18D:       0/    156     0%
+Info: 	              ALU54B:       0/     78     0%
+Info: 	             EHXPLLL:       0/      4     0%
+Info: 	             EXTREFB:       0/      2     0%
+Info: 	                DCUA:       0/      2     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    224     0%
+Info: 	            SIOLOGIC:       0/    141     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/     14     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	          TRELLIS_FF:    2126/  83640     2%
+Info: 	        TRELLIS_COMB:    9143/  83640    10%
+Info: 	        TRELLIS_RAMW:       0/  10455     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 7777 cells, random placement wirelen = 771545.
+Info:     at initial placer iter 0, wirelen = 0
+Info:     at initial placer iter 1, wirelen = 0
+Info:     at initial placer iter 2, wirelen = 0
+Info:     at initial placer iter 3, wirelen = 0
+Info: Running main analytical placer, max placement attempts per cell = 15873795.
+Info:     at iteration #1, type ALL: wirelen solved = 0, spread = 184111, legal = 184295; time = 0.47s
+Info:     at iteration #2, type ALL: wirelen solved = 3157, spread = 82114, legal = 82534; time = 0.74s
+Info:     at iteration #3, type ALL: wirelen solved = 8602, spread = 63707, legal = 64293; time = 0.68s
+Info:     at iteration #4, type ALL: wirelen solved = 18802, spread = 58131, legal = 58743; time = 0.72s
+Info:     at iteration #5, type ALL: wirelen solved = 23926, spread = 52712, legal = 53322; time = 0.56s
+Info:     at iteration #6, type ALL: wirelen solved = 27007, spread = 47668, legal = 48347; time = 0.65s
+Info:     at iteration #7, type ALL: wirelen solved = 28720, spread = 44747, legal = 45598; time = 0.45s
+Info:     at iteration #8, type ALL: wirelen solved = 29901, spread = 43463, legal = 44081; time = 0.43s
+Info:     at iteration #9, type ALL: wirelen solved = 31043, spread = 42661, legal = 43534; time = 0.54s
+Info:     at iteration #10, type ALL: wirelen solved = 31677, spread = 42846, legal = 43752; time = 0.40s
+Info:     at iteration #11, type ALL: wirelen solved = 32662, spread = 41829, legal = 42812; time = 0.51s
+Info:     at iteration #12, type ALL: wirelen solved = 32952, spread = 41401, legal = 42268; time = 0.46s
+Info:     at iteration #13, type ALL: wirelen solved = 33302, spread = 41724, legal = 42501; time = 0.55s
+Info:     at iteration #14, type ALL: wirelen solved = 34034, spread = 41959, legal = 42789; time = 0.51s
+Info:     at iteration #15, type ALL: wirelen solved = 34651, spread = 40985, legal = 42103; time = 0.47s
+Info: HeAP Placer Time: 11.59s
+Info:   of which solving equations: 7.37s
+Info:   of which spreading cells: 1.58s
+Info:   of which strict legalisation: 0.35s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 6309, wirelen = 42103
+Info:   at iteration #5: temp = 0.000000, timing cost = 5671, wirelen = 38795
+Info:   at iteration #10: temp = 0.000000, timing cost = 5422, wirelen = 38008
+Info:   at iteration #15: temp = 0.000000, timing cost = 5363, wirelen = 37802
+Info:   at iteration #19: temp = 0.000000, timing cost = 5377, wirelen = 37759 
+Info: SA placement time 28.10s
+
+Info: Max frequency for clock 'clk': 20.93 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 13 endpoint(s)
+Info:          + represents [1,13) endpoint(s)
+Info: [-37778, -35486) |***+
+Info: [-35486, -33194) |***********************************************+
+Info: [-33194, -30902) |************************************************************ 
+Info: [-30902, -28610) |***********+
+Info: [-28610, -26318) |+
+Info: [-26318, -24026) |****************+
+Info: [-24026, -21734) |***********************************************************+
+Info: [-21734, -19442) |***************************+
+Info: [-19442, -17150) |****************+
+Info: [-17150, -14858) |*****+
+Info: [-14858, -12566) |***+
+Info: [-12566, -10274) |**+
+Info: [-10274,  -7982) |*********+
+Info: [ -7982,  -5690) |*********+
+Info: [ -5690,  -3398) |***************+
+Info: [ -3398,  -1106) |****+
+Info: [ -1106,   1186) |+
+Info: [  1186,   3478) | 
+Info: [  3478,   5770) |+
+Info: [  5770,   8062) |+
+Info: Checksum: 0xd9ebfbef
+Info: Routing globals...
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 32625 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       49        950 |   49   950 |     31706|       1.54       1.54|
+Info:       2000 |      126       1873 |   77   923 |     30907|       0.62       2.16|
+Info:       3000 |      213       2786 |   87   913 |     30445|       0.53       2.69|
+Info:       4000 |      321       3678 |  108   892 |     29680|       0.49       3.18|
+Info:       5000 |      497       4502 |  176   824 |     29020|       0.58       3.76|
+Info:       6000 |      649       5350 |  152   848 |     28424|       0.50       4.26|
+Info:       7000 |      884       6115 |  235   765 |     27812|       0.62       4.88|
+Info:       8000 |     1085       6914 |  201   799 |     27270|       0.57       5.45|
+Info:       9000 |     1339       7660 |  254   746 |     26819|       0.60       6.05|
+Info:      10000 |     1638       8361 |  299   701 |     26323|       0.65       6.70|
+Info:      11000 |     1958       9041 |  320   680 |     25866|       0.75       7.45|
+Info:      12000 |     2263       9736 |  305   695 |     25360|       0.68       8.12|
+Info:      13000 |     2661      10338 |  398   602 |     24898|       0.71       8.84|
+Info:      14000 |     3019      10980 |  358   642 |     24455|       0.75       9.59|
+Info:      15000 |     3351      11648 |  332   668 |     23894|       0.71      10.29|
+Info:      16000 |     3725      12274 |  374   626 |     23514|       0.74      11.04|
+Info:      17000 |     4141      12858 |  416   584 |     23065|       0.71      11.75|
+Info:      18000 |     4482      13517 |  341   659 |     22614|       0.64      12.38|
+Info:      19000 |     4853      14146 |  371   629 |     22233|       0.51      12.89|
+Info:      20000 |     5157      14842 |  304   696 |     21925|       0.49      13.38|
+Info:      21000 |     5585      15414 |  428   572 |     21521|       0.51      13.88|
+Info:      22000 |     6004      15995 |  419   581 |     21079|       0.51      14.39|
+Info:      23000 |     6338      16661 |  334   666 |     20631|       0.60      14.99|
+Info:      24000 |     6705      17294 |  367   633 |     20204|       0.64      15.62|
+Info:      25000 |     7106      17893 |  401   599 |     19717|       0.53      16.15|
+Info:      26000 |     7636      18363 |  530   470 |     19368|       0.53      16.69|
+Info:      27000 |     8114      18885 |  478   522 |     19002|       0.57      17.26|
+Info:      28000 |     8450      19549 |  336   664 |     18400|       0.62      17.88|
+Info:      29000 |     8850      20149 |  400   600 |     17909|       0.49      18.37|
+Info:      30000 |     9252      20747 |  402   598 |     17495|       0.65      19.02|
+Info:      31000 |     9703      21296 |  451   549 |     17194|       0.51      19.53|
+Info:      32000 |    10187      21812 |  484   516 |     16946|       0.51      20.05|
+Info:      33000 |    10718      22281 |  531   469 |     16615|       0.60      20.65|
+Info:      34000 |    11056      22943 |  338   662 |     16042|       0.46      21.11|
+Info:      35000 |    11419      23580 |  363   637 |     15535|       0.67      21.78|
+Info:      36000 |    11778      24221 |  359   641 |     14994|       0.40      22.18|
+Info:      37000 |    12033      24863 |  255   642 |     14298|       0.43      22.61|
+Info:      38000 |    12472      25378 |  439   515 |     13799|       0.67      23.28|
+Info:      39000 |    12737      26081 |  265   703 |     13187|       0.45      23.73|
+Info:      40000 |    13031      26768 |  294   687 |     12717|       0.45      24.18|
+Info:      41000 |    13259      27506 |  228   738 |     11963|       0.46      24.64|
+Info:      42000 |    13502      28059 |  243   553 |     11286|       0.44      25.08|
+Info:      43000 |    13822      28622 |  320   563 |     10665|       0.62      25.70|
+Info:      44000 |    14221      29158 |  399   536 |     10095|       0.62      26.32|
+Info:      45000 |    14523      29641 |  302   483 |      9416|       0.57      26.89|
+Info:      46000 |    14744      30136 |  221   495 |      8658|       0.48      27.37|
+Info:      47000 |    14974      30748 |  230   612 |      7973|       0.37      27.74|
+Info:      48000 |    15225      31390 |  251   642 |      7256|       0.55      28.29|
+Info:      49000 |    15512      32046 |  287   656 |      6694|       0.61      28.90|
+Info:      50000 |    15828      32692 |  316   646 |      6138|       0.64      29.54|
+Info:      51000 |    16182      33311 |  354   619 |      5559|       0.65      30.19|
+Info:      52000 |    16492      33974 |  310   663 |      4925|       0.48      30.67|
+Info:      53000 |    16769      34666 |  277   692 |      4259|       0.31      30.98|
+Info:      54000 |    17009      35392 |  240   726 |      3552|       0.57      31.55|
+Info:      55000 |    17069      36276 |   60   884 |      2623|       0.42      31.97|
+Info:      56000 |    17107      37074 |   38   798 |      1665|       0.33      32.30|
+Info:      57000 |    17222      37788 |  115   714 |       806|       0.69      32.99|
+Info:      58000 |    17400      38403 |  178   615 |        17|       0.86      33.85|
+Info:      58019 |    17403      38416 |    3    13 |         0|       0.17      34.02|
+Info: Routing complete.
+Info: Router1 time 34.02s
+Info: Checksum: 0xf028e548
+
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source miss_TRELLIS_FF_Q_5.Q
+Info:    routing  1.01  1.53 Net ev_hit_LUT4_Z_14_C_LUT4_C_Z[0] (45,30) -> (42,32)
+Info:                          Sink choice_L6MUX21_Z_2_SD_LUT4_Z_B_LUT4_Z_1_A_LUT4_D_Z_LUT4_Z_1_D_LUT4_Z_C_LUT4_Z_1_C_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /mesi/platform/directory/mesi_snoop_parallel.sv:29.21-29.25
+Info:      logic  0.24  1.77 Source choice_L6MUX21_Z_2_SD_LUT4_Z_B_LUT4_Z_1_A_LUT4_D_Z_LUT4_Z_1_D_LUT4_Z_C_LUT4_Z_1_C_LUT4_Z.F
+Info:    routing  0.74  2.51 Net choice_L6MUX21_Z_2_SD_LUT4_Z_B_LUT4_Z_1_A_LUT4_D_Z_LUT4_Z_1_D_LUT4_Z_C_LUT4_Z_1_C[1] (42,32) -> (42,35)
+Info:                          Sink choice_L6MUX21_Z_2_SD_LUT4_Z_B_LUT4_Z_1_A_LUT4_D_Z_LUT4_Z_1_D_LUT4_Z_C_LUT4_Z_1_C_LUT4_C_2.C
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  2.75 Source choice_L6MUX21_Z_2_SD_LUT4_Z_B_LUT4_Z_1_A_LUT4_D_Z_LUT4_Z_1_D_LUT4_Z_C_LUT4_Z_1_C_LUT4_C_2.F
+Info:    routing  1.20  3.94 Net choice_L6MUX21_Z_2_SD_L6MUX21_Z_1_SD_LUT4_Z_D[1] (42,35) -> (45,33)
+Info:                          Sink choice_L6MUX21_Z_2_SD_LUT4_Z_B_LUT4_Z_1_A_LUT4_D_B_LUT4_Z_C_LUT4_B_Z_PFUMX_Z_1_BLUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.40  4.34 Source choice_L6MUX21_Z_2_SD_LUT4_Z_B_LUT4_Z_1_A_LUT4_D_B_LUT4_Z_C_LUT4_B_Z_PFUMX_Z_1_BLUT_LUT4_Z.OFX
+Info:    routing  0.92  5.26 Net choice_L6MUX21_Z_2_SD_LUT4_Z_B_LUT4_Z_1_A_LUT4_D_B_LUT4_Z_C_LUT4_B_Z[5] (45,33) -> (45,36)
+Info:                          Sink choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D0_L6MUX21_Z_SD_PFUMX_Z_C0_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  5.52 Source choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D0_L6MUX21_Z_SD_PFUMX_Z_C0_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  5.52 Net choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D0_L6MUX21_Z_SD_PFUMX_Z_C0_L6MUX21_Z_D1 (45,36) -> (45,36)
+Info:                          Sink choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D0_L6MUX21_Z_SD_PFUMX_Z_C0_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.70-157.72
+Info:      logic  0.24  5.76 Source choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D0_L6MUX21_Z_SD_PFUMX_Z_C0_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.23  7.00 Net choice_L6MUX21_Z_2_SD_LUT4_Z_B_LUT4_Z_1_A_LUT4_D_B_LUT4_Z_B[6] (45,36) -> (41,33)
+Info:                          Sink choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D0_L6MUX21_Z_SD_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  7.25 Source choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D0_L6MUX21_Z_SD_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  1.31  8.56 Net choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D0_L6MUX21_Z_SD[5] (41,33) -> (44,28)
+Info:                          Sink choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  8.82 Source choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  8.82 Net choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D1 (44,28) -> (44,28)
+Info:                          Sink choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.70-157.72
+Info:      logic  0.24  9.06 Source choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.63  9.69 Net choice_L6MUX21_Z_2_SD_LUT4_Z_D_L6MUX21_SD_Z[4] (44,28) -> (45,28)
+Info:                          Sink choice_L6MUX21_Z_1_D0_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  9.94 Source choice_L6MUX21_Z_1_D0_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  9.94 Net choice_L6MUX21_Z_1_D0_L6MUX21_Z_D1 (45,28) -> (45,28)
+Info:                          Sink choice_L6MUX21_Z_1_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.54-157.56
+Info:      logic  0.24  10.19 Source choice_L6MUX21_Z_1_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  10.19 Net choice_L6MUX21_Z_1_D0 (45,28) -> (45,28)
+Info:                          Sink choice_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.66-157.68
+Info:      logic  0.24  10.43 Source choice_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.88  11.31 Net choice[1] (45,28) -> (45,26)
+Info:                          Sink phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_C_LUT4_C.A
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  11.54 Source phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_C_LUT4_C.F
+Info:    routing  0.67  12.21 Net phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_C_LUT4_C_Z[4] (45,26) -> (45,26)
+Info:                          Sink phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_C_LUT4_Z_C_LUT4_Z_C_LUT4_B_Z_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  12.45 Source phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_C_LUT4_Z_C_LUT4_Z_C_LUT4_B_Z_LUT4_Z.F
+Info:    routing  1.24  13.69 Net phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_1_A_LUT4_Z_A_LUT4_Z_C_LUT4_Z_C[2] (45,26) -> (50,27)
+Info:                          Sink phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.40  14.09 Source phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  14.09 Net phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D1 (50,27) -> (50,27)
+Info:                          Sink phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.62-157.64
+Info:      logic  0.24  14.33 Source phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  14.33 Net phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_D1 (50,27) -> (50,27)
+Info:                          Sink phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.70-157.72
+Info:      logic  0.24  14.57 Source phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.58  16.16 Net phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_C_LUT4_Z_D_L6MUX21_SD_Z[6] (50,27) -> (34,28)
+Info:                          Sink phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_C_LUT4_Z_C_LUT4_Z_C_L6MUX21_SD_Z_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  16.41 Source phase_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_C_LUT4_Z_A_LUT4_Z_A_LUT4_Z_C_LUT4_Z_C_LUT4_Z_C_L6MUX21_SD_Z_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.82  18.23 Net ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_SD[4] (34,28) -> (20,24)
+Info:                          Sink state[12]_LUT4_B_2.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  18.46 Source state[12]_LUT4_B_2.F
+Info:    routing  0.66  19.12 Net state[12]_LUT4_B_2_Z[5] (20,24) -> (21,24)
+Info:                          Sink state[12]_LUT4_B_2_Z_L6MUX21_SD_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  19.38 Source state[12]_LUT4_B_2_Z_L6MUX21_SD_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.70  20.08 Net state[2]_LUT4_A_Z_PFUMX_ALUT_Z[4] (21,24) -> (25,24)
+Info:                          Sink ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_2_Z_PFUMX_C0_Z_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  20.33 Source ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_2_Z_PFUMX_C0_Z_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  20.33 Net ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_2_Z_PFUMX_C0_Z_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D1 (25,24) -> (25,24)
+Info:                          Sink ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_2_Z_PFUMX_C0_Z_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.62-157.64
+Info:      logic  0.24  20.58 Source ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_2_Z_PFUMX_C0_Z_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  20.58 Net ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_2_Z_PFUMX_C0_Z_L6MUX21_SD_Z_L6MUX21_Z_D1 (25,24) -> (25,24)
+Info:                          Sink ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_2_Z_PFUMX_C0_Z_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.70-157.72
+Info:      logic  0.24  20.82 Source ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_2_Z_PFUMX_C0_Z_L6MUX21_SD_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.90  21.72 Net ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_2_Z_PFUMX_C0_Z_L6MUX21_SD_Z[4] (25,24) -> (24,26)
+Info:                          Sink ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_B_1_Z_L6MUX21_Z_1_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  21.98 Source ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_B_1_Z_L6MUX21_Z_1_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  21.98 Net ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_B_1_Z_L6MUX21_Z_1_D1 (24,26) -> (24,26)
+Info:                          Sink ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_B_1_Z_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:141.38-141.40
+Info:      logic  0.24  22.22 Source ev_useful_LUT4_Z_11_D_LUT4_C_Z_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_B_1_Z_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.68  22.90 Net ev_dirty_LUT4_Z_15_D_LUT4_Z_A_LUT4_D_Z_LUT4_Z_C_LUT4_B_Z[4] (24,26) -> (24,25)
+Info:                          Sink ev_dirty_LUT4_Z_15_D_LUT4_Z_A_LUT4_D_Z_LUT4_Z_C_LUT4_B_Z_LUT4_C_Z_L6MUX21_Z_1_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  23.15 Source ev_dirty_LUT4_Z_15_D_LUT4_Z_A_LUT4_D_Z_LUT4_Z_C_LUT4_B_Z_LUT4_C_Z_L6MUX21_Z_1_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  23.15 Net ev_dirty_LUT4_Z_15_D_LUT4_Z_A_LUT4_D_Z_LUT4_Z_C_LUT4_B_Z_LUT4_C_Z_L6MUX21_Z_1_D1 (24,25) -> (24,25)
+Info:                          Sink ev_dirty_LUT4_Z_15_D_LUT4_Z_A_LUT4_D_Z_LUT4_Z_C_LUT4_B_Z_LUT4_C_Z_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:141.38-141.40
+Info:      logic  0.24  23.39 Source ev_dirty_LUT4_Z_15_D_LUT4_Z_A_LUT4_D_Z_LUT4_Z_C_LUT4_B_Z_LUT4_C_Z_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.74  24.13 Net ev_dirty_LUT4_Z_15_D_LUT4_Z_A_LUT4_D_Z_LUT4_Z_C_LUT4_B_Z_LUT4_C_Z[5] (24,25) -> (23,24)
+Info:                          Sink ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_A_B_PFUMX_Z_BLUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.40  24.53 Source ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_A_B_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.50  25.03 Net ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z[1] (23,24) -> (24,23)
+Info:                          Sink ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_A_Z_LUT4_Z_2_C_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  25.27 Source ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_A_Z_LUT4_Z_2_C_LUT4_Z.F
+Info:    routing  0.51  25.78 Net ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_A_Z_LUT4_Z_2_C[0] (24,23) -> (24,21)
+Info:                          Sink ev_useful_LUT4_Z_4_C_LUT4_Z_D_LUT4_D_Z_LUT4_C_Z_LUT4_Z_1_C_LUT4_C_B_LUT4_C_Z_PFUMX_Z_C0_LUT4_Z_D_LUT4_B_Z_LUT4_C_2_Z_LUT4_C_2_Z_LUT4_C_Z_LUT4_Z.A
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  26.02 Source ev_useful_LUT4_Z_4_C_LUT4_Z_D_LUT4_D_Z_LUT4_C_Z_LUT4_Z_1_C_LUT4_C_B_LUT4_C_Z_PFUMX_Z_C0_LUT4_Z_D_LUT4_B_Z_LUT4_C_2_Z_LUT4_C_2_Z_LUT4_C_Z_LUT4_Z.F
+Info:    routing  0.62  26.64 Net ev_useful_LUT4_Z_4_C_LUT4_Z_D_LUT4_D_Z_LUT4_C_Z_LUT4_Z_1_C_LUT4_C_B_LUT4_C_Z_PFUMX_Z_C0_LUT4_Z_D_LUT4_B_Z_LUT4_C_2_Z_LUT4_C_2_Z_LUT4_C_Z[1] (24,21) -> (24,21)
+Info:                          Sink ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_C_LUT4_C_1_Z_LUT4_Z_C_LUT4_C_Z_LUT4_C_1_Z_LUT4_Z_1.B
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  26.88 Source ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_C_LUT4_C_1_Z_LUT4_Z_C_LUT4_C_Z_LUT4_C_1_Z_LUT4_Z_1.F
+Info:    routing  0.47  27.35 Net ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_C_LUT4_C_1_Z_LUT4_Z_C_LUT4_C_Z_LUT4_C_1_Z[3] (24,21) -> (23,21)
+Info:                          Sink ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_A_Z_LUT4_Z_2.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  27.58 Source ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_A_Z_LUT4_Z_2.F
+Info:    routing  1.21  28.79 Net ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_A_Z[3] (23,21) -> (23,16)
+Info:                          Sink ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_C_LUT4_C_1_Z_LUT4_Z_C_LUT4_C_Z_LUT4_C_Z_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  29.03 Source ev_useful_LUT4_Z_11_D_LUT4_C_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_C_LUT4_C_1_Z_LUT4_Z_C_LUT4_C_Z_LUT4_C_Z_LUT4_Z.F
+Info:    routing  0.73  29.75 Net ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_A_1_B_LUT4_Z_C[5] (23,16) -> (24,15)
+Info:                          Sink ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_Z_2_B_LUT4_Z_C_LUT4_A_Z_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  30.01 Source ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_Z_2_B_LUT4_Z_C_LUT4_A_Z_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.68  30.69 Net ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_Z_2_B_LUT4_Z_C_LUT4_A_Z[4] (24,15) -> (25,14)
+Info:                          Sink ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  30.95 Source ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  30.95 Net ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D1 (25,14) -> (25,14)
+Info:                          Sink ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.62-157.64
+Info:      logic  0.24  31.19 Source ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  31.19 Net ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_A_Z_L6MUX21_Z_D1 (25,14) -> (25,14)
+Info:                          Sink ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.70-157.72
+Info:      logic  0.24  31.43 Source ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.20  32.63 Net ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_Z_LUT4_Z_1_A_LUT4_B_Z_LUT4_A_Z[4] (25,14) -> (20,13)
+Info:                          Sink ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_A_LUT4_D_3_Z_LUT4_Z_1_D_LUT4_C_Z_LUT4_B_Z_LUT4_A_Z_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  32.87 Source ev_dirty_LUT4_Z_15_D_LUT4_Z_C_PFUMX_C0_Z_LUT4_B_A_LUT4_D_3_Z_LUT4_Z_1_D_LUT4_C_Z_LUT4_B_Z_LUT4_A_Z_LUT4_Z_1.F
+Info:    routing  1.63  34.49 Net cache[17]_TRELLIS_FF_Q_DI_LUT4_Z_6_A[3] (20,13) -> (30,9)
+Info:                          Sink ev_hit_LUT4_Z_7_C_PFUMX_Z_C0_LUT4_D_Z_LUT4_C_Z_LUT4_C_Z_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_Z_7_SD_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  34.75 Source ev_hit_LUT4_Z_7_C_PFUMX_Z_C0_LUT4_D_Z_LUT4_C_Z_LUT4_C_Z_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_Z_7_SD_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  2.81  37.56 Net ev_hit_LUT4_Z_7_C_PFUMX_Z_C0_LUT4_D_Z_LUT4_C_Z_LUT4_C_Z_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_Z_12_D0_PFUMX_Z_C0[5] (30,9) -> (8,25)
+Info:                          Sink ev_hit_LUT4_Z_7_C_PFUMX_Z_C0_LUT4_D_Z_LUT4_C_Z_LUT4_C_Z_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_Z_42_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  37.82 Source ev_hit_LUT4_Z_7_C_PFUMX_Z_C0_LUT4_D_Z_LUT4_C_Z_LUT4_C_Z_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_Z_42_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.46  38.28 Net ev_hit_LUT4_Z_7_C_PFUMX_Z_C0_LUT4_D_Z_LUT4_C_Z_LUT4_C_Z_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_D1_Z[65] (8,25) -> (8,25)
+Info:                          Sink resp_data_TRELLIS_FF_Q_62.M
+Info:                          Defined in:
+Info:                               /mesi/platform/directory/mesi_snoop_parallel.sv:110.5-169.8
+Info:      setup  0.00  38.28 Source resp_data_TRELLIS_FF_Q_62.M
+Info: 10.55 ns logic, 27.72 ns routing
+
+Warning: Max frequency for clock 'clk': 26.13 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 13 endpoint(s)
+Info:          + represents [1,13) endpoint(s)
+Info: [-28276, -26463) |***+
+Info: [-26463, -24650) |**************************************************+
+Info: [-24650, -22837) |*************************************************+
+Info: [-22837, -21024) |******************+
+Info: [-21024, -19211) |+
+Info: [-19211, -17398) |**********************+
+Info: [-17398, -15585) |************************************************************ 
+Info: [-15585, -13772) |********************+
+Info: [-13772, -11959) |*****************+
+Info: [-11959, -10146) |**+
+Info: [-10146,  -8333) |*****+
+Info: [ -8333,  -6520) |**+
+Info: [ -6520,  -4707) |**+
+Info: [ -4707,  -2894) |************+
+Info: [ -2894,  -1081) |****+
+Info: [ -1081,    732) |******************+
+Info: [   732,   2545) |+
+Info: [  2545,   4358) | 
+Info: [  4358,   6171) |+
+Info: [  6171,   7984) |+
+2 warnings, 0 errors
+
+Info: Program finished normally.

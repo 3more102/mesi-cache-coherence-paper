@@ -1,0 +1,127 @@
+SBY 20:02:24 [job] Removing directory '/tmp/f/x8.bitwuzla/job'.
+SBY 20:02:24 [job] Copy '/tmp/f/x8.bitwuzla/design.sv' to '/tmp/f/x8.bitwuzla/job/src/design.sv'.
+SBY 20:02:24 [job] engine_0: smtbmc bitwuzla
+SBY 20:02:24 [job] base: starting process "cd job/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:02:28 [job] base: finished (returncode=0)
+SBY 20:02:28 [job] prep: starting process "cd job/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:02:29 [job] prep: finished (returncode=0)
+SBY 20:02:29 [job] smt2: starting process "cd job/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 20:02:29 [job] smt2: finished (returncode=0)
+SBY 20:02:29 [job] engine_0.basecase: starting process "cd job; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 20:02:29 [job] engine_0.induction: starting process "cd job; yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 2  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 20:02:29 [job] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY 20:02:29 [job] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY 20:02:29 [job] engine_0.induction: Traceback (most recent call last):
+SBY 20:02:29 [job] engine_0.induction: File "/usr/bin/yosys-smtbmc", line 1794, in <module>
+SBY 20:02:29 [job] engine_0.induction: smt_assert_design_assumes(step)
+SBY 20:02:29 [job] engine_0.induction: ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+SBY 20:02:29 [job] engine_0.induction: File "/usr/bin/yosys-smtbmc", line 1602, in smt_assert_design_assumes
+SBY 20:02:29 [job] engine_0.induction: smt_assert_consequent("(|%s_u| s%d)" % (topmod, step))
+SBY 20:02:29 [job] engine_0.induction: ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SBY 20:02:29 [job] engine_0.induction: File "/usr/bin/yosys-smtbmc", line 1650, in smt_assert_consequent
+SBY 20:02:29 [job] engine_0.induction: smt.write("(assert %s)" % expr)
+SBY 20:02:29 [job] engine_0.induction: ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 498, in write
+SBY 20:02:29 [job] engine_0.induction: stmt = self.unparse(self.unroll_stmt(s))
+SBY 20:02:29 [job] engine_0.induction: ~~~~~~~~~~~~~~~~^^^
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 319, in unroll_stmt
+SBY 20:02:29 [job] engine_0.induction: recursion_helper(self._unroll_stmt_into, stmt, result)
+SBY 20:02:29 [job] engine_0.induction: ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 88, in recursion_helper
+SBY 20:02:29 [job] engine_0.induction: request = next(top)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 364, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(decl, tmp, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 364, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(decl, tmp, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: [Previous line repeated 1 more time]
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 364, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(decl, tmp, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 369, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.induction: self.write(self.unparse(decl), unroll=False)
+SBY 20:02:29 [job] engine_0.induction: ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 532, in write
+SBY 20:02:29 [job] engine_0.induction: self.p_write(stmt + "\n", True)
+SBY 20:02:29 [job] engine_0.induction: ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+SBY 20:02:29 [job] engine_0.induction: File "/usr/share/yosys/smtio.py", line 401, in p_write
+SBY 20:02:29 [job] engine_0.induction: if flush: self.p.stdin.flush()
+SBY 20:02:29 [job] engine_0.induction: ~~~~~~~~~~~~~~~~~~^^
+SBY 20:02:29 [job] engine_0.induction: BrokenPipeError: [Errno 32] Broken pipe
+SBY 20:02:29 [job] engine_0.basecase: Traceback (most recent call last):
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/bin/yosys-smtbmc", line 1958, in <module>
+SBY 20:02:29 [job] engine_0.basecase: smt_assert_design_assumes(step)
+SBY 20:02:29 [job] engine_0.basecase: ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/bin/yosys-smtbmc", line 1602, in smt_assert_design_assumes
+SBY 20:02:29 [job] engine_0.basecase: smt_assert_consequent("(|%s_u| s%d)" % (topmod, step))
+SBY 20:02:29 [job] engine_0.basecase: ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/bin/yosys-smtbmc", line 1650, in smt_assert_consequent
+SBY 20:02:29 [job] engine_0.basecase: smt.write("(assert %s)" % expr)
+SBY 20:02:29 [job] engine_0.basecase: ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 498, in write
+SBY 20:02:29 [job] engine_0.basecase: stmt = self.unparse(self.unroll_stmt(s))
+SBY 20:02:29 [job] engine_0.basecase: ~~~~~~~~~~~~~~~~^^^
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 319, in unroll_stmt
+SBY 20:02:29 [job] engine_0.basecase: recursion_helper(self._unroll_stmt_into, stmt, result)
+SBY 20:02:29 [job] engine_0.basecase: ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 88, in recursion_helper
+SBY 20:02:29 [job] engine_0.basecase: request = next(top)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 364, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(decl, tmp, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 364, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(decl, tmp, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: [Previous line repeated 1 more time]
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 364, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(decl, tmp, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 369, in _unroll_stmt_into
+SBY 20:02:29 [job] engine_0.basecase: self.write(self.unparse(decl), unroll=False)
+SBY 20:02:29 [job] engine_0.basecase: ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 532, in write
+SBY 20:02:29 [job] engine_0.basecase: self.p_write(stmt + "\n", True)
+SBY 20:02:29 [job] engine_0.basecase: ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+SBY 20:02:29 [job] engine_0.basecase: File "/usr/share/yosys/smtio.py", line 401, in p_write
+SBY 20:02:29 [job] engine_0.basecase: if flush: self.p.stdin.flush()
+SBY 20:02:29 [job] engine_0.basecase: ~~~~~~~~~~~~~~~~~~^^
+SBY 20:02:29 [job] engine_0.basecase: BrokenPipeError: [Errno 32] Broken pipe
+SBY 20:02:29 [job] engine_0.induction: finished (returncode=1)
+SBY 20:02:29 [job] ERROR: engine_0: Engine terminated without status.
+SBY 20:02:29 [job] engine_0.basecase: terminating process
+SBY 20:02:29 [job] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY 20:02:29 [job] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY 20:02:29 [job] summary: engine_0 (smtbmc bitwuzla) did not return a status
+SBY 20:02:29 [job] summary: engine_0 did not produce any traces
+SBY 20:02:29 [job] DONE (ERROR, rc=16)

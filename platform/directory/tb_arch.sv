@@ -326,7 +326,7 @@ module tb_arch #(
         if(CHECK) $display("PASS arch=%0d P=%0d B=%0d L=%0d S=%0d hop=%0d mem=%0d grain=%0d proto=%0d hold=%0d gap=%0d ride=%0d ordered=%0d wl=%0d seed=%0d ops=%0d txns=%0d probes=%0d dirty=%0d puts=%0d checks=%0d stale=%0d vbprobe=%0d lostupg=%0d refetch=%0d fwd=%0d parallel=%0d rides=%0d",
             ARCH,P,BANKS,L,SETS,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE,ORDERED,wl,seed,N*P,txns,lookups,dirty,puts,checks,
             c_stale,c_vb,c_upg,c_refetch,c_fwd,c_par,rides);
-        else $display("ROW,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0.4f,%0d,%0d,%0d,%0.5f,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
+        else $display("ROW,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0.4f,%0d,%0d,%0d,%0.5f,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
             ARCH,P,BANKS,L,SETS,BUS,HOP,M,GRAIN,PROTO,HOLD,GAP,RIDE,ORDERED,wl,seed,think,N*P,cyc,
             sum_lat/(N*P),p50,p99,worst,js*js/(P*jq),
             hits,txns,lookups,useful,dirty,puts,busy_cycles,rides,bytes);

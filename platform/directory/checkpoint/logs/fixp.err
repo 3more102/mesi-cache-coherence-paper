@@ -1,0 +1,2 @@
+skip-first-sharer-probe-p16: OK yices bmc depth=12 mutant=skip-first-sharer-probe PORTS 16 BANKS 1 LINE_WORDS 1 SETS 1 AW 1 DW 1 HOP 1 MEM_CYCLES 0 GRAIN 1 PROTOCOL 1 HOLD 0 GAP 0 RIDE 3 ORDERED 0 violated: if(f_s[fp]) assert(probed || (!h_owned && h_info[fp/GRAIN])); [67s]
+skip-first-sharer-probe-p32: OK yices bmc depth=12 mutant=skip-first-sharer-probe PORTS 32 BANKS 1 LINE_WORDS 1 SETS 1 AW 1 DW 1 HOP 1 MEM_CYCLES 0 GRAIN 1 PROTOCOL 1 HOLD 0 GAP 0 RIDE 3 ORDERED 0 violated: if(f_s[fp]) assert(probed || (!h_owned && h_info[fp/GRAIN])); [290s]

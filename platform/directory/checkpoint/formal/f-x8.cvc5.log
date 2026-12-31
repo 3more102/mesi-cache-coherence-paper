@@ -1,0 +1,23 @@
+SBY 20:01:37 [job] Removing directory '/tmp/f/x8.cvc5/job'.
+SBY 20:01:37 [job] Copy '/tmp/f/x8.cvc5/design.sv' to '/tmp/f/x8.cvc5/job/src/design.sv'.
+SBY 20:01:37 [job] engine_0: smtbmc cvc5
+SBY 20:01:37 [job] base: starting process "cd job/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:01:43 [job] base: finished (returncode=0)
+SBY 20:01:43 [job] prep: starting process "cd job/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:01:43 [job] prep: finished (returncode=0)
+SBY 20:01:43 [job] smt2: starting process "cd job/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 20:01:43 [job] smt2: finished (returncode=0)
+SBY 20:01:43 [job] engine_0.basecase: starting process "cd job; yosys-smtbmc -s cvc5 --presat --unroll --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 20:01:43 [job] engine_0.induction: starting process "cd job; yosys-smtbmc -s cvc5 --presat --unroll -i --noprogress -t 2  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 20:01:44 [job] engine_0.basecase: ##   0:00:00  Solver: cvc5
+SBY 20:01:44 [job] engine_0.basecase: ##   0:00:00  SMT Solver 'cvc5' not found in path.
+SBY 20:01:44 [job] engine_0.induction: ##   0:00:00  Solver: cvc5
+SBY 20:01:44 [job] engine_0.induction: ##   0:00:00  SMT Solver 'cvc5' not found in path.
+SBY 20:01:44 [job] engine_0.basecase: finished (returncode=1)
+SBY 20:01:44 [job] ERROR: engine_0: Engine terminated without status.
+SBY 20:01:44 [job] engine_0.induction: terminating process
+SBY 20:01:44 [job] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:06 (6)
+SBY 20:01:44 [job] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY 20:01:44 [job] summary: engine_0 (smtbmc cvc5) did not return a status
+SBY 20:01:44 [job] summary: engine_0 did not produce any traces
+SBY 20:01:44 [job] DONE (ERROR, rc=16)

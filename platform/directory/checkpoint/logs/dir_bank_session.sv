@@ -1,0 +1,240 @@
+`timescale 1ns/1ps
+// Home bank: backing store, in-memory directory, one blocking transaction.
+module dir_bank #(
+    parameter integer PORTS=2, BANKS=1, LINE_WORDS=2, AW=6, DW=32,
+    HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1, OFF=1,
+    // Bit 0: waiting accesses ride on a store transaction for their line.
+    // Bit 1: waiting loads ride on a load transaction.
+    RIDE=0,
+    // 1 reopens the bank right after the grant. That is safe only on an
+    // ordered response path, which this model has. 0 waits for the unblock.
+    ORDERED=0,
+    // Longest line session in cycles (0: none) and longest idle time in one.
+    SESSION=0, LINGER=0
+)(
+    input wire clk, rst,
+    input wire [PORTS-1:0] rq_valid,
+    input wire [2*PORTS-1:0] rq_type,
+    input wire [(AW-OFF)*PORTS-1:0] rq_line,
+    input wire [DW*LINE_WORDS*PORTS-1:0] rq_data,
+    input wire [(OFF+1)*PORTS-1:0] rq_word,
+    input wire [DW*PORTS-1:0] rq_value,
+    output reg [PORTS-1:0] rq_take,
+    output wire [PORTS-1:0] pr_valid,
+    output reg pr_inv,
+    output wire [AW-OFF-1:0] pr_line,
+    input wire [PORTS-1:0] pr_ready, pr_dirty,
+    input wire [DW*LINE_WORDS*PORTS-1:0] pr_data,
+    output wire [PORTS-1:0] gr_valid,
+    output wire [2:0] gr_kind,
+    output reg [DW*LINE_WORDS-1:0] gr_data,
+    output wire gr_put,
+    output wire busy
+);
+    localparam [2:0] I=0,S=1,E=2,M=3;
+    localparam [1:0] GETS=0,GETM=1,PUTM=2;
+    localparam [2:0] IDLE=0,LOOKUP=1,PROBE=2,ACK=3,MEMORY=4,GRANT=5,UNBLOCK=6,OPEN=7;
+    localparam integer LW=DW*LINE_WORDS, PW=$clog2(PORTS),
+        NL=(1<<(AW-OFF))/BANKS, NG=(PORTS+GRAIN-1)/GRAIN,
+        // One field is an owner number or a sharer map, never both.
+        IW=NG>PW ? NG : PW, XW=NL>1 ? $clog2(NL) : 1,
+        TW=$clog2(HOP+MEM_CYCLES+SESSION+2)+1;
+    reg [LW-1:0] mem [0:NL-1];
+    reg [NL-1:0] owned;
+    reg [IW-1:0] info [0:NL-1];
+    reg [2:0] fsm;
+    reg [TW-1:0] left;
+    reg [PW-1:0] turn, src;
+    reg [1:0] kind;
+    reg [AW-OFF-1:0] line;
+    reg [LW-1:0] data;
+    reg [PORTS-1:0] pend;
+    reg [2:0] gr_state;
+    wire [XW-1:0] x=line/BANKS;
+    assign busy=fsm!=IDLE;
+    assign pr_line=line;
+    assign pr_valid=fsm==PROBE && left==0 ? pend : 0;
+
+    // Riders. When the grant is due, home holds the newest data and no other
+    // core has a conflicting copy. Requests already waiting here for the same
+    // line complete first, one per cycle. The winner goes last. The set is
+    // fixed on the first grant cycle, so the winner cannot be starved.
+    wire [PORTS-1:0] elig;
+    reg [PORTS-1:0] riders, ride_bit;
+    reg [PW-1:0] rider;
+    reg closed;
+    integer e;
+    genvar g;
+    generate for(g=0;g<PORTS;g=g+1) begin : g_elig
+        assign elig[g]=RIDE!=0 && rq_valid[g] && rq_line[(AW-OFF)*g+:AW-OFF]==line &&
+            ((kind==GETM && RIDE%2==1 && rq_type[2*g+:2]!=PUTM) ||
+             (kind==GETS && RIDE/2==1 && rq_type[2*g+:2]==GETS));
+    end endgenerate
+    // Line session. If another store rode on a store transaction, the
+    // requester also completes at home and the line stays open here, without
+    // copies. Arrivals are served in rounds, one access per core and round.
+    reg joined;
+    reg [7:0] idle;
+    wire open=!rst && fsm==OPEN;
+    wire [PORTS-1:0] ride_set=closed ? riders : open && left==0 ? 0 : elig;
+    wire due=!rst && fsm==GRANT && left==0;
+    wire riding=(due || open) && ride_set!=0;
+    // Requests for other lines. They stop a session from starting, and end
+    // one by giving the line to the last store of a round. That avoids
+    // writing the array and reading it back.
+    wire others=(rq_valid & ~elig)!=0;
+    wire stay=due && !riding && SESSION!=0 && joined && !others;
+    wire hand=open && riding && others && (ride_set & ~ride_bit)==0 && rq_type[2*rider+:2]==GETM;
+    always @* begin
+        rider=0;
+        for(e=PORTS-1;e>=0;e=e-1) if(ride_set[e]) rider=e[PW-1:0];
+        ride_bit=0;
+        if(riding) ride_bit[rider]=1;
+    end
+    assign gr_valid=riding ? ride_bit : due ? {{(PORTS-1){1'b0}},1'b1}<<src : 0;
+    assign gr_kind=hand ? M : stay ? I : !riding ? gr_state : kind==GETM ? I : S;
+    assign gr_put=kind==PUTM;
+
+    reg [PW-1:0] choice;
+    reg any;
+    integer i,c;
+    always @* begin
+        choice=0; any=0; rq_take=0; c=0;
+        for(i=0;i<PORTS;i=i+1) begin
+            c=(turn+i)%PORTS;
+            if(!any && rq_valid[c]) begin any=1; choice=c[PW-1:0]; end
+        end
+        if(!rst && fsm==IDLE && any) rq_take[choice]=1;
+        rq_take=rq_take|ride_bit;
+    end
+
+    wire is_owned=owned[x];
+    wire [IW-1:0] entry=info[x];
+    wire mine=is_owned && entry[PW-1:0]==src;
+    wire [IW-1:0] one=1;
+    wire [IW-1:0] src_bit=one<<(src/GRAIN);
+    wire [IW-1:0] owner_bit=one<<(entry[PW-1:0]/GRAIN);
+    reg [PORTS-1:0] targets;
+    integer t;
+    always @* for(t=0;t<PORTS;t=t+1)
+        targets[t]=t!=src && kind!=PUTM &&
+            (is_owned ? entry[PW-1:0]==t : (kind==GETM && entry[t/GRAIN]));
+    reg [LW-1:0] merged;
+    reg dirty_reply;
+    integer d;
+    always @* begin
+        merged=0; dirty_reply=0;
+        for(d=0;d<PORTS;d=d+1) if(pr_ready[d] && pr_dirty[d]) begin
+            merged=merged|pr_data[LW*d+:LW];
+            dirty_reply=1;
+        end
+    end
+    // Memory time is charged to writebacks and to every fill not forwarded
+    // from a dirty owner, plus a dirty read that also updates memory.
+    task finish_data; input supplied; begin
+        if(MEM_CYCLES!=0 && !(supplied && kind==GETM)) begin
+            fsm<=MEMORY; left<=MEM_CYCLES-1;
+        end else begin fsm<=GRANT; left<=HOP-1; end
+    end endtask
+    reg supplied_q;
+    integer k;
+    always @(posedge clk) begin
+        if(rst) begin
+            fsm<=IDLE; left<=0; turn<=0; src<=0; kind<=0; line<=0; data<=0;
+            pend<=0; pr_inv<=0; gr_state<=0; gr_data<=0; supplied_q<=0;
+            closed<=0; riders<=0; joined<=0; idle<=0;
+            owned<=0;
+            for(k=0;k<NL;k=k+1) begin mem[k]<=0; info[k]<=0; end
+        end else begin
+            if(left!=0) left<=left-1'b1;
+            case(fsm)
+                IDLE: if(|rq_take) begin
+                    src<=choice;
+                    turn<=choice==PORTS-1 ? 0 : choice+1'b1;
+                    kind<=rq_type[2*choice+:2];
+                    line<=rq_line[(AW-OFF)*choice+:AW-OFF];
+                    data<=rq_data[LW*choice+:LW];
+                    fsm<=LOOKUP;
+                end
+                LOOKUP: begin
+                    pr_inv<=kind==GETM;
+                    pend<=targets;
+                    supplied_q<=0; joined<=0;
+                    gr_data<=mem[x];
+                    gr_state<=kind==GETM ? M : S;
+                    if(kind==PUTM) begin
+                        // A probe may have taken this line. Then it is stale.
+                        if(mine) begin
+                            mem[x]<=data; owned[x]<=0; info[x]<=0;
+                        end
+                        if(mine && MEM_CYCLES!=0) begin
+                            fsm<=MEMORY; left<=MEM_CYCLES-1;
+                        end else begin fsm<=GRANT; left<=HOP-1; end
+                    end else begin
+                        if(kind==GETM || mine || (!is_owned && entry==0 && PROTOCOL!=0)) begin
+                            owned[x]<=1;
+                            info[x]<=src;
+                            if(kind==GETS) gr_state<=E;
+                        end else begin
+                            owned[x]<=0;
+                            info[x]<=(is_owned ? owner_bit : entry)|src_bit;
+                        end
+                        if(targets!=0) begin fsm<=PROBE; left<=HOP-1; end
+                        else finish_data(1'b0);
+                    end
+                end
+                PROBE: if(left==0) begin
+                    pend<=pend & ~pr_ready;
+                    if(dirty_reply) begin
+                        // A new owner inherits the dirty line.
+                        if(kind==GETS) mem[x]<=merged;
+                        gr_data<=merged; supplied_q<=1;
+                    end
+                    if((pend & ~pr_ready)==0) begin fsm<=ACK; left<=HOP-1; end
+                end
+                ACK: if(left==0) finish_data(supplied_q);
+                MEMORY: if(left==0) begin fsm<=GRANT; left<=HOP-1; end
+                GRANT: if(riding) begin
+                    closed<=1;
+                    riders<=ride_set & ~ride_bit;
+                    if(kind==GETS) begin
+                        // Several readers now: a sole E grant becomes S.
+                        gr_state<=S;
+                        owned[x]<=0;
+                        info[x]<=(gr_state==E ? src_bit : entry)|(one<<(rider/GRAIN));
+                    end else if(rq_type[2*rider+:2]==GETM) begin
+                        joined<=1;
+                        gr_data[rq_word[(OFF+1)*rider+:OFF+1]*DW+:DW]<=rq_value[DW*rider+:DW];
+                    end
+                end else if(stay) begin
+                    closed<=0;
+                    owned[x]<=0; info[x]<=0;
+                    gr_data[rq_word[(OFF+1)*src+:OFF+1]*DW+:DW]<=rq_value[DW*src+:DW];
+                    fsm<=OPEN; left<=SESSION-1; idle<=LINGER;
+                end else if(left==0) begin
+                    closed<=0;
+                    // Unblock closes the grant/probe race on this line.
+                    fsm<=kind==PUTM || ORDERED!=0 ? IDLE : UNBLOCK; left<=HOP-1;
+                end
+                OPEN: if(hand) begin
+                    closed<=0; riders<=0;
+                    owned[x]<=1; info[x]<=rider;
+                    fsm<=ORDERED!=0 ? IDLE : UNBLOCK; left<=HOP-1;
+                end else if(riding) begin
+                    riders<=ride_set & ~ride_bit;
+                    closed<=(ride_set & ~ride_bit)!=0;
+                    idle<=LINGER;
+                    if(rq_type[2*rider+:2]==GETM)
+                        gr_data[rq_word[(OFF+1)*rider+:OFF+1]*DW+:DW]<=rq_value[DW*rider+:DW];
+                end else if(left==0 || idle==0 || |rq_valid) begin
+                    // Whoever still waits wants another line.
+                    mem[x]<=gr_data;
+                    fsm<=MEM_CYCLES!=0 ? UNBLOCK : IDLE;
+                    left<=MEM_CYCLES!=0 ? MEM_CYCLES-1 : 0;
+                end else idle<=idle-1'b1;
+                UNBLOCK: if(left==0) fsm<=IDLE;
+                default: fsm<=IDLE;
+            endcase
+        end
+    end
+endmodule

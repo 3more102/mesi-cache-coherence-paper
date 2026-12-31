@@ -1,0 +1,52 @@
+SBY 20:26:28 [job] Removing directory '/tmp/fixp32/job'.
+SBY 20:26:28 [job] Copy '/tmp/fixp32/design.sv' to '/tmp/fixp32/job/src/design.sv'.
+SBY 20:26:28 [job] engine_0: smtbmc --unroll yices
+SBY 20:26:28 [job] base: starting process "cd job/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:27:06 [job] base: finished (returncode=0)
+SBY 20:27:07 [job] prep: starting process "cd job/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:27:12 [job] prep: finished (returncode=0)
+SBY 20:27:12 [job] smt2: starting process "cd job/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 20:27:12 [job] smt2: finished (returncode=0)
+SBY 20:27:12 [job] engine_0: starting process "cd job; yosys-smtbmc -s yices --presat --unroll --noprogress -t 12  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 20:27:13 [job] engine_0: ##   0:00:00  Solver: yices
+SBY 20:27:14 [job] engine_0: ##   0:00:01  Checking assumptions in step 0..
+SBY 20:27:14 [job] engine_0: ##   0:00:01  Checking assertions in step 0..
+SBY 20:27:15 [job] engine_0: ##   0:00:02  Checking assumptions in step 1..
+SBY 20:27:15 [job] engine_0: ##   0:00:02  Checking assertions in step 1..
+SBY 20:27:16 [job] engine_0: ##   0:00:03  Checking assumptions in step 2..
+SBY 20:27:16 [job] engine_0: ##   0:00:03  Checking assertions in step 2..
+SBY 20:27:17 [job] engine_0: ##   0:00:04  Checking assumptions in step 3..
+SBY 20:27:17 [job] engine_0: ##   0:00:04  Checking assertions in step 3..
+SBY 20:27:17 [job] engine_0: ##   0:00:04  Checking assumptions in step 4..
+SBY 20:27:17 [job] engine_0: ##   0:00:04  Checking assertions in step 4..
+SBY 20:27:19 [job] engine_0: ##   0:00:06  Checking assumptions in step 5..
+SBY 20:27:19 [job] engine_0: ##   0:00:06  Checking assertions in step 5..
+SBY 20:27:21 [job] engine_0: ##   0:00:07  Checking assumptions in step 6..
+SBY 20:27:21 [job] engine_0: ##   0:00:07  Checking assertions in step 6..
+SBY 20:27:28 [job] engine_0: ##   0:00:14  Checking assumptions in step 7..
+SBY 20:27:28 [job] engine_0: ##   0:00:15  Checking assertions in step 7..
+SBY 20:27:49 [job] engine_0: ##   0:00:36  Checking assumptions in step 8..
+SBY 20:27:50 [job] engine_0: ##   0:00:36  Checking assertions in step 8..
+SBY 20:28:40 [job] engine_0: ##   0:01:26  Checking assumptions in step 9..
+SBY 20:28:40 [job] engine_0: ##   0:01:27  Checking assertions in step 9..
+SBY 20:29:40 [job] engine_0: ##   0:02:27  waiting for solver (1 minute)
+SBY 20:30:28 [job] engine_0: ##   0:03:15  Checking assumptions in step 10..
+SBY 20:30:28 [job] engine_0: ##   0:03:15  Checking assertions in step 10..
+SBY 20:31:13 [job] engine_0: ##   0:04:00  BMC failed!
+SBY 20:31:13 [job] engine_0: ##   0:04:00  Value for anyconst mesi_directory.f_watch (design.sv:0.0-0.0): 0
+SBY 20:31:13 [job] engine_0: ##   0:04:00  Assert failed in mesi_directory: design.sv:699.41-699.55 (_witness_.check_assert_design_sv_699_25707)
+SBY 20:31:13 [job] engine_0: ##   0:04:00  Assert failed in mesi_directory: design.sv:698.17-698.65 (_witness_.check_assert_design_sv_698_25700)
+SBY 20:31:13 [job] engine_0: ##   0:04:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 20:31:16 [job] engine_0: ##   0:04:03  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 20:31:16 [job] engine_0: ##   0:04:03  Writing trace to constraints file: engine_0/trace.smtc
+SBY 20:31:16 [job] engine_0: ##   0:04:03  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 20:31:17 [job] engine_0: ##   0:04:04  Status: failed
+SBY 20:31:17 [job] engine_0: finished (returncode=1)
+SBY 20:31:17 [job] engine_0: Status returned by engine: FAIL
+SBY 20:31:17 [job] summary: Elapsed clock time [H:MM:SS (secs)]: 0:04:49 (289)
+SBY 20:31:17 [job] summary: Elapsed process time [H:MM:SS (secs)]: 0:02:47 (167)
+SBY 20:31:17 [job] summary: engine_0 (smtbmc --unroll yices) returned FAIL
+SBY 20:31:17 [job] summary: counterexample trace: job/engine_0/trace.vcd
+SBY 20:31:17 [job] summary:   failed assertion mesi_directory._witness_.check_assert_design_sv_698_25700 at design.sv:698.17-698.65 in step 10
+SBY 20:31:17 [job] summary:   failed assertion mesi_directory._witness_.check_assert_design_sv_699_25707 at design.sv:699.41-699.55 in step 10
+SBY 20:31:17 [job] DONE (FAIL, rc=0)

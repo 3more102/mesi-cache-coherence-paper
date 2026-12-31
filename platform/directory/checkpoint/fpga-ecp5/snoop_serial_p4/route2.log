@@ -1,0 +1,294 @@
+Warning: Use of default value for --package is deprecated. Please add '--package CABGA381' to arguments.
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:      3365/83640     4%
+Info:         logic LUTs:   3339/83640     3%
+Info:         carry LUTs:     26/83640     0%
+Info:           RAM LUTs:      0/10455     0%
+Info:          RAMW LUTs:      0/20910     0%
+
+Info:      Total DFFs:       694/83640     0%
+
+Info: Packing IOs..
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     308 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info: Checksum: 0x92c9f632
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:       0/    365     0%
+Info: 	                DCCA:       0/     56     0%
+Info: 	              DP16KD:       0/    208     0%
+Info: 	          MULT18X18D:       0/    156     0%
+Info: 	              ALU54B:       0/     78     0%
+Info: 	             EHXPLLL:       0/      4     0%
+Info: 	             EXTREFB:       0/      2     0%
+Info: 	                DCUA:       0/      2     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    224     0%
+Info: 	            SIOLOGIC:       0/    141     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/     14     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	          TRELLIS_FF:     694/  83640     0%
+Info: 	        TRELLIS_COMB:    3379/  83640     4%
+Info: 	        TRELLIS_RAMW:       0/  10455     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 2134 cells, random placement wirelen = 206890.
+Info:     at initial placer iter 0, wirelen = 30
+Info:     at initial placer iter 1, wirelen = 24
+Info:     at initial placer iter 2, wirelen = 38
+Info:     at initial placer iter 3, wirelen = 23
+Info: Running main analytical placer, max placement attempts per cell = 2073666.
+Info:     at iteration #1, type ALL: wirelen solved = 35, spread = 31357, legal = 31370; time = 0.22s
+Info:     at iteration #2, type ALL: wirelen solved = 387, spread = 18130, legal = 18374; time = 0.30s
+Info:     at iteration #3, type ALL: wirelen solved = 1406, spread = 15592, legal = 15769; time = 0.21s
+Info:     at iteration #4, type ALL: wirelen solved = 2367, spread = 15360, legal = 15568; time = 0.16s
+Info:     at iteration #5, type ALL: wirelen solved = 3259, spread = 14762, legal = 15014; time = 0.15s
+Info:     at iteration #6, type ALL: wirelen solved = 4571, spread = 13639, legal = 13963; time = 0.19s
+Info:     at iteration #7, type ALL: wirelen solved = 4726, spread = 13725, legal = 14009; time = 0.21s
+Info:     at iteration #8, type ALL: wirelen solved = 5510, spread = 13694, legal = 13926; time = 0.16s
+Info:     at iteration #9, type ALL: wirelen solved = 5893, spread = 13630, legal = 13860; time = 0.20s
+Info:     at iteration #10, type ALL: wirelen solved = 6738, spread = 12649, legal = 12915; time = 0.20s
+Info:     at iteration #11, type ALL: wirelen solved = 7031, spread = 13192, legal = 13386; time = 0.17s
+Info:     at iteration #12, type ALL: wirelen solved = 7835, spread = 12529, legal = 12744; time = 0.18s
+Info:     at iteration #13, type ALL: wirelen solved = 8110, spread = 12657, legal = 12939; time = 0.20s
+Info:     at iteration #14, type ALL: wirelen solved = 8700, spread = 12001, legal = 12192; time = 0.18s
+Info:     at iteration #15, type ALL: wirelen solved = 8552, spread = 11939, legal = 12211; time = 0.13s
+Info:     at iteration #16, type ALL: wirelen solved = 8820, spread = 12170, legal = 12394; time = 0.23s
+Info:     at iteration #17, type ALL: wirelen solved = 9060, spread = 11663, legal = 11907; time = 0.13s
+Info:     at iteration #18, type ALL: wirelen solved = 8882, spread = 11917, legal = 12230; time = 0.17s
+Info:     at iteration #19, type ALL: wirelen solved = 9168, spread = 11689, legal = 12025; time = 0.19s
+Info:     at iteration #20, type ALL: wirelen solved = 9079, spread = 11332, legal = 11701; time = 0.15s
+Info:     at iteration #21, type ALL: wirelen solved = 8908, spread = 11228, legal = 11608; time = 0.14s
+Info:     at iteration #22, type ALL: wirelen solved = 8979, spread = 11544, legal = 11953; time = 0.16s
+Info:     at iteration #23, type ALL: wirelen solved = 9208, spread = 11577, legal = 11941; time = 0.17s
+Info:     at iteration #24, type ALL: wirelen solved = 9368, spread = 11454, legal = 11786; time = 0.16s
+Info:     at iteration #25, type ALL: wirelen solved = 9393, spread = 11660, legal = 11953; time = 0.17s
+Info:     at iteration #26, type ALL: wirelen solved = 9659, spread = 11587, legal = 11859; time = 0.19s
+Info: HeAP Placer Time: 6.40s
+Info:   of which solving equations: 3.93s
+Info:   of which spreading cells: 0.72s
+Info:   of which strict legalisation: 0.19s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 4409, wirelen = 11608
+Info:   at iteration #5: temp = 0.000000, timing cost = 2545, wirelen = 10640
+Info:   at iteration #10: temp = 0.000000, timing cost = 2576, wirelen = 10423
+Info:   at iteration #15: temp = 0.000000, timing cost = 2537, wirelen = 10371
+Info:   at iteration #17: temp = 0.000000, timing cost = 2537, wirelen = 10359 
+Info: SA placement time 8.82s
+
+Info: Max frequency for clock 'clk': 33.61 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 6 endpoint(s)
+Info:          + represents [1,6) endpoint(s)
+Info: [-19750, -18348) |**********+
+Info: [-18348, -16946) |**********************************************************+
+Info: [-16946, -15544) |************************************************************ 
+Info: [-15544, -14142) |***************************+
+Info: [-14142, -12740) |*************************************+
+Info: [-12740, -11338) |******+
+Info: [-11338,  -9936) | 
+Info: [ -9936,  -8534) |+
+Info: [ -8534,  -7132) |+
+Info: [ -7132,  -5730) | 
+Info: [ -5730,  -4328) | 
+Info: [ -4328,  -2926) | 
+Info: [ -2926,  -1524) |+
+Info: [ -1524,   -122) |****+
+Info: [  -122,   1280) |******+
+Info: [  1280,   2682) |*+
+Info: [  2682,   4084) |**+
+Info: [  4084,   5486) |+
+Info: [  5486,   6888) |+
+Info: [  6888,   8290) |+
+Info: Checksum: 0x52d00bee
+Info: Routing globals...
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 13463 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      141        858 |  141   858 |     12672|       0.43       0.43|
+Info:       2000 |      366       1633 |  225   775 |     12015|       0.40       0.84|
+Info:       3000 |      634       2365 |  268   732 |     11390|       0.43       1.26|
+Info:       4000 |      952       3047 |  318   682 |     10767|       0.50       1.76|
+Info:       5000 |     1324       3675 |  372   628 |     10205|       0.47       2.23|
+Info:       6000 |     1667       4332 |  343   657 |      9628|       0.38       2.61|
+Info:       7000 |     2023       4976 |  356   644 |      9049|       0.39       3.00|
+Info:       8000 |     2431       5568 |  408   592 |      8557|       0.51       3.51|
+Info:       9000 |     2781       6218 |  350   650 |      8004|       0.56       4.07|
+Info:      10000 |     3149       6850 |  368   632 |      7475|       0.63       4.71|
+Info:      11000 |     3504       7495 |  355   645 |      6916|       0.54       5.24|
+Info:      12000 |     3837       8162 |  333   667 |      6284|       0.69       5.94|
+Info:      13000 |     4164       8835 |  327   673 |      5820|       0.53       6.47|
+Info:      14000 |     4563       9436 |  399   601 |      5380|       0.65       7.12|
+Info:      15000 |     4956      10043 |  393   607 |      4904|       0.70       7.82|
+Info:      16000 |     5354      10628 |  398   585 |      4422|       0.73       8.55|
+Info:      17000 |     5550      11321 |  196   693 |      3669|       0.41       8.96|
+Info:      18000 |     5785      11934 |  235   613 |      2941|       0.38       9.35|
+Info:      19000 |     5965      12508 |  180   574 |      2159|       0.28       9.63|
+Info:      20000 |     6222      13073 |  257   565 |      1441|       0.40      10.03|
+Info:      21000 |     6555      13661 |  333   588 |       854|       0.55      10.58|
+Info:      22000 |     6760      14173 |  205   512 |       113|       0.38      10.96|
+Info:      22115 |     6763      14194 |    3    21 |         0|       0.07      11.03|
+Info: Routing complete.
+Info: Router1 time 11.03s
+Info: Checksum: 0x901e52b8
+
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source phase_TRELLIS_FF_Q.Q
+Info:    routing  1.82  2.35 Net finish_LUT4_Z_C_LUT4_C_Z[1] (13,9) -> (31,6)
+Info:                          Sink bus_busy_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  2.58 Source bus_busy_LUT4_Z.F
+Info:    routing  0.75  3.33 Net bus_busy (31,6) -> (31,5)
+Info:                          Sink state[4]_LUT4_C_1_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  3.58 Source state[4]_LUT4_C_1_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  3.58 Net state[4]_LUT4_C_1_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1 (31,5) -> (31,5)
+Info:                          Sink state[4]_LUT4_C_1_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.62-157.64
+Info:      logic  0.24  3.83 Source state[4]_LUT4_C_1_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  3.83 Net state[4]_LUT4_C_1_Z_L6MUX21_Z_1_D1 (31,5) -> (31,5)
+Info:                          Sink state[4]_LUT4_C_1_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:157.70-157.72
+Info:      logic  0.24  4.07 Source state[4]_LUT4_C_1_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  2.15  6.21 Net state[11]_LUT4_C_Z[4] (31,5) -> (21,16)
+Info:                          Sink a_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  6.45 Source a_LUT4_Z.F
+Info:    routing  1.84  8.29 Net a[1] (21,16) -> (5,18)
+Info:                          Sink state[14]_LUT4_C_Z_LUT4_C_D_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  8.53 Source state[14]_LUT4_C_Z_LUT4_C_D_LUT4_Z.F
+Info:    routing  0.70  9.23 Net state[14]_LUT4_C_Z_LUT4_C_D[3] (5,18) -> (5,18)
+Info:                          Sink tags[10]_LUT4_A.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  9.46 Source tags[10]_LUT4_A.F
+Info:    routing  0.00  9.46 Net tags[10]_LUT4_A_Z (5,18) -> (5,18)
+Info:                          Sink tags[11]_LUT4_B.F1
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:133.22-133.24
+Info:      logic  0.17  9.63 Source tags[11]_LUT4_B.OFX
+Info:    routing  0.17  9.80 Net tags[15]_LUT4_A_D[3] (5,18) -> (5,18)
+Info:                          Sink tags[15]_LUT4_A.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  10.04 Source tags[15]_LUT4_A.F
+Info:    routing  1.17  11.20 Net tags[7]_LUT4_B_Z[3] (5,18) -> (4,17)
+Info:                          Sink state[12]_LUT4_A_Z_LUT4_D_Z_PFUMX_Z_C0_PFUMX_Z_1_C0_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  11.44 Source state[12]_LUT4_A_Z_LUT4_D_Z_PFUMX_Z_C0_PFUMX_Z_1_C0_LUT4_Z.F
+Info:    routing  0.42  11.85 Net state[12]_LUT4_A_Z_LUT4_D_Z_PFUMX_Z_C0_PFUMX_Z_1_C0[4] (4,17) -> (4,17)
+Info:                          Sink state[12]_LUT4_A_Z_LUT4_D_Z_PFUMX_Z_C0_PFUMX_Z_1_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  12.11 Source state[12]_LUT4_A_Z_LUT4_D_Z_PFUMX_Z_C0_PFUMX_Z_1_BLUT_LUT4_Z.OFX
+Info:    routing  0.68  12.79 Net state[12]_LUT4_A_Z_LUT4_D_Z_PFUMX_Z_C0[4] (4,17) -> (5,16)
+Info:                          Sink state[12]_LUT4_A_Z_LUT4_D_Z_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.26  13.05 Source state[12]_LUT4_A_Z_LUT4_D_Z_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.61  13.66 Net state[12]_LUT4_A_Z_LUT4_D_Z[0] (5,16) -> (8,16)
+Info:                          Sink tags[0]_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  13.89 Source tags[0]_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  13.89 Net tags[0]_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT (8,16) -> (8,16)
+Info:                          Sink tags[0]_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:141.30-141.32
+Info:      logic  0.17  14.06 Source tags[0]_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  14.06 Net tags[0]_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_Z_D1 (8,16) -> (8,16)
+Info:                          Sink tags[0]_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:141.38-141.40
+Info:      logic  0.24  14.30 Source tags[0]_LUT4_C_Z_PFUMX_C0_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.60  15.90 Net saved_LUT4_C_Z_LUT4_C_10_Z_PFUMX_ALUT_Z_PFUMX_C0_Z_L6MUX21_SD_Z[2] (8,16) -> (22,11)
+Info:                          Sink store_LUT4_C_2_Z_PFUMX_Z_1_ALUT_LUT4_Z.B
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  16.13 Source store_LUT4_C_2_Z_PFUMX_Z_1_ALUT_LUT4_Z.F
+Info:    routing  0.00  16.13 Net store_LUT4_C_2_Z_PFUMX_Z_1_ALUT (22,11) -> (22,11)
+Info:                          Sink store_LUT4_C_2_Z_PFUMX_Z_1_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:133.22-133.24
+Info:      logic  0.17  16.30 Source store_LUT4_C_2_Z_PFUMX_Z_1_BLUT_LUT4_Z.OFX
+Info:    routing  1.30  17.59 Net finish_LUT4_Z_C[3] (22,11) -> (8,13)
+Info:                          Sink finish_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  17.83 Source finish_LUT4_Z.F
+Info:    routing  1.66  19.49 Net finish (8,13) -> (18,17)
+Info:                          Sink tags[1]_TRELLIS_FF_Q_CE_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  19.73 Source tags[1]_TRELLIS_FF_Q_CE_LUT4_Z.F
+Info:    routing  1.02  20.75 Net tags[1]_TRELLIS_FF_Q_CE[1] (18,17) -> (17,11)
+Info:                          Sink tags[1]_TRELLIS_FF_Q_CE_LUT4_D.D
+Info:                          Defined in:
+Info:                               /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:      logic  0.24  20.98 Source tags[1]_TRELLIS_FF_Q_CE_LUT4_D.F
+Info:    routing  1.30  22.28 Net tags[1]_TRELLIS_FF_Q_CE_LUT4_D_Z (17,11) -> (14,6)
+Info:                          Sink cache[1]_TRELLIS_FF_Q_10.CE
+Info:      setup  0.00  22.28 Source cache[1]_TRELLIS_FF_Q_10.CE
+Info: 5.11 ns logic, 17.17 ns routing
+
+Warning: Max frequency for clock 'clk': 44.88 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 8 endpoint(s)
+Info:          + represents [1,8) endpoint(s)
+Info: [-12284, -11265) |**********+
+Info: [-11265, -10246) |************************************************************ 
+Info: [-10246,  -9227) |*****************************+
+Info: [ -9227,  -8208) |*****************************************+
+Info: [ -8208,  -7189) |**********+
+Info: [ -7189,  -6170) | 
+Info: [ -6170,  -5151) | 
+Info: [ -5151,  -4132) |+
+Info: [ -4132,  -3113) |+
+Info: [ -3113,  -2094) | 
+Info: [ -2094,  -1075) | 
+Info: [ -1075,    -56) |+
+Info: [   -56,    963) | 
+Info: [   963,   1982) |*+
+Info: [  1982,   3001) |****+
+Info: [  3001,   4020) |***+
+Info: [  4020,   5039) |**+
+Info: [  5039,   6058) |+
+Info: [  6058,   7077) |+
+Info: [  7077,   8096) |+
+2 warnings, 0 errors
+
+Info: Program finished normally.

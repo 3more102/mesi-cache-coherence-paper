@@ -1,0 +1,1 @@
+for th in 0 4 16; do echo "== think $th: cycles(p99) $*"; for w in 2 3 4 7 11 12 14 15 5 0; do printf "wl%-3s" $w; for x in "$@"; do /tmp/$x/Vtb_arch +wl=$w +think=$th +seed=1| awk -F, '/^ROW/{for(i=1;i<=NF;i++);printf " %7d(%3d)",$(NF-14),$(NF-10)}'; done; echo; done; done
