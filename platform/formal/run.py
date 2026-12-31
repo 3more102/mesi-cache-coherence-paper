@@ -3,6 +3,7 @@
 from pathlib import Path
 import argparse
 import subprocess
+import re
 
 jobs = ("control", "scalable", "scaledcover", "word0", "cover", "mutant", "data")
 
@@ -97,6 +98,11 @@ opt -full
         if f"mutant.sv:{line}." not in failure or not (out / job / "engine_0/trace.vcd").is_file():
             raise RuntimeError("Dirty eviction mutant failed for an unexpected reason")
     if job in ("cover", "scaledcover"):
-        reached = (out / job / "PASS").read_text().count("reached cover statement")
+        # SBY PASS summaries vary across releases and may list only traces.
+        # Count unique reached property IDs in the engine output instead.
+        log = (out / job / "logfile.txt").read_text()
+        reached = len(set(re.findall(
+            r"Reached cover statement at .*?\(([^()]+)\) in step \d+",
+            log, flags=re.IGNORECASE)))
         if reached != source.count("cover("):
             raise RuntimeError(f"Incomplete cover set for {job}")
