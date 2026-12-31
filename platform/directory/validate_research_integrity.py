@@ -99,6 +99,7 @@ def main():
         DATA / "checkpoint/formal/v2-session128-p2-ram1/SHA256SUMS",
         DATA / "checkpoint/proto-directory-snapshot-20270101/SHA256SUMS",
         DATA / "checkpoint/layout-v2-core-only-p8p16/directory_p8/SHA256SUMS",
+        DATA / "checkpoint/layout-v2-core-only-p8p16/directory_session_p8/SHA256SUMS",
     )
     for manifest in manifests:
         verify_manifest(ROOT / manifest)

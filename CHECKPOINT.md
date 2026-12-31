@@ -21,7 +21,7 @@ All default to 0, which reproduces V1.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
 - `python3 platform/directory/validate_research_integrity.py` checks the
-  recovered and extended V1 sweeps, the V2 session matrix, five SHA-256
+  recovered and extended V1 sweeps, the V2 session matrix, six SHA-256
   manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
@@ -218,10 +218,11 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    ABC-PDR attempts also time out without counterexamples; review the rank
    invariant and proof decomposition.
 2. The matched P8/P16 core-only Nangate45 batch is active at the same 1.2 ns
-   target and 55% requested utilization as P4. P8 default directory finished
-   with -187.1 ps setup slack and is partially archived under
-   `checkpoint/layout-v2-core-only-p8p16/directory_p8/`; P8 session and both
-   P16 designs are still running or queued. Do not duplicate the batch.
+   target and 55% requested utilization as P4. P8 baseline and RIDE/session
+   routes finished with -187.1 ps and -576.6 ps setup slack, respectively;
+   both are archived under `checkpoint/layout-v2-core-only-p8p16/`. The latter
+   changes both `RIDE` and session settings, so it is not a session-only
+   ablation. P16 baseline/session are still running or queued. Do not duplicate.
    Summary output is `/tmp/v2-layout-core-p8p16.csv`, per-design
    logs/artifacts are under `/tmp/v2-layout-core-p8p16/`, and stderr is
    `/tmp/v2-layout-core-p8p16.stderr`. Command:

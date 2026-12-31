@@ -1,12 +1,13 @@
 # Partial matched P8/P16 core-only Nangate45 route
 
 This directory is a WIP checkpoint from the four-design batch. At this
-checkpoint, only the default-directory P8 route has finished. Its `route.log`
-contains `RESULT vias_wires done`, the detailed-route DRC report is empty, and
-the flow reported zero router violations. P8 session and both P16 designs are
-still running or queued in the sandbox; do not launch a duplicate batch.
+checkpoint, the P8 default-directory and RIDE/session routes have finished.
+Both route logs contain `RESULT vias_wires done`, both detailed-route DRC
+reports are empty, and the flow reported zero router violations. The two P16
+designs are still running or queued in the sandbox; do not launch a duplicate
+batch.
 
-## Completed P8 default-directory result
+## Completed P8 default-directory result (`RIDE=0`, sessions off)
 
 | Metric | Result |
 |---|---:|
@@ -33,6 +34,31 @@ router DRC report, and per-file hashes. Generated `net.v`, `final.v`, and
 route-guide files were omitted to keep the archive focused on final physical
 evidence.
 
+## Completed P8 RIDE/session result
+
+This variant uses `RIDE=3`, `SESSION=128`, and `LINGER=24`. It is not a
+session-only ablation against the baseline because RIDE is also enabled.
+
+| Metric | Result |
+|---|---:|
+| Target period | 1.2000 ns |
+| Setup slack | -0.5766 ns |
+| Hold slack | +0.0426 ns |
+| Achieved period | 1.7766 ns |
+| Maximum frequency | 562.9 MHz |
+| Area | 28,482 µm² |
+| Reported utilization | 64% |
+| Routed wire length | 334,753 µm |
+| Router violations | 0 |
+| Vectorless dynamic power | 23.5251 mW |
+| Vectorless leakage power | 0.6467 mW |
+
+The setup-critical path starts at mapped cell `_29560_` and ends at output
+`req_ready[1]`; source mapping is not complete. This route misses the target by
+576.6 ps. As with the baseline, vectorless power uses a fixed activity
+assumption and is not signoff. `directory_session_p8/` preserves final
+DEF/SPEF, synthesis and route logs, the empty DRC report, and its hash manifest.
+
 ## Reproduction and frozen inputs
 
 The batch was launched at branch commit
@@ -46,10 +72,11 @@ python3 platform/directory/checkpoint/v2-wip/layout.py \
   --only directory_p8 directory_session_p8 directory_p16 directory_session_p16
 ```
 
-The P8 baseline uses `BANKS=4`, `AW=5`, `DW=8`, `SETS=4`,
-`LINE_WORDS=2`, `MEM_CYCLES=0`, default `HOP=2`, `RIDE=0`, and sessions off.
-The common script checks `/opt/pdk` against `pdk.sha256`. Source hashes at
-launch:
+Both P8 designs use `BANKS=4`, `AW=5`, `DW=8`, `SETS=4`,
+`LINE_WORDS=2`, `MEM_CYCLES=0`, and default `HOP=2`. The baseline has
+`RIDE=0` and sessions off; the comparison variant uses `RIDE=3`,
+`SESSION=128`, and `LINGER=24`. The common script checks `/opt/pdk` against
+`pdk.sha256`. Source hashes at launch:
 
 | Source | SHA-256 |
 |---|---|
