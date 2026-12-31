@@ -1,0 +1,24 @@
+PASS P=2 B=3 L=2 SETS=4 W=1 A=6 D=32 M=0 R=0 ARB=0 PROTO=1 DIFF=1 N=512 cycles=2134 contention=383 dirty_evictions=146 forwards=112 invalidations=69 state_pairs=007bdef
+PASS P=4 B=1 L=4 SETS=4 W=1 A=6 D=32 M=0 R=0 ARB=0 PROTO=1 DIFF=1 N=512 cycles=1035 contention=512 dirty_evictions=86 forwards=245 invalidations=206 state_pairs=007bdef
+PASS P=4 B=6 L=2 SETS=4 W=1 A=6 D=32 M=0 R=0 ARB=0 PROTO=1 DIFF=1 N=512 cycles=3794 contention=512 dirty_evictions=98 forwards=231 invalidations=179 state_pairs=007bdef
+PASS P=2 B=3 L=1 SETS=8 W=1 A=6 D=16 M=1 R=0 ARB=0 PROTO=1 DIFF=0 N=512 cycles=4485 contention=382 dirty_evictions=152 forwards=102 invalidations=68 state_pairs=007bdef
+PASS P=2 B=3 L=2 SETS=2 W=2 A=5 D=16 M=3 R=0 ARB=0 PROTO=0 DIFF=0 N=512 cycles=5235 contention=386 dirty_evictions=131 forwards=139 invalidations=94 state_pairs=005816b
+PASS P=4 B=3 L=2 SETS=2 W=2 A=6 D=8 M=1 R=1 ARB=1 PROTO=0 DIFF=0 N=512 cycles=4773 contention=512 dirty_evictions=185 forwards=83 invalidations=55 state_pairs=005816b
+PASS P=8 B=3 L=2 SETS=2 W=2 A=6 D=32 M=2 R=2 ARB=2 PROTO=0 DIFF=0 N=512 cycles=4609 contention=512 dirty_evictions=73 forwards=317 invalidations=243 state_pairs=005816b
+PASS P=16 B=3 L=4 SETS=2 W=1 A=6 D=8 M=4 R=0 ARB=3 PROTO=0 DIFF=0 N=512 cycles=5046 contention=512 dirty_evictions=43 forwards=406 invalidations=341 state_pairs=005816b
+PASS P=2 B=3 L=2 SETS=2 W=2 A=5 D=16 M=3 R=0 ARB=0 PROTO=1 DIFF=0 N=512 cycles=4835 contention=373 dirty_evictions=106 forwards=144 invalidations=110 state_pairs=007bdef
+PASS P=4 B=3 L=2 SETS=2 W=2 A=6 D=8 M=1 R=1 ARB=1 PROTO=1 DIFF=0 N=512 cycles=4358 contention=512 dirty_evictions=154 forwards=94 invalidations=65 state_pairs=007bdef
+PASS P=8 B=3 L=2 SETS=2 W=2 A=6 D=32 M=2 R=2 ARB=2 PROTO=1 DIFF=0 N=512 cycles=4636 contention=512 dirty_evictions=76 forwards=318 invalidations=246 state_pairs=007bdef
+PASS P=16 B=3 L=4 SETS=2 W=1 A=6 D=8 M=4 R=0 ARB=3 PROTO=1 DIFF=0 N=512 cycles=5138 contention=512 dirty_evictions=48 forwards=397 invalidations=327 state_pairs=007bdef
+PASS P=2 B=3 L=2 SETS=2 W=2 A=5 D=16 M=3 R=0 ARB=0 PROTO=2 DIFF=0 N=512 cycles=4927 contention=388 dirty_evictions=150 forwards=121 invalidations=77 state_pairs=1ffbdef
+PASS P=4 B=3 L=2 SETS=2 W=2 A=6 D=8 M=1 R=1 ARB=1 PROTO=2 DIFF=0 N=512 cycles=4655 contention=512 dirty_evictions=183 forwards=89 invalidations=56 state_pairs=1ffbdef
+PASS P=8 B=3 L=2 SETS=2 W=2 A=6 D=32 M=2 R=2 ARB=2 PROTO=2 DIFF=0 N=512 cycles=4439 contention=512 dirty_evictions=83 forwards=343 invalidations=299 state_pairs=1ffbdef
+PASS P=16 B=3 L=4 SETS=2 W=1 A=6 D=8 M=4 R=0 ARB=3 PROTO=2 DIFF=0 N=512 cycles=4792 contention=512 dirty_evictions=75 forwards=401 invalidations=353 state_pairs=1ffbdef
+POLICY PASS repl=0 arb=0 words=1 alternating_stores=64 ownership=2 cycles=70
+POLICY PASS repl=0 arb=0 words=2 alternating_stores=64 ownership=64 cycles=193
+POLICY PASS repl=1 arb=1 words=1 alternating_stores=64 ownership=2 cycles=70
+POLICY PASS repl=1 arb=1 words=2 alternating_stores=64 ownership=64 cycles=193
+POLICY PASS repl=2 arb=2 words=1 alternating_stores=64 ownership=2 cycles=70
+POLICY PASS repl=2 arb=2 words=2 alternating_stores=64 ownership=64 cycles=193
+POLICY PASS repl=0 arb=3 words=1 alternating_stores=64 ownership=2 cycles=70
+POLICY PASS repl=0 arb=3 words=2 alternating_stores=64 ownership=64 cycles=193
