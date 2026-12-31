@@ -163,10 +163,11 @@ An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
   `checkpoint/layout-v2-core-only-p4-util45/`.
 - The V1 manuscript now has a preliminary abstract, measured false-sharing
   cycle, latency and fairness tables, a scoped related-work section, two
-  paired-seed SVG charts, Locality-Aware results with explicit scope limits,
-  ordered-RIDE and ownership-hold ablations, and a V2 line-session protocol
-  diagram. The analytical model is in `research/analytical-model.md`. V2
-  pilot findings remain in a separate WIP note and are not folded into V1.
+  paired-seed SVG charts, a banked-architecture and grant-time-service
+  diagram, Locality-Aware results with explicit scope limits, ordered-RIDE
+  and ownership-hold ablations, and a V2 line-session protocol diagram. The
+  analytical model is in `research/analytical-model.md`. V2 pilot findings
+  remain in a separate WIP note and are not folded into V1.
 - The completed 7,870-row recovery used an immutable copy of V1 commit
   `4e8c70c`; only the CSV display format in the testbench changed. The
   row-by-row validator passed before the recovered file replaced the active

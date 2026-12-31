@@ -57,6 +57,13 @@ victim buffer. Lines interleave across home banks. Each bank holds a slice of
 memory and a full-map directory, and serves one transaction at a time.
 Different banks work in parallel. Clean evictions are silent.
 
+![RIDE architecture and grant-time service](../figures/ride-architecture.svg)
+
+**Figure 1.** Private L1s send misses through the message network to a banked
+directory. RIDE serves eligible same-line requests already waiting at the
+home on the first grant cycle, before the original requester receives the
+line. The drawing is schematic; it does not show physical network topology.
+
 **Ride-along service.** Store requests carry their word to home. Consider the
 moment a bank is ready to grant line *x* to core *w*. Every other copy that
 conflicts has been invalidated or downgraded, and the bank holds the newest
