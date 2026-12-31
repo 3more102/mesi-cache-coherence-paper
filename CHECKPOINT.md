@@ -191,8 +191,14 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    P2 `SESSION=128` proof passes; P4 Yices/Z3/ABC-PDR attempts time out.
    The V1 32-core Yices proof and minimal ABC-PDR attempt also time out
    without counterexamples; review the rank invariant and proof decomposition.
-2. Route matched P8/P16 designs and report critical paths without changing
-   constraints; neither P4 utilization tested so far meets 1.2 ns.
+2. The matched P8/P16 core-only Nangate45 route is currently running in this
+   sandbox at the same 1.2 ns target and 55% requested utilization as P4.
+   Do not duplicate it while active. Summary output is
+   `/tmp/v2-layout-core-p8p16.csv`, per-design logs/artifacts are under
+   `/tmp/v2-layout-core-p8p16/`, and stderr is
+   `/tmp/v2-layout-core-p8p16.stderr`. Command:
+   `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /tmp/v2-layout-core-p8p16 --jobs 1 --threads 1 --ports 8 16 --period 1.2 --util 55 --core-only --only directory_p8 directory_session_p8 directory_p16 directory_session_p16`.
+   Archive its reports only after the process exits and results are checked.
 3. Extend the analytical model and manuscript as evidence supports the claims.
    Complete full-text related-work review before any priority claim.
 4. Keep V3 ideas isolated until the V2 design and evidence are frozen.
