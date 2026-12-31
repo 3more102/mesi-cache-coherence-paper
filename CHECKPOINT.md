@@ -138,7 +138,8 @@ An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
   `checkpoint/layout-v2-core-only-p4-util45/`.
 - The V1 manuscript now has a preliminary abstract, measured false-sharing
   cycle, latency and fairness tables, a scoped related-work section, two
-  paired-seed SVG charts, and a V2 line-session protocol diagram. The
+  paired-seed SVG charts, a Locality-Aware reimplementation comparison with
+  explicit scope limits, and a V2 line-session protocol diagram. The
   analytical model is in `research/analytical-model.md`. V2 pilot findings
   remain in a separate WIP note and are not folded into the V1 claims.
 - The completed 7,870-row recovery used an immutable copy of V1 commit
@@ -170,10 +171,20 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
 
 Next steps, in order:
 
-1. Run the 1,240 missing keys in the 9,110-row extended sweep. `/tmp/sweep_final.csv`
-   currently duplicates the original rounded raw file; it is archived at
-   `checkpoint/raw/`. Seed the resumable output from corrected `results/sweep.csv`
-   so the run does not repeat the 7,870 validated experiments.
+1. The 9,110-row extended sweep is running in the background. Do not launch a
+   duplicate. The original rounded `/tmp/sweep_final.csv` was preserved at
+   `/tmp/sweep_final.initial-rounded.csv` (SHA-256
+   `b6d562cee0496249298fe57457dbbe4cdafe5e276f4a77aa1e977c6cf1edc20d`) and
+   is also archived under `checkpoint/raw/`. The resumable output was seeded
+   from corrected `results/sweep.csv`, so only the 1,240 missing keys run.
+   Progress is logged at `/tmp/sweep-final-extended.log`. After it exits,
+   archive `/tmp/sweep_final.csv` as `results/sweep-v1-extended.csv`, run
+   `python3 validate_extended_sweep.py --csv results/sweep-v1-extended.csv`,
+   then `python3 analyze_extended_sweep.py --csv results/sweep-v1-extended.csv`.
+   These scripts validate the exact 9,110-row plan, byte-compare every
+   corrected V1 field, and analyze ordered-RIDE and hold-plus-RIDE rows.
+   The existing Locality-Aware 1,580-row matrix is already validated and was
+   intentionally not rerun.
 2. Expand active-session proofs across 2–32 cores and both RAM modes. The
    P2 `SESSION=128` proof passes; P4 Yices/Z3/ABC-PDR attempts time out.
    The V1 32-core Yices proof and a minimal ABC-PDR attempt also time out

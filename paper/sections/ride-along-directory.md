@@ -191,6 +191,34 @@ Mean latency is the average issue-to-response time over all operations. The
 latency-ratio interval is paired across seeds; the Jain interval is shown as
 the observed seed range, not a confidence interval.
 
+### Locality-Aware comparison (simplified reimplementation)
+
+We also compare RIDE with a simplified reimplementation of Locality-Aware
+coherence. PCT is the threshold for how often a private copy was used before
+the core stops caching that line privately. This is not the authors'
+implementation: our model omits its network and several classifier and
+eviction details, so these measurements compare only the two models in this
+repository. Ratios are RIDE cycles divided by Locality-Aware cycles, paired by
+seed and geometrically averaged over 14 synthetic workloads at think time 4.
+The intervals are two-sided 95% Student-*t* intervals across five seed-level
+geometric means.
+
+| Cores | PCT | RIDE / Locality-Aware cycle ratio (95% CI) |
+|---:|---:|---:|
+| 2 | 4 | 1.265 (1.258–1.272) |
+| 4 | 4 | 1.398 (1.395–1.402) |
+| 8 | 4 | 1.549 (1.541–1.558) |
+| 16 | 2 | 1.643 (1.632–1.653) |
+| 16 | 4 | 1.704 (1.694–1.715) |
+| 16 | 8 | 1.910 (1.900–1.921) |
+| 32 | 4 | 1.874 (1.858–1.889) |
+
+The threshold changes the P16 comparison, so we show the three measured
+values instead of selecting one. The complete matrix and limitations are
+documented in
+[`results/locality-analysis.md`](../../platform/directory/results/locality-analysis.md)
+and [`locality/README.md`](../../platform/directory/locality/README.md).
+
 ![False-sharing cycle speedup with paired-seed confidence intervals](../figures/ride-speedup.svg)
 
 ![Share of operations completed as riders, compared with a padded control](../figures/ride-rider-share.svg)
