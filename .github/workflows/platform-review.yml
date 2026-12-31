@@ -1,0 +1,40 @@
+name: Platform review regression
+on:
+  push:
+    branches:
+      - review/physical-regression-integration-20261231
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install simulation and formal dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog yosys z3 g++ python3
+          git clone --depth 1 https://github.com/YosysHQ/sby.git /tmp/sby
+          sudo make -C /tmp/sby install
+          mkdir -p review-logs
+          { git rev-parse HEAD; git -C /tmp/sby rev-parse HEAD; yosys -V; z3 --version; iverilog -V; } > review-logs/versions.txt 2>&1
+      - name: Unified regression
+        run: |
+          set -o pipefail
+          bash platform/regress_all.sh 2>&1 | tee review-logs/regression.txt
+      - name: Expanded formal smoke checks
+        if: success()
+        run: |
+          set -o pipefail
+          for p in 4 8; do
+            for proto in 0 1 2; do
+              timeout 180 python3 platform/formal/run_matrix.py --ports "$p" --protocol "$proto" --depth 8 --out review-logs/matrix 2>&1 | tee "review-logs/p${p}_proto${proto}.txt"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: platform-review-${{ github.sha }}
+          path: review-logs/
