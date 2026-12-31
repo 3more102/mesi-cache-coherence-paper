@@ -1,0 +1,20 @@
+MODEL words=2 states=2025 closure_depth=8 edges=24300 probes=4050 traces=28350 actions=165456 transition_classes=7
+DEPTH 0:1 1:10 2:54 3:206 4:576 5:714 6:362 7:94 8:8
+CLASSES 0000:3636 0001:3378 0010:1962 0100:1692 0101:2268 0110:1188 1000:10176
+VECTORS words=2 sha256=4b1b4e6913378387ae28d9e2a750b75ce65ac015613b74997f9d65f1d11bcb15
+MODEL words=4 states=2025 closure_depth=8 edges=24300 probes=4050 traces=28350 actions=165456 transition_classes=7
+DEPTH 0:1 1:10 2:54 3:206 4:576 5:714 6:362 7:94 8:8
+CLASSES 0000:3636 0001:3378 0010:1962 0100:1692 0101:2268 0110:1188 1000:10176
+VECTORS words=4 sha256=27eb8b496b9e7df60dc575278dd03294ebef9455c8f3bb4760bee59481a8b02a
+PASS concrete words=2 states=2025 single_edges=24300 paired_probes=4050
+PASS concrete words=4 states=2025 single_edges=24300 paired_probes=4050
+PASS words=2 latency=1 traces=28350 edges=24300 paired_probes=4050 actions=165456 cycles=371119 evictions=39100 dirtyreads=16927 hits=27243 inv_events=25110 inv_copies=25110 states=226800 tags=48038 cache_words=96076 memory_words=1814400
+PASS words=2 latency=3 traces=28350 edges=24300 paired_probes=4050 actions=165456 cycles=725745 evictions=39100 dirtyreads=16927 hits=27243 inv_events=25110 inv_copies=25110 states=226800 tags=48038 cache_words=96076 memory_words=1814400
+PASS words=2 latency=6 traces=28350 edges=24300 paired_probes=4050 actions=165456 cycles=1257684 evictions=39100 dirtyreads=16927 hits=27243 inv_events=25110 inv_copies=25110 states=226800 tags=48038 cache_words=96076 memory_words=1814400
+PASS words=4 latency=1 traces=28350 edges=24300 paired_probes=4050 actions=165456 cycles=371119 evictions=39100 dirtyreads=16927 hits=27243 inv_events=25110 inv_copies=25110 states=226800 tags=48038 cache_words=192152 memory_words=1814400
+PASS words=4 latency=3 traces=28350 edges=24300 paired_probes=4050 actions=165456 cycles=725745 evictions=39100 dirtyreads=16927 hits=27243 inv_events=25110 inv_copies=25110 states=226800 tags=48038 cache_words=192152 memory_words=1814400
+PASS words=4 latency=6 traces=28350 edges=24300 paired_probes=4050 actions=165456 cycles=1257684 evictions=39100 dirtyreads=16927 hits=27243 inv_events=25110 inv_copies=25110 states=226800 tags=48038 cache_words=192152 memory_words=1814400
+PASS shared-write-skips-ownership: REJECT(RESPONSE)
+PASS dirty-read-omits-memory-writeback: REJECT(EVENT)
+PASS fixed-priority: REJECT(GRANT)
+PASS local-read-always-word-zero: REJECT(DATA)

@@ -23,3 +23,13 @@ directory/data, backing memory and mid-transaction reset behavior. Run
 `bash reproduce_protocol.sh` for 24 deterministic Icarus runs and six
 negative controls that the previous independent suite accepted. Original
 RTL and paper measurements are unchanged; these checks are simulation-only.
+
+## Bounded exhaustive transaction coverage
+
+The [finite transaction replay](reproduction/EXHAUSTIVE_REPLAY.md)
+enumerates the complete reachable state graph of a declared two-port
+action alphabet, then replays each outgoing transition and paired
+contention probe from a real RTL reset. Run
+`bash reproduce_exhaustive.sh` to regenerate vectors, compare an independent
+concrete cache-data model, and replay six Icarus configurations.
+This is representative-history finite coverage, not formal RTL equivalence.
