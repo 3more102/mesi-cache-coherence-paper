@@ -14,10 +14,19 @@ module mesi_multi #(parameter integer PORTS=2, BUS_CYCLES=3, LINE_WORDS=2)(
 );
  localparam [1:0] I=0,S=1,E=2,M=3, IDLE=0,EVICT=1,SNOOP=2;
  localparam integer LAT=BUS_CYCLES<1 ? 1 : BUS_CYCLES;
- localparam integer OFFSET=$clog2(LINE_WORDS);
+ // Keep invalid geometry elaboratable so parameter errors have a deliberate
+ // time-zero diagnostic instead of a divide-by-zero or malformed part select.
+ // Only the supported geometries below can reach a simulation clock edge.
+ localparam integer GEOMETRY_WORDS=(LINE_WORDS==2 || LINE_WORDS==4) ? LINE_WORDS : 2;
+ generate
+  if ((PORTS!=2 && PORTS!=4) || (LINE_WORDS!=2 && LINE_WORDS!=4)) begin : unsupported_configuration
+   initial $fatal(1,"MESI_PARAMETER_CONTRACT: PORTS=%0d LINE_WORDS=%0d; both must be 2 or 4",PORTS,LINE_WORDS);
+  end
+ endgenerate
+ localparam integer OFFSET=$clog2(GEOMETRY_WORDS);
  localparam integer TAG_BITS=4-OFFSET;
- localparam integer LINE_BITS=32*LINE_WORDS;
- localparam integer MEM_LINES=64/LINE_WORDS;
+ localparam integer LINE_BITS=32*GEOMETRY_WORDS;
+ localparam integer MEM_LINES=64/GEOMETRY_WORDS;
  reg [1:0] state [0:PORTS-1][0:3];
  reg [TAG_BITS-1:0] tags [0:PORTS-1][0:3];
  reg [LINE_BITS-1:0] cache [0:PORTS-1][0:3], mem [0:MEM_LINES-1];

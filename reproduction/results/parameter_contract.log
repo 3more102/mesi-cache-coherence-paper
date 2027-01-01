@@ -1,0 +1,88 @@
+RESPONSE ports=2 words=2 bus=-3 cycles=1 data=00000000
+RESPONSE ports=2 words=2 bus=0 cycles=1 data=00000000
+RESPONSE ports=2 words=2 bus=1 cycles=1 data=00000000
+RESPONSE ports=2 words=2 bus=3 cycles=3 data=00000000
+RESPONSE ports=2 words=2 bus=6 cycles=6 data=00000000
+RESPONSE ports=2 words=4 bus=-3 cycles=1 data=00000000
+RESPONSE ports=2 words=4 bus=0 cycles=1 data=00000000
+RESPONSE ports=2 words=4 bus=1 cycles=1 data=00000000
+RESPONSE ports=2 words=4 bus=3 cycles=3 data=00000000
+RESPONSE ports=2 words=4 bus=6 cycles=6 data=00000000
+RESPONSE ports=4 words=2 bus=-3 cycles=1 data=00000000
+RESPONSE ports=4 words=2 bus=0 cycles=1 data=00000000
+RESPONSE ports=4 words=2 bus=1 cycles=1 data=00000000
+RESPONSE ports=4 words=2 bus=3 cycles=3 data=00000000
+RESPONSE ports=4 words=2 bus=6 cycles=6 data=00000000
+RESPONSE ports=4 words=4 bus=-3 cycles=1 data=00000000
+RESPONSE ports=4 words=4 bus=0 cycles=1 data=00000000
+RESPONSE ports=4 words=4 bus=1 cycles=1 data=00000000
+RESPONSE ports=4 words=4 bus=3 cycles=3 data=00000000
+RESPONSE ports=4 words=4 bus=6 cycles=6 data=00000000
+REJECT ports=-1 words=-1 time=0
+REJECT ports=-1 words=0 time=0
+REJECT ports=-1 words=1 time=0
+REJECT ports=-1 words=2 time=0
+REJECT ports=-1 words=3 time=0
+REJECT ports=-1 words=4 time=0
+REJECT ports=-1 words=5 time=0
+REJECT ports=-1 words=8 time=0
+REJECT ports=-1 words=16 time=0
+REJECT ports=0 words=-1 time=0
+REJECT ports=0 words=0 time=0
+REJECT ports=0 words=1 time=0
+REJECT ports=0 words=2 time=0
+REJECT ports=0 words=3 time=0
+REJECT ports=0 words=4 time=0
+REJECT ports=0 words=5 time=0
+REJECT ports=0 words=8 time=0
+REJECT ports=0 words=16 time=0
+REJECT ports=1 words=-1 time=0
+REJECT ports=1 words=0 time=0
+REJECT ports=1 words=1 time=0
+REJECT ports=1 words=2 time=0
+REJECT ports=1 words=3 time=0
+REJECT ports=1 words=4 time=0
+REJECT ports=1 words=5 time=0
+REJECT ports=1 words=8 time=0
+REJECT ports=1 words=16 time=0
+REJECT ports=2 words=-1 time=0
+REJECT ports=2 words=0 time=0
+REJECT ports=2 words=1 time=0
+REJECT ports=2 words=3 time=0
+REJECT ports=2 words=5 time=0
+REJECT ports=2 words=8 time=0
+REJECT ports=2 words=16 time=0
+REJECT ports=3 words=-1 time=0
+REJECT ports=3 words=0 time=0
+REJECT ports=3 words=1 time=0
+REJECT ports=3 words=2 time=0
+REJECT ports=3 words=3 time=0
+REJECT ports=3 words=4 time=0
+REJECT ports=3 words=5 time=0
+REJECT ports=3 words=8 time=0
+REJECT ports=3 words=16 time=0
+REJECT ports=4 words=-1 time=0
+REJECT ports=4 words=0 time=0
+REJECT ports=4 words=1 time=0
+REJECT ports=4 words=3 time=0
+REJECT ports=4 words=5 time=0
+REJECT ports=4 words=8 time=0
+REJECT ports=4 words=16 time=0
+REJECT ports=5 words=-1 time=0
+REJECT ports=5 words=0 time=0
+REJECT ports=5 words=1 time=0
+REJECT ports=5 words=2 time=0
+REJECT ports=5 words=3 time=0
+REJECT ports=5 words=4 time=0
+REJECT ports=5 words=5 time=0
+REJECT ports=5 words=8 time=0
+REJECT ports=5 words=16 time=0
+REJECT ports=8 words=-1 time=0
+REJECT ports=8 words=0 time=0
+REJECT ports=8 words=1 time=0
+REJECT ports=8 words=2 time=0
+REJECT ports=8 words=3 time=0
+REJECT ports=8 words=4 time=0
+REJECT ports=8 words=5 time=0
+REJECT ports=8 words=8 time=0
+REJECT ports=8 words=16 time=0
