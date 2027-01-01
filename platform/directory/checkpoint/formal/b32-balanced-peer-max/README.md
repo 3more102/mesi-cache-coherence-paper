@@ -29,6 +29,12 @@ frame 8 without a proof or counterexample. Its exact input and logs are
 preserved in `../v2-rider-select-p32-abcpdr/`; this result does not prove V2
 P32 liveness.
 
+A second V2 WIP P32 attempt used Yices with the same decomposition and
+`SESSION=128`, `LINGER=24`. Its depth-2 base case passed, but induction timed
+out at 300 seconds without a proof or counterexample. The exact SMT2 input and
+logs are preserved in `../v2-rider-select-p32-yices/`; this result also does
+not prove V2 P32 liveness.
+
 ## Reproduction
 
 From the repository root, run `platform/directory/formal/run.py` with

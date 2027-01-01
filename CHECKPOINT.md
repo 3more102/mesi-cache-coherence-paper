@@ -254,8 +254,12 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
     logs are archived. A separate V2 WIP balanced-max ABC-PDR attempt with
     SESSION=128/LINGER=24 timed out at 300 seconds in frame 8, also without a
     proof or counterexample; its exact input and logs are in
-    `checkpoint/formal/v2-rider-select-p32-abcpdr/`. No P32 liveness result is
-    claimed.
+     `checkpoint/formal/v2-rider-select-p32-abcpdr/`. A separate V2 P32 Yices
+     run with the same balanced-max property passed its depth-2 base case, then
+     timed out during induction at 300 seconds without a counterexample; its
+     exact SMT2 input and logs are in
+     `checkpoint/formal/v2-rider-select-p32-yices/`. Neither P32 run proves
+     liveness, and no P32 liveness result is claimed.
    Do not infer it from the smaller-core proofs.
  2. The matched P8/P16 core-only Nangate45 batch completed at 1.2 ns and 55%
     requested utilization. Setup slack for P8 baseline, P8 RIDE/session, P16
