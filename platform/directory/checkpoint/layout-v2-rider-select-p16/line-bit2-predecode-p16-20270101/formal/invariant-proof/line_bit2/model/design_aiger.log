@@ -1,0 +1,1244 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `design_aiger.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `dir_bank'. Setting top module to dir_bank.
+
+2.1. Analyzing design hierarchy..
+Top module:  \dir_bank
+
+2.2. Analyzing design hierarchy..
+Top module:  \dir_bank
+Removed 0 unused modules.
+Module dir_bank directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing FLATTEN pass (flatten design).
+
+5. Executing SETUNDEF pass (replace undef values with defined constants).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+<suppressed ~73 debug messages>
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dir_bank'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dir_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $ternary$dir_bank.sv:62$603.
+    dead port 2/2 on $mux $ternary$dir_bank.sv:62$603.
+    dead port 1/2 on $mux $ternary$dir_bank.sv:119$651.
+    dead port 2/2 on $mux $ternary$dir_bank.sv:119$651.
+    dead port 1/2 on $mux $ternary$dir_bank.sv:119$649.
+    dead port 2/2 on $mux $ternary$dir_bank.sv:119$649.
+    dead port 1/2 on $mux $ternary$dir_bank.sv:118$645.
+    dead port 2/2 on $mux $ternary$dir_bank.sv:118$645.
+    dead port 1/2 on $mux $ternary$dir_bank.sv:118$643.
+    dead port 2/2 on $mux $ternary$dir_bank.sv:118$643.
+Removed 10 multiplexer ports.
+<suppressed ~42 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dir_bank.
+    Consolidated identical input bits for $mux cell $ternary$dir_bank.sv:328$911:
+      Old ports: A=3'110, B=3'000, Y=$ternary$dir_bank.sv:328$911_Y
+      New ports: A=1'1, B=1'0, Y=$ternary$dir_bank.sv:328$911_Y [1]
+      New connections: { $ternary$dir_bank.sv:328$911_Y [2] $ternary$dir_bank.sv:328$911_Y [0] } = { $ternary$dir_bank.sv:328$911_Y [1] 1'0 }
+    Consolidated identical input bits for $mux cell $ternary$dir_bank.sv:287$796:
+      Old ports: A=2'01, B=2'11, Y=$auto$wreduce.cc:514:run$2480 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$2480 [1]
+      New connections: $auto$wreduce.cc:514:run$2480 [0] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$2111:
+      Old ports: A=3'101, B=3'010, Y=$procmux$2111_Y
+      New ports: A=2'01, B=2'10, Y=$procmux$2111_Y [1:0]
+      New connections: $procmux$2111_Y [2] = $procmux$2111_Y [0]
+  Optimizing cells in module \dir_bank.
+    Consolidated identical input bits for $mux cell $procmux$2117:
+      Old ports: A=$procmux$2111_Y, B=3'101, Y=$procmux$2117_Y
+      New ports: A=$procmux$2111_Y [1:0], B=2'01, Y=$procmux$2117_Y [1:0]
+      New connections: $procmux$2117_Y [2] = $procmux$2117_Y [0]
+  Optimizing cells in module \dir_bank.
+Performed a total of 4 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dir_bank'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_SHARE pass.
+
+6.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+Removed 209 unused cells and 244 unused wires.
+<suppressed ~228 debug messages>
+
+6.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+<suppressed ~2 debug messages>
+
+6.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dir_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+6.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dir_bank.
+Performed a total of 0 changes.
+
+6.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dir_bank'.
+Removed a total of 0 cells.
+
+6.14. Executing OPT_SHARE pass.
+
+6.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+
+6.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dir_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+6.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dir_bank.
+Performed a total of 0 changes.
+
+6.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dir_bank'.
+Removed a total of 0 cells.
+
+6.22. Executing OPT_SHARE pass.
+
+6.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+
+6.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+
+6.26. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing TECHMAP pass (map to technology primitives).
+
+7.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+7.2. Continuing TECHMAP pass.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=1:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=1:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=1:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=1:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=1:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=1:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $ff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=1:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=1:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=1:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=4:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=4:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=4:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$d6eefa73b09c260984bb3ab238c3c05801fa9e82\_90_pmux for cells of type $pmux.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$521ce43182eecb9f60c72393a788160d2c356bf5\_90_pmux for cells of type $pmux.
+Using template $paramod$32e7c4d6f92ff4337599ece53082d2e88a82a9f2\_90_pmux for cells of type $pmux.
+Using template $paramod$56f7ce6d87f8add68ca646dc02d7695a3189f8e5\_90_pmux for cells of type $pmux.
+Using template $paramod$a285b5a57fe61eabc57c91b8c412748ee1151a85\_90_pmux for cells of type $pmux.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$constmap:3080718f4bce01ac90ad6aa7a95528797d496a22$paramod$5aa0fbdc3e385f336e95d2896ce5aed0c003c799\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:343d5bf964fbde3314566bd95cd7027785ed71af$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'0
+Creating constmapped module `$paramod$constmap:f43ca2c8c88ffd1ee7d4e0f542f7c01695253634$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx'.
+
+7.37. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:f43ca2c8c88ffd1ee7d4e0f542f7c01695253634$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$3994.
+    dead port 2/2 on $mux $procmux$3988.
+    dead port 2/2 on $mux $procmux$3982.
+    dead port 2/2 on $mux $procmux$3976.
+Removed 4 multiplexer ports.
+<suppressed ~702 debug messages>
+
+7.38. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:f43ca2c8c88ffd1ee7d4e0f542f7c01695253634$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx.
+<suppressed ~7 debug messages>
+Removed 0 unused cells and 15 unused wires.
+Using template $paramod$constmap:f43ca2c8c88ffd1ee7d4e0f542f7c01695253634$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:25d54f29cc86ec0e8239c60bc4c3a8dea9c6ba08$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx'.
+
+7.39. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:25d54f29cc86ec0e8239c60bc4c3a8dea9c6ba08$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$3994.
+    dead port 2/2 on $mux $procmux$3988.
+    dead port 2/2 on $mux $procmux$3982.
+    dead port 2/2 on $mux $procmux$3976.
+Removed 4 multiplexer ports.
+<suppressed ~8 debug messages>
+
+7.40. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:25d54f29cc86ec0e8239c60bc4c3a8dea9c6ba08$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx.
+<suppressed ~2 debug messages>
+Removed 0 unused cells and 10 unused wires.
+Using template $paramod$constmap:25d54f29cc86ec0e8239c60bc4c3a8dea9c6ba08$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:10887e013c6ac5a74755f7ac430ded3f147ecbc3$paramod$1e265d9719406ee45a570be27d6567e3eeff81e5\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:8e016e1620df019460a81c6476ad87b32f454ecb$paramod$92663fcc450f656f4e949c11bb2af17aadf208ee\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:446553370afc6c2aa6cc0b8f657b7f64b237ff7c$paramod$962bb79c2a50a422516483c1c9c06046761917ac\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:df302a3f63d70b736e6bd250921342dbd28491e8$paramod$e1ceef60573d1ab5a627ce7c79a9b0760d48dbc5\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:1e786306ff6657b84fd73a6d9dc617a139d6f57f$paramod$72a4d852c348c4164fc869d06a23c9b2b6095f89\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:9dccc45f9af6080da9aec2e87b8ca0fbd4b6611f$paramod$6e770a893c4defb1db7ef7ea53cc40fb991020bf\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:566d860adf6affedbff36e2fc8ce0860f5dbf61a$paramod$e9868b2339f2e076b307508ef9541f7df6a64c93\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$1d1e68f77481583066c6d429218f48ea9d5739b3\_90_alu for cells of type $alu.
+Using template $paramod$3ace65afedd5f6a6849996376b6c02262a5f23eb\_90_alu for cells of type $alu.
+Using template $paramod$9e8c19db10db5b8954224cafa0587db20bab09bd\_90_alu for cells of type $alu.
+Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_90_alu for cells of type $alu.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2251 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+<suppressed ~583 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dir_bank'.
+<suppressed ~123 debug messages>
+Removed a total of 41 cells.
+
+8.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+Removed 75 unused cells and 595 unused wires.
+<suppressed ~77 debug messages>
+
+8.5. Finished fast OPT passes.
+
+9. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \info in module \dir_bank:
+  created 16 $dff cells and 0 static cells of width 2.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 272 write mux blocks.
+
+10. Executing FORMALFF pass.
+
+11. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7440 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][15][0]$7438 ($mux).
+Mapping dir_bank.$memory\info$wren[15][15][0]$7436 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7434 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][14][0]$7432 ($mux).
+Mapping dir_bank.$memory\info$wren[15][14][0]$7430 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7428 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][13][0]$7426 ($mux).
+Mapping dir_bank.$memory\info$wren[15][13][0]$7424 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7422 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][12][0]$7420 ($mux).
+Mapping dir_bank.$memory\info$wren[15][12][0]$7418 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7416 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][11][0]$7414 ($mux).
+Mapping dir_bank.$memory\info$wren[15][11][0]$7412 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7410 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][10][0]$7408 ($mux).
+Mapping dir_bank.$memory\info$wren[15][10][0]$7406 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7404 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][9][0]$7402 ($mux).
+Mapping dir_bank.$memory\info$wren[15][9][0]$7400 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7398 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][8][0]$7396 ($mux).
+Mapping dir_bank.$memory\info$wren[15][8][0]$7394 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7392 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][7][0]$7390 ($mux).
+Mapping dir_bank.$memory\info$wren[15][7][0]$7388 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7386 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][6][0]$7384 ($mux).
+Mapping dir_bank.$memory\info$wren[15][6][0]$7382 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7380 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][5][0]$7378 ($mux).
+Mapping dir_bank.$memory\info$wren[15][5][0]$7376 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7374 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][4][0]$7372 ($mux).
+Mapping dir_bank.$memory\info$wren[15][4][0]$7370 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7368 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][3][0]$7366 ($mux).
+Mapping dir_bank.$memory\info$wren[15][3][0]$7364 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7362 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][2][0]$7360 ($mux).
+Mapping dir_bank.$memory\info$wren[15][2][0]$7358 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7356 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][1][0]$7354 ($mux).
+Mapping dir_bank.$memory\info$wren[15][1][0]$7352 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7350 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][0][0]$7348 ($mux).
+Mapping dir_bank.$memory\info$wren[15][0][0]$7346 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7344 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][16][0]$7342 ($mux).
+Mapping dir_bank.$memory\info$wren[14][16][0]$7340 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7338 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][15][0]$7336 ($mux).
+Mapping dir_bank.$memory\info$wren[14][15][0]$7334 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7332 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][14][0]$7330 ($mux).
+Mapping dir_bank.$memory\info$wren[14][14][0]$7328 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7326 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][13][0]$7324 ($mux).
+Mapping dir_bank.$memory\info$wren[14][13][0]$7322 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7320 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][12][0]$7318 ($mux).
+Mapping dir_bank.$memory\info$wren[14][12][0]$7316 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7314 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][11][0]$7312 ($mux).
+Mapping dir_bank.$memory\info$wren[14][11][0]$7310 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7308 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][10][0]$7306 ($mux).
+Mapping dir_bank.$memory\info$wren[14][10][0]$7304 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7302 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][9][0]$7300 ($mux).
+Mapping dir_bank.$memory\info$wren[14][9][0]$7298 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7296 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][8][0]$7294 ($mux).
+Mapping dir_bank.$memory\info$wren[14][8][0]$7292 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7290 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][7][0]$7288 ($mux).
+Mapping dir_bank.$memory\info$wren[14][7][0]$7286 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7284 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][6][0]$7282 ($mux).
+Mapping dir_bank.$memory\info$wren[14][6][0]$7280 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7278 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][5][0]$7276 ($mux).
+Mapping dir_bank.$memory\info$wren[14][5][0]$7274 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7272 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][4][0]$7270 ($mux).
+Mapping dir_bank.$memory\info$wren[14][4][0]$7268 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7266 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][3][0]$7264 ($mux).
+Mapping dir_bank.$memory\info$wren[14][3][0]$7262 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7260 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][2][0]$7258 ($mux).
+Mapping dir_bank.$memory\info$wren[14][2][0]$7256 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7254 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][1][0]$7252 ($mux).
+Mapping dir_bank.$memory\info$wren[14][1][0]$7250 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7248 ($and).
+Mapping dir_bank.$memory\info$wrmux[14][0][0]$7246 ($mux).
+Mapping dir_bank.$memory\info$wren[14][0][0]$7244 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7242 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][16][0]$7240 ($mux).
+Mapping dir_bank.$memory\info$wren[13][16][0]$7238 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7236 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][15][0]$7234 ($mux).
+Mapping dir_bank.$memory\info$wren[13][15][0]$7232 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7230 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][14][0]$7228 ($mux).
+Mapping dir_bank.$memory\info$wren[13][14][0]$7226 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7224 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][13][0]$7222 ($mux).
+Mapping dir_bank.$memory\info$wren[13][13][0]$7220 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7218 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][12][0]$7216 ($mux).
+Mapping dir_bank.$memory\info$wren[13][12][0]$7214 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7212 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][11][0]$7210 ($mux).
+Mapping dir_bank.$memory\info$wren[13][11][0]$7208 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7206 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][10][0]$7204 ($mux).
+Mapping dir_bank.$memory\info$wren[13][10][0]$7202 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7200 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][9][0]$7198 ($mux).
+Mapping dir_bank.$memory\info$wren[13][9][0]$7196 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7194 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][8][0]$7192 ($mux).
+Mapping dir_bank.$memory\info$wren[13][8][0]$7190 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7188 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][7][0]$7186 ($mux).
+Mapping dir_bank.$memory\info$wren[13][7][0]$7184 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7182 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][6][0]$7180 ($mux).
+Mapping dir_bank.$memory\info$wren[13][6][0]$7178 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7176 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][5][0]$7174 ($mux).
+Mapping dir_bank.$memory\info$wren[13][5][0]$7172 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7170 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][4][0]$7168 ($mux).
+Mapping dir_bank.$memory\info$wren[13][4][0]$7166 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7164 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][3][0]$7162 ($mux).
+Mapping dir_bank.$memory\info$wren[13][3][0]$7160 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7158 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][2][0]$7156 ($mux).
+Mapping dir_bank.$memory\info$wren[13][2][0]$7154 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7152 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][1][0]$7150 ($mux).
+Mapping dir_bank.$memory\info$wren[13][1][0]$7148 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7146 ($and).
+Mapping dir_bank.$memory\info$wrmux[13][0][0]$7144 ($mux).
+Mapping dir_bank.$memory\info$wren[13][0][0]$7142 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7140 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][16][0]$7138 ($mux).
+Mapping dir_bank.$memory\info$wren[12][16][0]$7136 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7134 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7132 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][15][0]$7130 ($mux).
+Mapping dir_bank.$memory\info$wren[12][15][0]$7128 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7126 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][14][0]$7124 ($mux).
+Mapping dir_bank.$memory\info$wren[12][14][0]$7122 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7120 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][13][0]$7118 ($mux).
+Mapping dir_bank.$memory\info$wren[12][13][0]$7116 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7114 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][12][0]$7112 ($mux).
+Mapping dir_bank.$memory\info$wren[12][12][0]$7110 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7108 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][11][0]$7106 ($mux).
+Mapping dir_bank.$memory\info$wren[12][11][0]$7104 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7102 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][10][0]$7100 ($mux).
+Mapping dir_bank.$memory\info$wren[12][10][0]$7098 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7096 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][9][0]$7094 ($mux).
+Mapping dir_bank.$memory\info$wren[12][9][0]$7092 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7090 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][8][0]$7088 ($mux).
+Mapping dir_bank.$memory\info$wren[12][8][0]$7086 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7084 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][7][0]$7082 ($mux).
+Mapping dir_bank.$memory\info$wren[12][7][0]$7080 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7078 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][6][0]$7076 ($mux).
+Mapping dir_bank.$memory\info$wren[12][6][0]$7074 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7072 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][5][0]$7070 ($mux).
+Mapping dir_bank.$memory\info$wren[12][5][0]$7068 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7066 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][4][0]$7064 ($mux).
+Mapping dir_bank.$memory\info$wren[12][4][0]$7062 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7060 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][3][0]$7058 ($mux).
+Mapping dir_bank.$memory\info$wren[12][3][0]$7056 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7054 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][2][0]$7052 ($mux).
+Mapping dir_bank.$memory\info$wren[12][2][0]$7050 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7048 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][1][0]$7046 ($mux).
+Mapping dir_bank.$memory\info$wren[12][1][0]$7044 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7042 ($and).
+Mapping dir_bank.$memory\info$wrmux[12][0][0]$7040 ($mux).
+Mapping dir_bank.$memory\info$wren[12][0][0]$7038 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7036 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][16][0]$7034 ($mux).
+Mapping dir_bank.$memory\info$wren[11][16][0]$7032 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7030 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][15][0]$7028 ($mux).
+Mapping dir_bank.$memory\info$wren[11][15][0]$7026 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7024 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][14][0]$7022 ($mux).
+Mapping dir_bank.$memory\info$wren[11][14][0]$7020 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7018 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][13][0]$7016 ($mux).
+Mapping dir_bank.$memory\info$wren[11][13][0]$7014 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7012 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][12][0]$7010 ($mux).
+Mapping dir_bank.$memory\info$wren[11][12][0]$7008 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7006 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][11][0]$7004 ($mux).
+Mapping dir_bank.$memory\info$wren[11][11][0]$7002 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$7000 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][10][0]$6998 ($mux).
+Mapping dir_bank.$memory\info$wren[11][10][0]$6996 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6994 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][9][0]$6992 ($mux).
+Mapping dir_bank.$memory\info$wren[11][9][0]$6990 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6988 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][8][0]$6986 ($mux).
+Mapping dir_bank.$memory\info$wren[11][8][0]$6984 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6982 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][7][0]$6980 ($mux).
+Mapping dir_bank.$memory\info$wren[11][7][0]$6978 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6976 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][6][0]$6974 ($mux).
+Mapping dir_bank.$memory\info$wren[11][6][0]$6972 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6970 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][5][0]$6968 ($mux).
+Mapping dir_bank.$memory\info$wren[11][5][0]$6966 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6964 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][4][0]$6962 ($mux).
+Mapping dir_bank.$memory\info$wren[11][4][0]$6960 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6958 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][3][0]$6956 ($mux).
+Mapping dir_bank.$memory\info$wren[11][3][0]$6954 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6952 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][2][0]$6950 ($mux).
+Mapping dir_bank.$memory\info$wren[11][2][0]$6948 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6946 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][1][0]$6944 ($mux).
+Mapping dir_bank.$memory\info$wren[11][1][0]$6942 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6940 ($and).
+Mapping dir_bank.$memory\info$wrmux[11][0][0]$6938 ($mux).
+Mapping dir_bank.$memory\info$wren[11][0][0]$6936 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6934 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][16][0]$6932 ($mux).
+Mapping dir_bank.$memory\info$wren[10][16][0]$6930 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6928 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][15][0]$6926 ($mux).
+Mapping dir_bank.$memory\info$wren[10][15][0]$6924 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6922 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][14][0]$6920 ($mux).
+Mapping dir_bank.$memory\info$wren[10][14][0]$6918 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6916 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][13][0]$6914 ($mux).
+Mapping dir_bank.$memory\info$wren[10][13][0]$6912 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6910 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][12][0]$6908 ($mux).
+Mapping dir_bank.$memory\info$wren[10][12][0]$6906 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6904 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][11][0]$6902 ($mux).
+Mapping dir_bank.$memory\info$wren[10][11][0]$6900 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6898 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][10][0]$6896 ($mux).
+Mapping dir_bank.$memory\info$wren[10][10][0]$6894 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6892 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][9][0]$6890 ($mux).
+Mapping dir_bank.$memory\info$wren[10][9][0]$6888 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6886 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][8][0]$6884 ($mux).
+Mapping dir_bank.$memory\info$wren[10][8][0]$6882 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6880 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][7][0]$6878 ($mux).
+Mapping dir_bank.$memory\info$wren[10][7][0]$6876 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6874 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][6][0]$6872 ($mux).
+Mapping dir_bank.$memory\info$wren[10][6][0]$6870 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6868 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][5][0]$6866 ($mux).
+Mapping dir_bank.$memory\info$wren[10][5][0]$6864 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6862 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][4][0]$6860 ($mux).
+Mapping dir_bank.$memory\info$wren[10][4][0]$6858 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6856 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][3][0]$6854 ($mux).
+Mapping dir_bank.$memory\info$wren[10][3][0]$6852 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6850 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][2][0]$6848 ($mux).
+Mapping dir_bank.$memory\info$wren[10][2][0]$6846 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6844 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][1][0]$6842 ($mux).
+Mapping dir_bank.$memory\info$wren[10][1][0]$6840 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6838 ($and).
+Mapping dir_bank.$memory\info$wrmux[10][0][0]$6836 ($mux).
+Mapping dir_bank.$memory\info$wren[10][0][0]$6834 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6832 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][16][0]$6830 ($mux).
+Mapping dir_bank.$memory\info$wren[9][16][0]$6828 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6826 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][15][0]$6824 ($mux).
+Mapping dir_bank.$memory\info$wren[9][15][0]$6822 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6820 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][14][0]$6818 ($mux).
+Mapping dir_bank.$memory\info$wren[9][14][0]$6816 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6814 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][13][0]$6812 ($mux).
+Mapping dir_bank.$memory\info$wren[9][13][0]$6810 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6808 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][12][0]$6806 ($mux).
+Mapping dir_bank.$memory\info$wren[9][12][0]$6804 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6802 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][11][0]$6800 ($mux).
+Mapping dir_bank.$memory\info$wren[9][11][0]$6798 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6796 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][10][0]$6794 ($mux).
+Mapping dir_bank.$memory\info$wren[9][10][0]$6792 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6790 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][9][0]$6788 ($mux).
+Mapping dir_bank.$memory\info$wren[9][9][0]$6786 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6784 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][8][0]$6782 ($mux).
+Mapping dir_bank.$memory\info$wren[9][8][0]$6780 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6778 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][7][0]$6776 ($mux).
+Mapping dir_bank.$memory\info$wren[9][7][0]$6774 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6772 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][6][0]$6770 ($mux).
+Mapping dir_bank.$memory\info$wren[9][6][0]$6768 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6766 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][5][0]$6764 ($mux).
+Mapping dir_bank.$memory\info$wren[9][5][0]$6762 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6760 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][4][0]$6758 ($mux).
+Mapping dir_bank.$memory\info$wren[9][4][0]$6756 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6754 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][3][0]$6752 ($mux).
+Mapping dir_bank.$memory\info$wren[9][3][0]$6750 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6748 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][2][0]$6746 ($mux).
+Mapping dir_bank.$memory\info$wren[9][2][0]$6744 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6742 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][1][0]$6740 ($mux).
+Mapping dir_bank.$memory\info$wren[9][1][0]$6738 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6736 ($and).
+Mapping dir_bank.$memory\info$wrmux[9][0][0]$6734 ($mux).
+Mapping dir_bank.$memory\info$wren[9][0][0]$6732 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6730 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][16][0]$6728 ($mux).
+Mapping dir_bank.$memory\info$wren[8][16][0]$6726 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6724 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6722 ($and).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$6720 ($eq).
+Mapping dir_bank.$memory\info$wrmux[8][15][0]$6718 ($mux).
+Mapping dir_bank.$memory\info$wren[8][15][0]$6716 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6714 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][14][0]$6712 ($mux).
+Mapping dir_bank.$memory\info$wren[8][14][0]$6710 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6708 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][13][0]$6706 ($mux).
+Mapping dir_bank.$memory\info$wren[8][13][0]$6704 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6702 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][12][0]$6700 ($mux).
+Mapping dir_bank.$memory\info$wren[8][12][0]$6698 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6696 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][11][0]$6694 ($mux).
+Mapping dir_bank.$memory\info$wren[8][11][0]$6692 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6690 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][10][0]$6688 ($mux).
+Mapping dir_bank.$memory\info$wren[8][10][0]$6686 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6684 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][9][0]$6682 ($mux).
+Mapping dir_bank.$memory\info$wren[8][9][0]$6680 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6678 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][8][0]$6676 ($mux).
+Mapping dir_bank.$memory\info$wren[8][8][0]$6674 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6672 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][7][0]$6670 ($mux).
+Mapping dir_bank.$memory\info$wren[8][7][0]$6668 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6666 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][6][0]$6664 ($mux).
+Mapping dir_bank.$memory\info$wren[8][6][0]$6662 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6660 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][5][0]$6658 ($mux).
+Mapping dir_bank.$memory\info$wren[8][5][0]$6656 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6654 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][4][0]$6652 ($mux).
+Mapping dir_bank.$memory\info$wren[8][4][0]$6650 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6648 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][3][0]$6646 ($mux).
+Mapping dir_bank.$memory\info$wren[8][3][0]$6644 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6642 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][2][0]$6640 ($mux).
+Mapping dir_bank.$memory\info$wren[8][2][0]$6638 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6636 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][1][0]$6634 ($mux).
+Mapping dir_bank.$memory\info$wren[8][1][0]$6632 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6630 ($and).
+Mapping dir_bank.$memory\info$wrmux[8][0][0]$6628 ($mux).
+Mapping dir_bank.$memory\info$wren[8][0][0]$6626 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6624 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][16][0]$6622 ($mux).
+Mapping dir_bank.$memory\info$wren[7][16][0]$6620 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6618 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][15][0]$6616 ($mux).
+Mapping dir_bank.$memory\info$wren[7][15][0]$6614 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6612 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][14][0]$6610 ($mux).
+Mapping dir_bank.$memory\info$wren[7][14][0]$6608 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6606 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][13][0]$6604 ($mux).
+Mapping dir_bank.$memory\info$wren[7][13][0]$6602 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6600 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][12][0]$6598 ($mux).
+Mapping dir_bank.$memory\info$wren[7][12][0]$6596 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6594 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][11][0]$6592 ($mux).
+Mapping dir_bank.$memory\info$wren[7][11][0]$6590 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6588 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][10][0]$6586 ($mux).
+Mapping dir_bank.$memory\info$wren[7][10][0]$6584 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6582 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][9][0]$6580 ($mux).
+Mapping dir_bank.$memory\info$wren[7][9][0]$6578 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6576 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][8][0]$6574 ($mux).
+Mapping dir_bank.$memory\info$wren[7][8][0]$6572 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6570 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][7][0]$6568 ($mux).
+Mapping dir_bank.$memory\info$wren[7][7][0]$6566 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6564 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][6][0]$6562 ($mux).
+Mapping dir_bank.$memory\info$wren[7][6][0]$6560 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6558 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][5][0]$6556 ($mux).
+Mapping dir_bank.$memory\info$wren[7][5][0]$6554 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6552 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][4][0]$6550 ($mux).
+Mapping dir_bank.$memory\info$wren[7][4][0]$6548 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6546 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][3][0]$6544 ($mux).
+Mapping dir_bank.$memory\info$wren[7][3][0]$6542 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6540 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][2][0]$6538 ($mux).
+Mapping dir_bank.$memory\info$wren[7][2][0]$6536 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6534 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][1][0]$6532 ($mux).
+Mapping dir_bank.$memory\info$wren[7][1][0]$6530 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6528 ($and).
+Mapping dir_bank.$memory\info$wrmux[7][0][0]$6526 ($mux).
+Mapping dir_bank.$memory\info$wren[7][0][0]$6524 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6522 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][16][0]$6520 ($mux).
+Mapping dir_bank.$memory\info$wren[6][16][0]$6518 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6516 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][15][0]$6514 ($mux).
+Mapping dir_bank.$memory\info$wren[6][15][0]$6512 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6510 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][14][0]$6508 ($mux).
+Mapping dir_bank.$memory\info$wren[6][14][0]$6506 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6504 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][13][0]$6502 ($mux).
+Mapping dir_bank.$memory\info$wren[6][13][0]$6500 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6498 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][12][0]$6496 ($mux).
+Mapping dir_bank.$memory\info$wren[6][12][0]$6494 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6492 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][11][0]$6490 ($mux).
+Mapping dir_bank.$memory\info$wren[6][11][0]$6488 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6486 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][10][0]$6484 ($mux).
+Mapping dir_bank.$memory\info$wren[6][10][0]$6482 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6480 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][9][0]$6478 ($mux).
+Mapping dir_bank.$memory\info$wren[6][9][0]$6476 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6474 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][8][0]$6472 ($mux).
+Mapping dir_bank.$memory\info$wren[6][8][0]$6470 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6468 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][7][0]$6466 ($mux).
+Mapping dir_bank.$memory\info$wren[6][7][0]$6464 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6462 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][6][0]$6460 ($mux).
+Mapping dir_bank.$memory\info$wren[6][6][0]$6458 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6456 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][5][0]$6454 ($mux).
+Mapping dir_bank.$memory\info$wren[6][5][0]$6452 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6450 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][4][0]$6448 ($mux).
+Mapping dir_bank.$memory\info$wren[6][4][0]$6446 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6444 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][3][0]$6442 ($mux).
+Mapping dir_bank.$memory\info$wren[6][3][0]$6440 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6438 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][2][0]$6436 ($mux).
+Mapping dir_bank.$memory\info$wren[6][2][0]$6434 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6432 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][1][0]$6430 ($mux).
+Mapping dir_bank.$memory\info$wren[6][1][0]$6428 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6426 ($and).
+Mapping dir_bank.$memory\info$wrmux[6][0][0]$6424 ($mux).
+Mapping dir_bank.$memory\info$wren[6][0][0]$6422 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6420 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][16][0]$6418 ($mux).
+Mapping dir_bank.$memory\info$wren[5][16][0]$6416 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6414 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][15][0]$6412 ($mux).
+Mapping dir_bank.$memory\info$wren[5][15][0]$6410 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6408 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][14][0]$6406 ($mux).
+Mapping dir_bank.$memory\info$wren[5][14][0]$6404 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6402 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][13][0]$6400 ($mux).
+Mapping dir_bank.$memory\info$wren[5][13][0]$6398 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6396 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][12][0]$6394 ($mux).
+Mapping dir_bank.$memory\info$wren[5][12][0]$6392 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6390 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][11][0]$6388 ($mux).
+Mapping dir_bank.$memory\info$wren[5][11][0]$6386 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6384 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][10][0]$6382 ($mux).
+Mapping dir_bank.$memory\info$wren[5][10][0]$6380 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6378 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][9][0]$6376 ($mux).
+Mapping dir_bank.$memory\info$wren[5][9][0]$6374 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6372 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][8][0]$6370 ($mux).
+Mapping dir_bank.$memory\info$wren[5][8][0]$6368 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6366 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][7][0]$6364 ($mux).
+Mapping dir_bank.$memory\info$wren[5][7][0]$6362 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6360 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][6][0]$6358 ($mux).
+Mapping dir_bank.$memory\info$wren[5][6][0]$6356 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6354 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][5][0]$6352 ($mux).
+Mapping dir_bank.$memory\info$wren[5][5][0]$6350 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6348 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][4][0]$6346 ($mux).
+Mapping dir_bank.$memory\info$wren[5][4][0]$6344 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6342 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][3][0]$6340 ($mux).
+Mapping dir_bank.$memory\info$wren[5][3][0]$6338 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6336 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][2][0]$6334 ($mux).
+Mapping dir_bank.$memory\info$wren[5][2][0]$6332 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6330 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][1][0]$6328 ($mux).
+Mapping dir_bank.$memory\info$wren[5][1][0]$6326 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6324 ($and).
+Mapping dir_bank.$memory\info$wrmux[5][0][0]$6322 ($mux).
+Mapping dir_bank.$memory\info$wren[5][0][0]$6320 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6318 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][16][0]$6316 ($mux).
+Mapping dir_bank.$memory\info$wren[4][16][0]$6314 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6312 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6310 ($and).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$6308 ($eq).
+Mapping dir_bank.$memory\info$wrmux[4][15][0]$6306 ($mux).
+Mapping dir_bank.$memory\info$wren[4][15][0]$6304 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6302 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][14][0]$6300 ($mux).
+Mapping dir_bank.$memory\info$wren[4][14][0]$6298 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6296 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][13][0]$6294 ($mux).
+Mapping dir_bank.$memory\info$wren[4][13][0]$6292 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6290 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][12][0]$6288 ($mux).
+Mapping dir_bank.$memory\info$wren[4][12][0]$6286 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6284 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][11][0]$6282 ($mux).
+Mapping dir_bank.$memory\info$wren[4][11][0]$6280 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6278 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][10][0]$6276 ($mux).
+Mapping dir_bank.$memory\info$wren[4][10][0]$6274 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6272 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][9][0]$6270 ($mux).
+Mapping dir_bank.$memory\info$wren[4][9][0]$6268 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6266 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][8][0]$6264 ($mux).
+Mapping dir_bank.$memory\info$wren[4][8][0]$6262 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6260 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][7][0]$6258 ($mux).
+Mapping dir_bank.$memory\info$wren[4][7][0]$6256 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6254 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][6][0]$6252 ($mux).
+Mapping dir_bank.$memory\info$wren[4][6][0]$6250 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6248 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][5][0]$6246 ($mux).
+Mapping dir_bank.$memory\info$wren[4][5][0]$6244 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6242 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][4][0]$6240 ($mux).
+Mapping dir_bank.$memory\info$wren[4][4][0]$6238 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6236 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][3][0]$6234 ($mux).
+Mapping dir_bank.$memory\info$wren[4][3][0]$6232 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6230 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][2][0]$6228 ($mux).
+Mapping dir_bank.$memory\info$wren[4][2][0]$6226 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6224 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][1][0]$6222 ($mux).
+Mapping dir_bank.$memory\info$wren[4][1][0]$6220 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6218 ($and).
+Mapping dir_bank.$memory\info$wrmux[4][0][0]$6216 ($mux).
+Mapping dir_bank.$memory\info$wren[4][0][0]$6214 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6212 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][16][0]$6210 ($mux).
+Mapping dir_bank.$memory\info$wren[3][16][0]$6208 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6206 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6204 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][15][0]$6202 ($mux).
+Mapping dir_bank.$memory\info$wren[3][15][0]$6200 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6198 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][14][0]$6196 ($mux).
+Mapping dir_bank.$memory\info$wren[3][14][0]$6194 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6192 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][13][0]$6190 ($mux).
+Mapping dir_bank.$memory\info$wren[3][13][0]$6188 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6186 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][12][0]$6184 ($mux).
+Mapping dir_bank.$memory\info$wren[3][12][0]$6182 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6180 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][11][0]$6178 ($mux).
+Mapping dir_bank.$memory\info$wren[3][11][0]$6176 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6174 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][10][0]$6172 ($mux).
+Mapping dir_bank.$memory\info$wren[3][10][0]$6170 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6168 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][9][0]$6166 ($mux).
+Mapping dir_bank.$memory\info$wren[3][9][0]$6164 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6162 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][8][0]$6160 ($mux).
+Mapping dir_bank.$memory\info$wren[3][8][0]$6158 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6156 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][7][0]$6154 ($mux).
+Mapping dir_bank.$memory\info$wren[3][7][0]$6152 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6150 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][6][0]$6148 ($mux).
+Mapping dir_bank.$memory\info$wren[3][6][0]$6146 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6144 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][5][0]$6142 ($mux).
+Mapping dir_bank.$memory\info$wren[3][5][0]$6140 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6138 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][4][0]$6136 ($mux).
+Mapping dir_bank.$memory\info$wren[3][4][0]$6134 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6132 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][3][0]$6130 ($mux).
+Mapping dir_bank.$memory\info$wren[3][3][0]$6128 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6126 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6124 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][2][0]$6122 ($mux).
+Mapping dir_bank.$memory\info$wren[3][2][0]$6120 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6118 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6116 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][1][0]$6114 ($mux).
+Mapping dir_bank.$memory\info$wren[3][1][0]$6112 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6110 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6108 ($and).
+Mapping dir_bank.$memory\info$wrmux[3][0][0]$6106 ($mux).
+Mapping dir_bank.$memory\info$wren[3][0][0]$6104 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6102 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6100 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][16][0]$6098 ($mux).
+Mapping dir_bank.$memory\info$wren[2][16][0]$6096 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6094 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6092 ($and).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$6090 ($eq).
+Mapping dir_bank.$memory\info$wrmux[2][15][0]$6088 ($mux).
+Mapping dir_bank.$memory\info$wren[2][15][0]$6086 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6084 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][14][0]$6082 ($mux).
+Mapping dir_bank.$memory\info$wren[2][14][0]$6080 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6078 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][13][0]$6076 ($mux).
+Mapping dir_bank.$memory\info$wren[2][13][0]$6074 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6072 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][12][0]$6070 ($mux).
+Mapping dir_bank.$memory\info$wren[2][12][0]$6068 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6066 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][11][0]$6064 ($mux).
+Mapping dir_bank.$memory\info$wren[2][11][0]$6062 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6060 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][10][0]$6058 ($mux).
+Mapping dir_bank.$memory\info$wren[2][10][0]$6056 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6054 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][9][0]$6052 ($mux).
+Mapping dir_bank.$memory\info$wren[2][9][0]$6050 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6048 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][8][0]$6046 ($mux).
+Mapping dir_bank.$memory\info$wren[2][8][0]$6044 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6042 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][7][0]$6040 ($mux).
+Mapping dir_bank.$memory\info$wren[2][7][0]$6038 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6036 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][6][0]$6034 ($mux).
+Mapping dir_bank.$memory\info$wren[2][6][0]$6032 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6030 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][5][0]$6028 ($mux).
+Mapping dir_bank.$memory\info$wren[2][5][0]$6026 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6024 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][4][0]$6022 ($mux).
+Mapping dir_bank.$memory\info$wren[2][4][0]$6020 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6018 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][3][0]$6016 ($mux).
+Mapping dir_bank.$memory\info$wren[2][3][0]$6014 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6012 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6010 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][2][0]$6008 ($mux).
+Mapping dir_bank.$memory\info$wren[2][2][0]$6006 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6004 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$6002 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][1][0]$6000 ($mux).
+Mapping dir_bank.$memory\info$wren[2][1][0]$5998 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5996 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5994 ($and).
+Mapping dir_bank.$memory\info$wrmux[2][0][0]$5992 ($mux).
+Mapping dir_bank.$memory\info$wren[2][0][0]$5990 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5988 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5986 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][16][0]$5984 ($mux).
+Mapping dir_bank.$memory\info$wren[1][16][0]$5982 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5980 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5978 ($and).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$5976 ($eq).
+Mapping dir_bank.$memory\info$wrmux[1][15][0]$5974 ($mux).
+Mapping dir_bank.$memory\info$wren[1][15][0]$5972 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5970 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][14][0]$5968 ($mux).
+Mapping dir_bank.$memory\info$wren[1][14][0]$5966 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5964 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][13][0]$5962 ($mux).
+Mapping dir_bank.$memory\info$wren[1][13][0]$5960 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5958 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][12][0]$5956 ($mux).
+Mapping dir_bank.$memory\info$wren[1][12][0]$5954 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5952 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][11][0]$5950 ($mux).
+Mapping dir_bank.$memory\info$wren[1][11][0]$5948 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5946 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][10][0]$5944 ($mux).
+Mapping dir_bank.$memory\info$wren[1][10][0]$5942 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5940 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][9][0]$5938 ($mux).
+Mapping dir_bank.$memory\info$wren[1][9][0]$5936 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5934 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][8][0]$5932 ($mux).
+Mapping dir_bank.$memory\info$wren[1][8][0]$5930 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5928 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][7][0]$5926 ($mux).
+Mapping dir_bank.$memory\info$wren[1][7][0]$5924 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5922 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][6][0]$5920 ($mux).
+Mapping dir_bank.$memory\info$wren[1][6][0]$5918 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5916 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][5][0]$5914 ($mux).
+Mapping dir_bank.$memory\info$wren[1][5][0]$5912 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5910 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][4][0]$5908 ($mux).
+Mapping dir_bank.$memory\info$wren[1][4][0]$5906 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5904 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][3][0]$5902 ($mux).
+Mapping dir_bank.$memory\info$wren[1][3][0]$5900 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5898 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5896 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][2][0]$5894 ($mux).
+Mapping dir_bank.$memory\info$wren[1][2][0]$5892 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5890 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5888 ($and).
+Mapping dir_bank.$memory\info$wrmux[1][1][0]$5886 ($mux).
+Mapping dir_bank.$memory\info$wren[1][1][0]$5884 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5882 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5880 ($and).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$5878 ($eq).
+Mapping dir_bank.$memory\info$wrmux[1][0][0]$5876 ($mux).
+Mapping dir_bank.$memory\info$wren[1][0][0]$5874 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5872 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5870 ($and).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$5868 ($eq).
+Mapping dir_bank.$memory\info$wrmux[0][16][0]$5866 ($mux).
+Mapping dir_bank.$memory\info$wren[0][16][0]$5864 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5862 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5860 ($and).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$5858 ($eq).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$5856 ($eq).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5854 ($and).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$5852 ($eq).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$5850 ($eq).
+Mapping dir_bank.$memory\info$wrmux[0][15][0]$5848 ($mux).
+Mapping dir_bank.$memory\info$wren[0][15][0]$5846 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5844 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][14][0]$5842 ($mux).
+Mapping dir_bank.$memory\info$wren[0][14][0]$5840 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5838 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][13][0]$5836 ($mux).
+Mapping dir_bank.$memory\info$wren[0][13][0]$5834 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5832 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][12][0]$5830 ($mux).
+Mapping dir_bank.$memory\info$wren[0][12][0]$5828 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5826 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][11][0]$5824 ($mux).
+Mapping dir_bank.$memory\info$wren[0][11][0]$5822 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5820 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][10][0]$5818 ($mux).
+Mapping dir_bank.$memory\info$wren[0][10][0]$5816 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5814 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][9][0]$5812 ($mux).
+Mapping dir_bank.$memory\info$wren[0][9][0]$5810 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5808 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][8][0]$5806 ($mux).
+Mapping dir_bank.$memory\info$wren[0][8][0]$5804 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5802 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][7][0]$5800 ($mux).
+Mapping dir_bank.$memory\info$wren[0][7][0]$5798 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5796 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][6][0]$5794 ($mux).
+Mapping dir_bank.$memory\info$wren[0][6][0]$5792 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5790 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][5][0]$5788 ($mux).
+Mapping dir_bank.$memory\info$wren[0][5][0]$5786 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5784 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][4][0]$5782 ($mux).
+Mapping dir_bank.$memory\info$wren[0][4][0]$5780 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5778 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][3][0]$5776 ($mux).
+Mapping dir_bank.$memory\info$wren[0][3][0]$5774 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5772 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5770 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][2][0]$5768 ($mux).
+Mapping dir_bank.$memory\info$wren[0][2][0]$5766 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5764 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5762 ($and).
+Mapping dir_bank.$memory\info$wrmux[0][1][0]$5760 ($mux).
+Mapping dir_bank.$memory\info$wren[0][1][0]$5758 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5756 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5754 ($and).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$5752 ($eq).
+Mapping dir_bank.$memory\info$wrmux[0][0][0]$5750 ($mux).
+Mapping dir_bank.$memory\info$wren[0][0][0]$5748 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5746 ($and).
+Mapping dir_bank.$auto$memory_map.cc:97:addr_decode$5744 ($and).
+Mapping dir_bank.$auto$memory_map.cc:92:addr_decode$5742 ($eq).
+Mapping dir_bank.$memory\info$rdmux[0][3][7]$5739 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][3][6]$5736 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][3][5]$5733 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][3][4]$5730 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][3][3]$5727 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][3][2]$5724 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][3][1]$5721 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][3][0]$5718 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][2][3]$5715 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][2][2]$5712 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][2][1]$5709 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][2][0]$5706 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][1][1]$5703 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][1][0]$5700 ($mux).
+Mapping dir_bank.$memory\info$rdmux[0][0][0]$5697 ($mux).
+Mapping dir_bank.$memory\info$wren[15][16][0]$7442 ($and).
+Mapping dir_bank.$memory\info$wrmux[15][16][0]$7444 ($mux).
+
+12. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+13. Executing ABC pass (technology mapping using ABC).
+
+13.1. Extracting gate netlist of module `\dir_bank' to `<abc-temp-dir>/input.blif'..
+Extracted 2094 gates and 2223 wires to a netlist network with 127 inputs and 83 outputs.
+
+13.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+13.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:     1570
+ABC RESULTS:               NOT cells:     1310
+ABC RESULTS:        internal signals:     2013
+ABC RESULTS:           input signals:      127
+ABC RESULTS:          output signals:       83
+Removing temp directory.
+
+14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+Removed 0 unused cells and 1399 unused wires.
+<suppressed ~25 debug messages>
+
+15. Printing statistics.
+
+=== dir_bank ===
+
+   Number of wires:               2908
+   Number of wire bits:           3243
+   Number of public wires:          60
+   Number of public wire bits:     360
+   Number of ports:                 11
+   Number of port bits:             72
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2920
+     $_AND_                       1570
+     $_FF_                           2
+     $_NOT_                       1310
+     $anyinit                       29
+     $anyseq                         5
+     $assert                         1
+     $assume                         2
+     $initstate                      1
+
+16. Executing AIGER backend.
+
+End of script. Logfile hash: 278f98ff39, CPU: user 0.35s system 0.01s, MEM: 27.95 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 26% 1x abc (0 sec), 16% 35x opt_expr (0 sec), ...

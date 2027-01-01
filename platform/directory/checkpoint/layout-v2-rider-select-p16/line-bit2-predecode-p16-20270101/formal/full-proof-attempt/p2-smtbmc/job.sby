@@ -1,0 +1,20 @@
+[options]
+mode prove
+depth 2
+timeout 300
+expect pass
+
+[engines]
+smtbmc --unroll z3
+
+[script]
+read -formal -sv  design.sv
+chparam -set PORTS 2 -set BANKS 1 -set LINE_WORDS 1 -set SETS 1 -set AW 5 -set DW 8 -set HOP 1 -set MEM_CYCLES 0 -set GRAIN 1 -set PROTOCOL 1 -set HOLD 0 -set GAP 0 -set RIDE 3 -set ORDERED 0 -set SESSION 0 -set LINGER 0 -set RAM 0 mesi_directory
+prep -top mesi_directory -flatten
+delete -output o:*
+opt_clean
+memory_map
+opt -full
+
+[files]
+design.sv

@@ -66,6 +66,7 @@ module dir_bank #(
     // line complete first, one per cycle. The winner goes last. The set is
     // fixed on the first grant cycle, so the winner cannot be starved.
     wire [PORTS-1:0] elig;
+    wire [PORTS-1:0] line_match;
     reg [PORTS-1:0] riders;
     wire [PORTS-1:0] ride_bit;
     reg closed;
@@ -73,8 +74,9 @@ module dir_bank #(
     genvar pick_core;
     genvar index_bit;
     genvar encoded_core;
+    genvar match_bit;
     generate for(g=0;g<PORTS;g=g+1) begin : g_elig
-        assign elig[g]=RIDE!=0 && rq_valid[g] && rq_line[(AW-OFF)*g+:AW-OFF]==line &&
+        assign elig[g]=RIDE!=0 && rq_valid[g] && line_match[g] &&
             ((kind==GETM && RIDE%2==1 && rq_type[2*g+:2]!=PUTM) ||
              (kind==GETS && RIDE/2==1 && rq_type[2*g+:2]==GETS));
     end endgenerate
@@ -129,6 +131,38 @@ module dir_bank #(
         if(!rst && fsm==IDLE && any) rq_take[choice]=1;
         rq_take=rq_take|ride_bit;
     end
+
+    generate
+    if(AW-OFF>2) begin : g_line_bit2_predecode
+        reg [1:0] line_bit2_oh;
+        always @(posedge clk) begin
+            if(rst) line_bit2_oh<=2'b01;
+            else if(fsm==IDLE && |rq_take)
+                line_bit2_oh<=rq_line[(AW-OFF)*choice+2] ? 2'b10 : 2'b01;
+        end
+`ifdef PREDECODE_FORMAL
+        always @(posedge clk) begin
+            if($initstate) assume(rst);
+            else if(!rst) assert(line_bit2_oh==(line[2] ? 2'b10 : 2'b01));
+        end
+`endif
+        for(g=0;g<PORTS;g=g+1) begin : g_line_match_port
+            wire [AW-OFF-1:0] bit_match;
+            for(match_bit=0;match_bit<AW-OFF;match_bit=match_bit+1) begin : g_line_match_bit
+                if(match_bit==2) begin
+                    assign bit_match[match_bit]=line_bit2_oh[rq_line[(AW-OFF)*g+match_bit]];
+                end else begin
+                    assign bit_match[match_bit]=rq_line[(AW-OFF)*g+match_bit]==line[match_bit];
+                end
+            end
+            assign line_match[g]=&bit_match;
+        end
+    end else begin : g_line_match_binary
+        for(g=0;g<PORTS;g=g+1) begin : g_line_match_port
+            assign line_match[g]=rq_line[(AW-OFF)*g+:AW-OFF]==line;
+        end
+    end
+    endgenerate
 
     wire is_owned=owned[x];
     wire mine=is_owned && entry[PW-1:0]==src;

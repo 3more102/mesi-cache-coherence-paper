@@ -1,0 +1,15 @@
+[options]
+mode prove
+depth 10
+timeout 60
+
+[engines]
+abc pdr
+
+[script]
+read -formal -sv -D PREDECODE_FORMAL dir_bank.sv
+chparam -set PORTS 2 -set BANKS 1 -set LINE_WORDS 1 -set AW 5 -set DW 8 -set OFF 1 -set RIDE 3 dir_bank
+prep -top dir_bank -flatten
+
+[files]
+dir_bank.sv

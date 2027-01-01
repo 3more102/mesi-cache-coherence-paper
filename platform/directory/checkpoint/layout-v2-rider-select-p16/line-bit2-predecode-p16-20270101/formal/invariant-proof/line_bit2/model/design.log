@@ -1,0 +1,984 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing Verilog-2005 frontend: dir_bank.sv
+Parsing formal SystemVerilog input from `dir_bank.sv' to AST representation.
+Storing AST representation for module `$abstract\dir_bank'.
+Successfully finished Verilog frontend.
+Parameter \PORTS = 2
+Parameter \BANKS = 1
+Parameter \LINE_WORDS = 1
+Parameter \AW = 5
+Parameter \DW = 8
+Parameter \OFF = 1
+Parameter \RIDE = 3
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\dir_bank'.
+Parameter \PORTS = 2
+Parameter \BANKS = 1
+Parameter \LINE_WORDS = 1
+Parameter \AW = 5
+Parameter \DW = 8
+Parameter \OFF = 1
+Parameter \RIDE = 3
+Generating RTLIL representation for module `$paramod$98cb7e5f4693f2bd47d4a5bbf0ce68c9cac02074\dir_bank'.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\dir_bank'.
+Generating RTLIL representation for module `\dir_bank'.
+
+3.2.1. Analyzing design hierarchy..
+Top module:  \dir_bank
+
+3.2.2. Analyzing design hierarchy..
+Top module:  \dir_bank
+Removing unused module `$abstract\dir_bank'.
+Removed 1 unused modules.
+Module dir_bank directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3.3. Executing PROC pass (convert processes to netlists).
+
+3.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$dir_bank.sv:254$1012 in module dir_bank.
+Marked 1 switch rules as full_case in process $proc$dir_bank.sv:144$996 in module dir_bank.
+Marked 1 switch rules as full_case in process $proc$dir_bank.sv:138$988 in module dir_bank.
+Removed 1 dead cases from process $proc$dir_bank.sv:265$745 in module dir_bank.
+Marked 19 switch rules as full_case in process $proc$dir_bank.sv:265$745 in module dir_bank.
+Marked 9 switch rules as full_case in process $proc$dir_bank.sv:201$722 in module dir_bank.
+Marked 2 switch rules as full_case in process $proc$dir_bank.sv:181$709 in module dir_bank.
+Marked 3 switch rules as full_case in process $proc$dir_bank.sv:125$653 in module dir_bank.
+Removed a total of 1 dead cases.
+
+3.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 68 assignments to connections.
+
+3.3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~47 debug messages>
+
+3.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+     1/45: $2$memwr$\info$dir_bank.sv:258$596_EN[1:0]$1094
+     2/45: $2$memwr$\info$dir_bank.sv:258$596_DATA[1:0]$1093
+     3/45: $2$memwr$\info$dir_bank.sv:258$596_ADDR[3:0]$1092
+     4/45: $2$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1091
+     5/45: $2$memwr$\mem$dir_bank.sv:257$595_DATA[7:0]$1090
+     6/45: $2$memwr$\mem$dir_bank.sv:257$595_ADDR[3:0]$1089
+     7/45: $1\k[31:0]
+     8/45: $1$memwr$\info$dir_bank.sv:255$594_EN[1:0]$1082
+     9/45: $1$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1081
+    10/45: $1$memwr$\info$dir_bank.sv:255$592_EN[1:0]$1080
+    11/45: $1$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1079
+    12/45: $1$memwr$\info$dir_bank.sv:255$590_EN[1:0]$1078
+    13/45: $1$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1077
+    14/45: $1$memwr$\info$dir_bank.sv:255$588_EN[1:0]$1076
+    15/45: $1$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1075
+    16/45: $1$memwr$\info$dir_bank.sv:255$586_EN[1:0]$1074
+    17/45: $1$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1073
+    18/45: $1$memwr$\info$dir_bank.sv:255$584_EN[1:0]$1072
+    19/45: $1$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1071
+    20/45: $1$memwr$\info$dir_bank.sv:255$582_EN[1:0]$1070
+    21/45: $1$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1069
+    22/45: $1$memwr$\info$dir_bank.sv:255$580_EN[1:0]$1068
+    23/45: $1$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1067
+    24/45: $1$memwr$\info$dir_bank.sv:255$578_EN[1:0]$1066
+    25/45: $1$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1065
+    26/45: $1$memwr$\info$dir_bank.sv:255$576_EN[1:0]$1064
+    27/45: $1$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1063
+    28/45: $1$memwr$\info$dir_bank.sv:255$574_EN[1:0]$1062
+    29/45: $1$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1061
+    30/45: $1$memwr$\info$dir_bank.sv:255$572_EN[1:0]$1060
+    31/45: $1$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1059
+    32/45: $1$memwr$\info$dir_bank.sv:255$570_EN[1:0]$1058
+    33/45: $1$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1057
+    34/45: $1$memwr$\info$dir_bank.sv:255$568_EN[1:0]$1056
+    35/45: $1$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1055
+    36/45: $1$memwr$\info$dir_bank.sv:255$566_EN[1:0]$1054
+    37/45: $1$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1053
+    38/45: $1$memwr$\info$dir_bank.sv:255$564_EN[1:0]$1052
+    39/45: $1$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1051
+    40/45: $1$memwr$\info$dir_bank.sv:258$596_EN[1:0]$1088
+    41/45: $1$memwr$\info$dir_bank.sv:258$596_DATA[1:0]$1087
+    42/45: $1$memwr$\info$dir_bank.sv:258$596_ADDR[3:0]$1086
+    43/45: $1$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1085
+    44/45: $1$memwr$\mem$dir_bank.sv:257$595_DATA[7:0]$1084
+    45/45: $1$memwr$\mem$dir_bank.sv:257$595_ADDR[3:0]$1083
+Creating decoders for process `\dir_bank.$proc$dir_bank.sv:144$996'.
+     1/2: $assert$dir_bank.sv:146$999_EN
+     2/2: $assume$dir_bank.sv:145$997_EN
+Creating decoders for process `\dir_bank.$proc$dir_bank.sv:138$988'.
+     1/1: $0\g_line_bit2_predecode.line_bit2_oh[1:0]
+Creating decoders for process `\dir_bank.$proc$dir_bank.sv:265$745'.
+     1/69: $11$lookahead\gr_data$744[7:0]$936
+     2/69: $5$bitselwrite$pos$dir_bank.sv:339$562[31:0]$935
+     3/69: $10$lookahead\gr_data$744[7:0]$924
+     4/69: $4$bitselwrite$pos$dir_bank.sv:339$562[31:0]$923
+     5/69: $8$lookahead\owned$743[15:0]$914
+     6/69: $3$bitselwrite$pos$dir_bank.sv:332$561[3:0]$912
+     7/69: $9$lookahead\gr_data$744[7:0]$915
+     8/69: $3$bitselwrite$pos$dir_bank.sv:339$562[31:0]$913
+     9/69: $8$lookahead\gr_data$744[7:0]$885
+    10/69: $4$bitselwrite$pos$dir_bank.sv:323$560[31:0]$883
+    11/69: $7$lookahead\owned$743[15:0]$884
+    12/69: $4$bitselwrite$pos$dir_bank.sv:322$559[3:0]$882
+    13/69: $7$lookahead\gr_data$744[7:0]$866
+    14/69: $5$bitselwrite$pos$dir_bank.sv:318$558[31:0]$865
+    15/69: $6$lookahead\owned$743[15:0]$852
+    16/69: $4$bitselwrite$pos$dir_bank.sv:315$557[3:0]$850
+    17/69: $6$lookahead\gr_data$744[7:0]$853
+    18/69: $4$bitselwrite$pos$dir_bank.sv:318$558[31:0]$851
+    19/69: $5$lookahead\gr_data$744[7:0]$846
+    20/69: $5$lookahead\owned$743[15:0]$845
+    21/69: $3$bitselwrite$pos$dir_bank.sv:318$558[31:0]$842
+    22/69: $3$bitselwrite$pos$dir_bank.sv:315$557[3:0]$841
+    23/69: $3$bitselwrite$pos$dir_bank.sv:323$560[31:0]$844
+    24/69: $3$bitselwrite$pos$dir_bank.sv:322$559[3:0]$843
+    25/69: $3\finish_data$func$dir_bank.sv:307$556.supplied[0:0]$835
+    26/69: $4$lookahead\gr_data$744[7:0]$829
+    27/69: $3$lookahead\gr_data$744[7:0]$826
+    28/69: $4$lookahead\owned$743[15:0]$802
+    29/69: $4$bitselwrite$pos$dir_bank.sv:289$553[3:0]$801
+    30/69: $3$lookahead\owned$743[15:0]$800
+    31/69: $3$bitselwrite$pos$dir_bank.sv:289$553[3:0]$798
+    32/69: $3$bitselwrite$pos$dir_bank.sv:294$554[3:0]$799
+    33/69: $2$lookahead\gr_data$744[7:0]$780
+    34/69: $2$lookahead\owned$743[15:0]$779
+    35/69: $2$bitselwrite$pos$dir_bank.sv:339$562[31:0]$778
+    36/69: $2$bitselwrite$pos$dir_bank.sv:332$561[3:0]$777
+    37/69: $2$bitselwrite$pos$dir_bank.sv:323$560[31:0]$776
+    38/69: $2$bitselwrite$pos$dir_bank.sv:322$559[3:0]$775
+    39/69: $2$bitselwrite$pos$dir_bank.sv:318$558[31:0]$774
+    40/69: $2$bitselwrite$pos$dir_bank.sv:315$557[3:0]$773
+    41/69: $2\finish_data$func$dir_bank.sv:307$556.supplied[0:0]$772
+    42/69: $2$bitselwrite$pos$dir_bank.sv:294$554[3:0]$771
+    43/69: $2$bitselwrite$pos$dir_bank.sv:289$553[3:0]$770
+    44/69: $1$lookahead\owned$743[15:0]$766
+    45/69: $1$lookahead\gr_data$744[7:0]$767
+    46/69: $1$bitselwrite$pos$dir_bank.sv:339$562[31:0]$765
+    47/69: $1$bitselwrite$pos$dir_bank.sv:332$561[3:0]$764
+    48/69: $1$bitselwrite$pos$dir_bank.sv:323$560[31:0]$763
+    49/69: $1$bitselwrite$pos$dir_bank.sv:322$559[3:0]$762
+    50/69: $1$bitselwrite$pos$dir_bank.sv:318$558[31:0]$761
+    51/69: $1$bitselwrite$pos$dir_bank.sv:315$557[3:0]$760
+    52/69: $1\finish_data$func$dir_bank.sv:307$556.supplied[0:0]$759
+    53/69: $1$bitselwrite$pos$dir_bank.sv:294$554[3:0]$758
+    54/69: $1$bitselwrite$pos$dir_bank.sv:289$553[3:0]$757
+    55/69: $0\supplied_q[0:0]
+    56/69: $0\idle[7:0]
+    57/69: $0\joined[0:0]
+    58/69: $0\closed[0:0]
+    59/69: $0\riders[1:0]
+    60/69: $0\gr_state[2:0]
+    61/69: $0\pend[1:0]
+    62/69: $0\data[7:0]
+    63/69: $0\line[3:0]
+    64/69: $0\kind[1:0]
+    65/69: $0\turn[0:0]
+    66/69: $0\left[2:0]
+    67/69: $0\fsm[2:0]
+    68/69: $0\pr_inv[0:0]
+    69/69: $0\src[0:0]
+Creating decoders for process `\dir_bank.$proc$dir_bank.sv:201$722'.
+     1/22: $7\mem_we[0:0]
+     2/22: $7\info_we[0:0]
+     3/22: $6\mem_we[0:0]
+     4/22: $4\info_d[1:0]
+     5/22: $6\info_we[0:0]
+     6/22: $5\mem_we[0:0]
+     7/22: $5\info_we[0:0]
+     8/22: $3\info_d[1:0]
+     9/22: $4\info_we[0:0]
+    10/22: $4\mem_d[7:0]
+    11/22: $4\mem_we[0:0]
+    12/22: $3\info_we[0:0]
+    13/22: $3\mem_d[7:0]
+    14/22: $3\mem_we[0:0]
+    15/22: $2\mem_d[7:0]
+    16/22: $2\mem_we[0:0]
+    17/22: $2\info_we[0:0]
+    18/22: $2\info_d[1:0]
+    19/22: $1\mem_d[7:0]
+    20/22: $1\info_d[1:0]
+    21/22: $1\mem_we[0:0]
+    22/22: $1\info_we[0:0]
+Creating decoders for process `\dir_bank.$proc$dir_bank.sv:181$709'.
+     1/4: $2\dirty_reply[0:0]
+     2/4: $2\merged[7:0]
+     3/4: $1\dirty_reply[0:0]
+     4/4: $1\merged[7:0]
+Creating decoders for process `\dir_bank.$proc$dir_bank.sv:175$692'.
+Creating decoders for process `\dir_bank.$proc$dir_bank.sv:125$653'.
+     1/6: $1\rq_take[1:0]
+     2/6: $1$bitselwrite$pos$dir_bank.sv:131$551[0:0]$669
+     3/6: $2\choice[0:0]
+     4/6: $2\any[0:0]
+     5/6: $1\choice[0:0]
+     6/6: $1\any[0:0]
+
+3.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\dir_bank.\info_we' from process `\dir_bank.$proc$dir_bank.sv:201$722'.
+No latch inferred for signal `\dir_bank.\mem_we' from process `\dir_bank.$proc$dir_bank.sv:201$722'.
+No latch inferred for signal `\dir_bank.\info_d' from process `\dir_bank.$proc$dir_bank.sv:201$722'.
+No latch inferred for signal `\dir_bank.\mem_d' from process `\dir_bank.$proc$dir_bank.sv:201$722'.
+No latch inferred for signal `\dir_bank.\merged' from process `\dir_bank.$proc$dir_bank.sv:181$709'.
+No latch inferred for signal `\dir_bank.\dirty_reply' from process `\dir_bank.$proc$dir_bank.sv:181$709'.
+No latch inferred for signal `\dir_bank.\d' from process `\dir_bank.$proc$dir_bank.sv:181$709'.
+No latch inferred for signal `\dir_bank.\targets' from process `\dir_bank.$proc$dir_bank.sv:175$692'.
+No latch inferred for signal `\dir_bank.\t' from process `\dir_bank.$proc$dir_bank.sv:175$692'.
+No latch inferred for signal `\dir_bank.\rq_take' from process `\dir_bank.$proc$dir_bank.sv:125$653'.
+No latch inferred for signal `\dir_bank.\choice' from process `\dir_bank.$proc$dir_bank.sv:125$653'.
+No latch inferred for signal `\dir_bank.\any' from process `\dir_bank.$proc$dir_bank.sv:125$653'.
+No latch inferred for signal `\dir_bank.\i' from process `\dir_bank.$proc$dir_bank.sv:125$653'.
+No latch inferred for signal `\dir_bank.\c' from process `\dir_bank.$proc$dir_bank.sv:125$653'.
+No latch inferred for signal `\dir_bank.$bitselwrite$pos$dir_bank.sv:131$551' from process `\dir_bank.$proc$dir_bank.sv:125$653'.
+
+3.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\dir_bank.\k' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2347' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$563_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2348' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$564_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2349' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$565_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2350' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$566_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2351' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$567_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2352' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$568_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2353' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$569_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2354' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$570_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2355' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$571_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2356' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$572_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2357' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$573_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2358' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$574_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2359' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$575_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2360' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$576_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2361' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$577_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2362' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$578_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2363' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$579_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2364' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$580_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2365' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$581_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2366' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$582_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2367' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$583_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2368' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$584_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2369' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$585_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2370' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$586_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2371' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$587_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2372' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$588_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2373' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$589_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2374' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$590_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2375' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$591_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2376' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$592_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2377' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:255$593_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2378' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:255$594_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2379' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:257$595_ADDR' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2380' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:257$595_DATA' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2381' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\mem$dir_bank.sv:257$595_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2382' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:258$596_ADDR' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2383' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:258$596_DATA' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2384' with positive edge clock.
+Creating register for signal `\dir_bank.$memwr$\info$dir_bank.sv:258$596_EN' using process `\dir_bank.$proc$dir_bank.sv:254$1012'.
+  created $dff cell `$procdff$2385' with positive edge clock.
+Creating register for signal `\dir_bank.\g_line_bit2_predecode.line_bit2_oh' using process `\dir_bank.$proc$dir_bank.sv:138$988'.
+  created $dff cell `$procdff$2386' with positive edge clock.
+Creating register for signal `\dir_bank.\src' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2387' with positive edge clock.
+Creating register for signal `\dir_bank.\pr_inv' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2388' with positive edge clock.
+Creating register for signal `\dir_bank.\gr_data' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2389' with positive edge clock.
+Creating register for signal `\dir_bank.\owned' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2390' with positive edge clock.
+Creating register for signal `\dir_bank.\fsm' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2391' with positive edge clock.
+Creating register for signal `\dir_bank.\left' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2392' with positive edge clock.
+Creating register for signal `\dir_bank.\turn' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2393' with positive edge clock.
+Creating register for signal `\dir_bank.\kind' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2394' with positive edge clock.
+Creating register for signal `\dir_bank.\line' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2395' with positive edge clock.
+Creating register for signal `\dir_bank.\data' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2396' with positive edge clock.
+Creating register for signal `\dir_bank.\pend' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2397' with positive edge clock.
+Creating register for signal `\dir_bank.\gr_state' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2398' with positive edge clock.
+Creating register for signal `\dir_bank.\riders' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2399' with positive edge clock.
+Creating register for signal `\dir_bank.\closed' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2400' with positive edge clock.
+Creating register for signal `\dir_bank.\joined' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2401' with positive edge clock.
+Creating register for signal `\dir_bank.\idle' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2402' with positive edge clock.
+Creating register for signal `\dir_bank.\supplied_q' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2403' with positive edge clock.
+Creating register for signal `\dir_bank.$bitselwrite$pos$dir_bank.sv:289$553' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2404' with positive edge clock.
+Creating register for signal `\dir_bank.$bitselwrite$pos$dir_bank.sv:294$554' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2405' with positive edge clock.
+Creating register for signal `\dir_bank.\finish_data$func$dir_bank.sv:307$556.supplied' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2406' with positive edge clock.
+Creating register for signal `\dir_bank.$bitselwrite$pos$dir_bank.sv:315$557' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2407' with positive edge clock.
+Creating register for signal `\dir_bank.$bitselwrite$pos$dir_bank.sv:318$558' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2408' with positive edge clock.
+Creating register for signal `\dir_bank.$bitselwrite$pos$dir_bank.sv:322$559' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2409' with positive edge clock.
+Creating register for signal `\dir_bank.$bitselwrite$pos$dir_bank.sv:323$560' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2410' with positive edge clock.
+Creating register for signal `\dir_bank.$bitselwrite$pos$dir_bank.sv:332$561' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2411' with positive edge clock.
+Creating register for signal `\dir_bank.$bitselwrite$pos$dir_bank.sv:339$562' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2412' with positive edge clock.
+Creating register for signal `\dir_bank.$lookahead\owned$743' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2413' with positive edge clock.
+Creating register for signal `\dir_bank.$lookahead\gr_data$744' using process `\dir_bank.$proc$dir_bank.sv:265$745'.
+  created $dff cell `$procdff$2414' with positive edge clock.
+
+3.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\dir_bank.$proc$dir_bank.sv:254$1012'.
+Removing empty process `dir_bank.$proc$dir_bank.sv:254$1012'.
+Found and cleaned up 2 empty switches in `\dir_bank.$proc$dir_bank.sv:144$996'.
+Removing empty process `dir_bank.$proc$dir_bank.sv:144$996'.
+Found and cleaned up 2 empty switches in `\dir_bank.$proc$dir_bank.sv:138$988'.
+Removing empty process `dir_bank.$proc$dir_bank.sv:138$988'.
+Found and cleaned up 26 empty switches in `\dir_bank.$proc$dir_bank.sv:265$745'.
+Removing empty process `dir_bank.$proc$dir_bank.sv:265$745'.
+Found and cleaned up 9 empty switches in `\dir_bank.$proc$dir_bank.sv:201$722'.
+Removing empty process `dir_bank.$proc$dir_bank.sv:201$722'.
+Found and cleaned up 2 empty switches in `\dir_bank.$proc$dir_bank.sv:181$709'.
+Removing empty process `dir_bank.$proc$dir_bank.sv:181$709'.
+Removing empty process `dir_bank.$proc$dir_bank.sv:175$692'.
+Found and cleaned up 3 empty switches in `\dir_bank.$proc$dir_bank.sv:125$653'.
+Removing empty process `dir_bank.$proc$dir_bank.sv:125$653'.
+Cleaned up 47 empty switches.
+
+3.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+<suppressed ~98 debug messages>
+
+3.4. Executing FLATTEN pass (flatten design).
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+Removed 280 unused cells and 872 unused wires.
+<suppressed ~297 debug messages>
+
+3.8. Executing CHECK pass (checking for obvious problems).
+Checking module dir_bank...
+Found and reported 0 problems.
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dir_bank'.
+<suppressed ~468 debug messages>
+Removed a total of 156 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dir_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1101.
+    dead port 1/2 on $mux $procmux$1107.
+    dead port 1/2 on $mux $procmux$1113.
+    dead port 1/2 on $mux $procmux$1119.
+    dead port 1/2 on $mux $procmux$1125.
+    dead port 1/2 on $mux $procmux$1131.
+    dead port 2/2 on $mux $procmux$1268.
+    dead port 1/2 on $mux $procmux$1271.
+    dead port 2/2 on $mux $procmux$1273.
+    dead port 1/2 on $mux $procmux$1276.
+    dead port 1/2 on $mux $procmux$1298.
+    dead port 2/2 on $mux $procmux$1300.
+    dead port 1/2 on $mux $procmux$1303.
+    dead port 2/2 on $mux $procmux$1321.
+    dead port 1/2 on $mux $procmux$1324.
+    dead port 2/2 on $mux $procmux$1339.
+    dead port 1/2 on $mux $procmux$1342.
+    dead port 1/2 on $mux $procmux$1359.
+    dead port 2/2 on $mux $procmux$1361.
+    dead port 1/2 on $mux $procmux$1364.
+    dead port 1/2 on $mux $procmux$1385.
+    dead port 2/2 on $mux $procmux$1387.
+    dead port 1/2 on $mux $procmux$1390.
+    dead port 1/2 on $mux $procmux$1412.
+    dead port 2/2 on $mux $procmux$1414.
+    dead port 2/2 on $mux $procmux$1416.
+    dead port 1/2 on $mux $procmux$1419.
+    dead port 2/2 on $mux $procmux$1443.
+    dead port 2/2 on $mux $procmux$1445.
+    dead port 1/2 on $mux $procmux$1448.
+    dead port 2/2 on $mux $procmux$1469.
+    dead port 2/2 on $mux $procmux$1471.
+    dead port 1/2 on $mux $procmux$1474.
+    dead port 2/2 on $mux $procmux$1494.
+    dead port 1/2 on $mux $procmux$1497.
+    dead port 2/2 on $mux $procmux$1504.
+    dead port 1/2 on $mux $procmux$1507.
+    dead port 2/2 on $mux $procmux$1570.
+    dead port 2/2 on $mux $procmux$1572.
+    dead port 1/2 on $mux $procmux$1575.
+    dead port 2/2 on $mux $procmux$1585.
+    dead port 1/2 on $mux $procmux$1588.
+    dead port 2/2 on $mux $procmux$1600.
+    dead port 2/2 on $mux $procmux$1602.
+    dead port 1/2 on $mux $procmux$1605.
+    dead port 2/2 on $mux $procmux$1633.
+    dead port 1/2 on $mux $procmux$1636.
+    dead port 1/2 on $mux $procmux$1676.
+    dead port 1/2 on $mux $procmux$1688.
+    dead port 1/2 on $mux $procmux$2162.
+    dead port 2/2 on $mux $procmux$2164.
+    dead port 2/2 on $mux $procmux$2170.
+    dead port 2/2 on $mux $procmux$2176.
+    dead port 2/2 on $mux $procmux$2182.
+    dead port 1/2 on $mux $procmux$2190.
+    dead port 2/2 on $mux $procmux$2192.
+    dead port 2/2 on $mux $procmux$2199.
+    dead port 2/2 on $mux $procmux$2206.
+    dead port 2/2 on $mux $procmux$2214.
+    dead port 2/2 on $mux $procmux$2222.
+    dead port 2/2 on $mux $procmux$2232.
+    dead port 2/2 on $mux $procmux$2234.
+    dead port 2/2 on $mux $procmux$2244.
+    dead port 2/2 on $mux $procmux$2246.
+    dead port 2/2 on $mux $procmux$2256.
+    dead port 2/2 on $mux $procmux$2258.
+    dead port 2/2 on $mux $procmux$2267.
+    dead port 2/2 on $mux $procmux$2276.
+    dead port 2/2 on $mux $procmux$2285.
+    dead port 2/2 on $mux $procmux$2294.
+Removed 70 multiplexer ports.
+<suppressed ~77 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dir_bank.
+    Consolidated identical input bits for $mux cell $procmux$1098:
+      Old ports: A=2'00, B=2'11, Y=$procmux$1098_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1098_Y [0]
+      New connections: $procmux$1098_Y [1] = $procmux$1098_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$1116:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$1116_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1116_Y [0]
+      New connections: $procmux$1116_Y [7:1] = { $procmux$1116_Y [0] $procmux$1116_Y [0] $procmux$1116_Y [0] $procmux$1116_Y [0] $procmux$1116_Y [0] $procmux$1116_Y [0] $procmux$1116_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1137:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$594_EN[1:0]$1044
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$594_EN[1:0]$1044 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$594_EN[1:0]$1044 [1] = $0$memwr$\info$dir_bank.sv:255$594_EN[1:0]$1044 [0]
+    Consolidated identical input bits for $mux cell $procmux$1140:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1043
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1043 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1043 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1043 [0] $0$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1043 [0] $0$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1043 [0] $0$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1043 [0] $0$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1043 [0] $0$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1043 [0] $0$memwr$\mem$dir_bank.sv:255$593_EN[7:0]$1043 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1143:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$592_EN[1:0]$1042
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$592_EN[1:0]$1042 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$592_EN[1:0]$1042 [1] = $0$memwr$\info$dir_bank.sv:255$592_EN[1:0]$1042 [0]
+    Consolidated identical input bits for $mux cell $procmux$1146:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1041
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1041 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1041 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1041 [0] $0$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1041 [0] $0$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1041 [0] $0$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1041 [0] $0$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1041 [0] $0$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1041 [0] $0$memwr$\mem$dir_bank.sv:255$591_EN[7:0]$1041 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1149:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$590_EN[1:0]$1040
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$590_EN[1:0]$1040 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$590_EN[1:0]$1040 [1] = $0$memwr$\info$dir_bank.sv:255$590_EN[1:0]$1040 [0]
+    Consolidated identical input bits for $mux cell $procmux$1152:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1039
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1039 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1039 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1039 [0] $0$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1039 [0] $0$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1039 [0] $0$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1039 [0] $0$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1039 [0] $0$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1039 [0] $0$memwr$\mem$dir_bank.sv:255$589_EN[7:0]$1039 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1155:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$588_EN[1:0]$1038
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$588_EN[1:0]$1038 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$588_EN[1:0]$1038 [1] = $0$memwr$\info$dir_bank.sv:255$588_EN[1:0]$1038 [0]
+    Consolidated identical input bits for $mux cell $procmux$1158:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1037
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1037 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1037 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1037 [0] $0$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1037 [0] $0$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1037 [0] $0$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1037 [0] $0$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1037 [0] $0$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1037 [0] $0$memwr$\mem$dir_bank.sv:255$587_EN[7:0]$1037 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1161:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$586_EN[1:0]$1036
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$586_EN[1:0]$1036 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$586_EN[1:0]$1036 [1] = $0$memwr$\info$dir_bank.sv:255$586_EN[1:0]$1036 [0]
+    Consolidated identical input bits for $mux cell $procmux$1164:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1035
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1035 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1035 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1035 [0] $0$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1035 [0] $0$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1035 [0] $0$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1035 [0] $0$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1035 [0] $0$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1035 [0] $0$memwr$\mem$dir_bank.sv:255$585_EN[7:0]$1035 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1167:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$584_EN[1:0]$1034
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$584_EN[1:0]$1034 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$584_EN[1:0]$1034 [1] = $0$memwr$\info$dir_bank.sv:255$584_EN[1:0]$1034 [0]
+    Consolidated identical input bits for $mux cell $procmux$1170:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1033
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1033 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1033 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1033 [0] $0$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1033 [0] $0$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1033 [0] $0$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1033 [0] $0$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1033 [0] $0$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1033 [0] $0$memwr$\mem$dir_bank.sv:255$583_EN[7:0]$1033 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1173:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$582_EN[1:0]$1032
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$582_EN[1:0]$1032 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$582_EN[1:0]$1032 [1] = $0$memwr$\info$dir_bank.sv:255$582_EN[1:0]$1032 [0]
+    Consolidated identical input bits for $mux cell $procmux$1176:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1031
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1031 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1031 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1031 [0] $0$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1031 [0] $0$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1031 [0] $0$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1031 [0] $0$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1031 [0] $0$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1031 [0] $0$memwr$\mem$dir_bank.sv:255$581_EN[7:0]$1031 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1179:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$580_EN[1:0]$1030
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$580_EN[1:0]$1030 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$580_EN[1:0]$1030 [1] = $0$memwr$\info$dir_bank.sv:255$580_EN[1:0]$1030 [0]
+    Consolidated identical input bits for $mux cell $procmux$1182:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1029
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1029 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1029 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1029 [0] $0$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1029 [0] $0$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1029 [0] $0$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1029 [0] $0$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1029 [0] $0$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1029 [0] $0$memwr$\mem$dir_bank.sv:255$579_EN[7:0]$1029 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1185:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$578_EN[1:0]$1028
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$578_EN[1:0]$1028 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$578_EN[1:0]$1028 [1] = $0$memwr$\info$dir_bank.sv:255$578_EN[1:0]$1028 [0]
+    Consolidated identical input bits for $mux cell $procmux$1188:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1027
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1027 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1027 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1027 [0] $0$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1027 [0] $0$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1027 [0] $0$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1027 [0] $0$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1027 [0] $0$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1027 [0] $0$memwr$\mem$dir_bank.sv:255$577_EN[7:0]$1027 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1191:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$576_EN[1:0]$1026
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$576_EN[1:0]$1026 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$576_EN[1:0]$1026 [1] = $0$memwr$\info$dir_bank.sv:255$576_EN[1:0]$1026 [0]
+    Consolidated identical input bits for $mux cell $procmux$1194:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1025
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1025 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1025 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1025 [0] $0$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1025 [0] $0$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1025 [0] $0$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1025 [0] $0$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1025 [0] $0$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1025 [0] $0$memwr$\mem$dir_bank.sv:255$575_EN[7:0]$1025 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1197:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$574_EN[1:0]$1024
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$574_EN[1:0]$1024 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$574_EN[1:0]$1024 [1] = $0$memwr$\info$dir_bank.sv:255$574_EN[1:0]$1024 [0]
+    Consolidated identical input bits for $mux cell $procmux$1200:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1023
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1023 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1023 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1023 [0] $0$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1023 [0] $0$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1023 [0] $0$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1023 [0] $0$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1023 [0] $0$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1023 [0] $0$memwr$\mem$dir_bank.sv:255$573_EN[7:0]$1023 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1203:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$572_EN[1:0]$1022
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$572_EN[1:0]$1022 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$572_EN[1:0]$1022 [1] = $0$memwr$\info$dir_bank.sv:255$572_EN[1:0]$1022 [0]
+    Consolidated identical input bits for $mux cell $procmux$1206:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1021
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1021 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1021 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1021 [0] $0$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1021 [0] $0$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1021 [0] $0$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1021 [0] $0$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1021 [0] $0$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1021 [0] $0$memwr$\mem$dir_bank.sv:255$571_EN[7:0]$1021 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1209:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$570_EN[1:0]$1020
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$570_EN[1:0]$1020 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$570_EN[1:0]$1020 [1] = $0$memwr$\info$dir_bank.sv:255$570_EN[1:0]$1020 [0]
+    Consolidated identical input bits for $mux cell $procmux$1212:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1019
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1019 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1019 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1019 [0] $0$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1019 [0] $0$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1019 [0] $0$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1019 [0] $0$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1019 [0] $0$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1019 [0] $0$memwr$\mem$dir_bank.sv:255$569_EN[7:0]$1019 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1215:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$568_EN[1:0]$1018
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$568_EN[1:0]$1018 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$568_EN[1:0]$1018 [1] = $0$memwr$\info$dir_bank.sv:255$568_EN[1:0]$1018 [0]
+    Consolidated identical input bits for $mux cell $procmux$1218:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1017
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1017 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1017 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1017 [0] $0$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1017 [0] $0$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1017 [0] $0$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1017 [0] $0$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1017 [0] $0$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1017 [0] $0$memwr$\mem$dir_bank.sv:255$567_EN[7:0]$1017 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1221:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$566_EN[1:0]$1016
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$566_EN[1:0]$1016 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$566_EN[1:0]$1016 [1] = $0$memwr$\info$dir_bank.sv:255$566_EN[1:0]$1016 [0]
+    Consolidated identical input bits for $mux cell $procmux$1224:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1015
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1015 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1015 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1015 [0] $0$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1015 [0] $0$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1015 [0] $0$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1015 [0] $0$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1015 [0] $0$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1015 [0] $0$memwr$\mem$dir_bank.sv:255$565_EN[7:0]$1015 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1227:
+      Old ports: A=2'00, B=2'11, Y=$0$memwr$\info$dir_bank.sv:255$564_EN[1:0]$1014
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\info$dir_bank.sv:255$564_EN[1:0]$1014 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:255$564_EN[1:0]$1014 [1] = $0$memwr$\info$dir_bank.sv:255$564_EN[1:0]$1014 [0]
+    Consolidated identical input bits for $mux cell $procmux$1230:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1013
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1013 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1013 [7:1] = { $0$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1013 [0] $0$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1013 [0] $0$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1013 [0] $0$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1013 [0] $0$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1013 [0] $0$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1013 [0] $0$memwr$\mem$dir_bank.sv:255$563_EN[7:0]$1013 [0] }
+    New ctrl vector for $pmux cell $procmux$1666: { $procmux$1603_CMP $eq$dir_bank.sv:62$599_Y $eq$dir_bank.sv:90$614_Y $eq$dir_bank.sv:88$605_Y $auto$opt_reduce.cc:137:opt_pmux$2450 }
+    New ctrl vector for $pmux cell $procmux$1678: { $procmux$1603_CMP $eq$dir_bank.sv:90$614_Y $eq$dir_bank.sv:88$605_Y $auto$opt_reduce.cc:137:opt_pmux$2452 }
+    New ctrl vector for $pmux cell $procmux$1858: $eq$dir_bank.sv:88$605_Y
+  Optimizing cells in module \dir_bank.
+    Consolidated identical input bits for $mux cell $procmux$1233:
+      Old ports: A=$2$memwr$\info$dir_bank.sv:258$596_EN[1:0]$1094, B=2'00, Y=$0$memwr$\info$dir_bank.sv:258$596_EN[1:0]$1050
+      New ports: A=$procmux$1098_Y [0], B=1'0, Y=$0$memwr$\info$dir_bank.sv:258$596_EN[1:0]$1050 [0]
+      New connections: $0$memwr$\info$dir_bank.sv:258$596_EN[1:0]$1050 [1] = $0$memwr$\info$dir_bank.sv:258$596_EN[1:0]$1050 [0]
+    Consolidated identical input bits for $mux cell $procmux$1242:
+      Old ports: A=$2$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1091, B=8'00000000, Y=$0$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1047
+      New ports: A=$procmux$1116_Y [0], B=1'0, Y=$0$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1047 [0]
+      New connections: $0$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1047 [7:1] = { $0$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1047 [0] $0$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1047 [0] $0$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1047 [0] $0$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1047 [0] $0$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1047 [0] $0$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1047 [0] $0$memwr$\mem$dir_bank.sv:257$595_EN[7:0]$1047 [0] }
+  Optimizing cells in module \dir_bank.
+Performed a total of 39 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dir_bank'.
+<suppressed ~111 debug messages>
+Removed a total of 37 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+Removed 0 unused cells and 263 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dir_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dir_bank.
+    New ctrl vector for $pmux cell $procmux$2025: { $procmux$1603_CMP $eq$dir_bank.sv:62$599_Y $auto$opt_reduce.cc:137:opt_pmux$2454 $eq$dir_bank.sv:90$614_Y $eq$dir_bank.sv:88$605_Y }
+    New ctrl vector for $pmux cell $procmux$2070: { $eq$dir_bank.sv:131$666_Y $procmux$1603_CMP $eq$dir_bank.sv:62$599_Y $auto$opt_reduce.cc:137:opt_pmux$2456 $eq$dir_bank.sv:90$614_Y $eq$dir_bank.sv:88$605_Y $procmux$1667_CMP }
+  Optimizing cells in module \dir_bank.
+Performed a total of 2 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dir_bank'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+
+3.9.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dir_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+3.9.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dir_bank.
+Performed a total of 0 changes.
+
+3.9.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dir_bank'.
+Removed a total of 0 cells.
+
+3.9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+
+3.9.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+
+3.9.20. Finished OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2415 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2416 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2417 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2418 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2419 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2420 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2421 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2422 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2423 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2424 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2425 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2426 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2427 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2428 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2429 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2430 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2431 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2432 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2433 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2434 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2435 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2436 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2437 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2438 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2439 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2440 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2441 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2442 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2443 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2444 (info).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2445 (mem).
+Removed top 28 address bits (of 32) from memory init port dir_bank.$auto$proc_memwr.cc:45:proc_memwr$2446 (info).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$div$dir_bank.sv:171$688 ($div).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$div$dir_bank.sv:172$690 ($div).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$div$dir_bank.sv:216$736 ($div).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$div$dir_bank.sv:59$597 ($div).
+Removed top 30 bits (of 32) from port B of cell dir_bank.$mod$dir_bank.sv:128$656 ($mod).
+Removed top 30 bits (of 32) from port B of cell dir_bank.$mod$dir_bank.sv:128$661 ($mod).
+Removed top 1 bits (of 3) from port B of cell dir_bank.$procmux$1671_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell dir_bank.$procmux$1603_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell dir_bank.$eq$dir_bank.sv:62$599 ($eq).
+Removed top 30 bits (of 32) from mux cell dir_bank.$ternary$dir_bank.sv:62$603 ($mux).
+Removed top 30 bits (of 32) from mux cell dir_bank.$ternary$dir_bank.sv:89$610 ($mux).
+Removed top 30 bits (of 32) from mux cell dir_bank.$ternary$dir_bank.sv:89$612 ($mux).
+Removed top 30 bits (of 32) from mux cell dir_bank.$ternary$dir_bank.sv:111$623 ($mux).
+Removed top 30 bits (of 32) from port A of cell dir_bank.$not$dir_bank.sv:115$625 ($not).
+Removed top 30 bits (of 32) from port A of cell dir_bank.$not$dir_bank.sv:117$637 ($not).
+Removed top 1 bits (of 2) from port A of cell dir_bank.$shl$dir_bank.sv:118$642 ($shl).
+Removed top 30 bits (of 32) from mux cell dir_bank.$ternary$dir_bank.sv:118$645 ($mux).
+Removed top 1 bits (of 2) from port B of cell dir_bank.$eq$dir_bank.sv:119$647 ($eq).
+Removed top 2 bits (of 3) from mux cell dir_bank.$ternary$dir_bank.sv:119$648 ($mux).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$add$dir_bank.sv:128$655 ($add).
+Removed top 30 bits (of 32) from port Y of cell dir_bank.$add$dir_bank.sv:128$655 ($add).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$add$dir_bank.sv:128$660 ($add).
+Removed top 30 bits (of 32) from port Y of cell dir_bank.$add$dir_bank.sv:128$660 ($add).
+Converting cell dir_bank.$neg$dir_bank.sv:0$674 ($neg) from signed to unsigned.
+Removed top 1 bits (of 2) from port A of cell dir_bank.$neg$dir_bank.sv:0$674 ($neg).
+Removed top 30 bits (of 32) from port Y of cell dir_bank.$shift$dir_bank.sv:0$675 ($shift).
+Removed top 1 bits (of 2) from port A of cell dir_bank.$shl$dir_bank.sv:171$689 ($shl).
+Removed top 1 bits (of 2) from port A of cell dir_bank.$shl$dir_bank.sv:172$691 ($shl).
+Removed top 1 bits (of 3) from port B of cell dir_bank.$eq$dir_bank.sv:216$734 ($eq).
+Removed top 1 bits (of 2) from port A of cell dir_bank.$shl$dir_bank.sv:216$737 ($shl).
+Removed top 30 bits (of 32) from port Y of cell dir_bank.$add$dir_bank.sv:276$783 ($add).
+Removed top 31 bits (of 32) from mux cell dir_bank.$ternary$dir_bank.sv:276$784 ($mux).
+Removed top 30 bits (of 32) from port A of cell dir_bank.$mul$dir_bank.sv:277$785 ($mul).
+Removed top 29 bits (of 32) from port Y of cell dir_bank.$mul$dir_bank.sv:277$785 ($mul).
+Removed top 29 bits (of 32) from port A of cell dir_bank.$add$dir_bank.sv:0$786 ($add).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$add$dir_bank.sv:0$786 ($add).
+Removed top 28 bits (of 32) from port Y of cell dir_bank.$add$dir_bank.sv:0$786 ($add).
+Removed top 27 bits (of 32) from port B of cell dir_bank.$shiftx$dir_bank.sv:0$787 ($shiftx).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$add$dir_bank.sv:0$789 ($add).
+Removed top 28 bits (of 32) from port A of cell dir_bank.$mul$dir_bank.sv:279$791 ($mul).
+Removed top 27 bits (of 32) from port Y of cell dir_bank.$mul$dir_bank.sv:279$791 ($mul).
+Removed top 27 bits (of 32) from port A of cell dir_bank.$add$dir_bank.sv:0$792 ($add).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$add$dir_bank.sv:0$792 ($add).
+Removed top 26 bits (of 32) from port Y of cell dir_bank.$add$dir_bank.sv:0$792 ($add).
+Removed top 25 bits (of 32) from port B of cell dir_bank.$shiftx$dir_bank.sv:0$793 ($shiftx).
+Removed top 1 bits (of 3) from mux cell dir_bank.$ternary$dir_bank.sv:287$796 ($mux).
+Converting cell dir_bank.$neg$dir_bank.sv:0$803 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell dir_bank.$neg$dir_bank.sv:0$803 ($neg).
+Removed top 16 bits (of 32) from port Y of cell dir_bank.$or$dir_bank.sv:0$809 ($or).
+Removed top 16 bits (of 32) from port A of cell dir_bank.$or$dir_bank.sv:0$809 ($or).
+Removed top 16 bits (of 32) from port B of cell dir_bank.$or$dir_bank.sv:0$809 ($or).
+Removed top 30 bits (of 32) from port A of cell dir_bank.$not$dir_bank.sv:305$831 ($not).
+Removed top 30 bits (of 32) from port A of cell dir_bank.$mul$dir_bank.sv:316$861 ($mul).
+Removed top 29 bits (of 32) from port Y of cell dir_bank.$mul$dir_bank.sv:316$861 ($mul).
+Removed top 29 bits (of 32) from port A of cell dir_bank.$add$dir_bank.sv:0$862 ($add).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$add$dir_bank.sv:0$862 ($add).
+Removed top 28 bits (of 32) from port Y of cell dir_bank.$add$dir_bank.sv:0$862 ($add).
+Removed top 27 bits (of 32) from port B of cell dir_bank.$shiftx$dir_bank.sv:0$863 ($shiftx).
+Removed top 1 bits (of 2) from port B of cell dir_bank.$eq$dir_bank.sv:316$864 ($eq).
+Removed top 27 bits (of 32) from port B of cell dir_bank.$shiftx$dir_bank.sv:0$869 ($shiftx).
+Removed top 28 bits (of 32) from port B of cell dir_bank.$mul$dir_bank.sv:318$870 ($mul).
+Removed top 26 bits (of 32) from port Y of cell dir_bank.$mul$dir_bank.sv:318$870 ($mul).
+Removed top 26 bits (of 32) from port A of cell dir_bank.$add$dir_bank.sv:0$871 ($add).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$add$dir_bank.sv:0$871 ($add).
+Removed top 25 bits (of 32) from port Y of cell dir_bank.$add$dir_bank.sv:0$871 ($add).
+Removed top 25 bits (of 33) from port A of cell dir_bank.$neg$dir_bank.sv:0$872 ($neg).
+Converting cell dir_bank.$neg$dir_bank.sv:0$872 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell dir_bank.$neg$dir_bank.sv:0$872 ($neg).
+Removed top 28 bits (of 32) from port A of cell dir_bank.$mul$dir_bank.sv:318$876 ($mul).
+Removed top 27 bits (of 32) from port Y of cell dir_bank.$mul$dir_bank.sv:318$876 ($mul).
+Removed top 27 bits (of 32) from port A of cell dir_bank.$add$dir_bank.sv:0$877 ($add).
+Removed top 31 bits (of 32) from port B of cell dir_bank.$add$dir_bank.sv:0$877 ($add).
+Removed top 26 bits (of 32) from port Y of cell dir_bank.$add$dir_bank.sv:0$877 ($add).
+Removed top 25 bits (of 32) from port B of cell dir_bank.$shiftx$dir_bank.sv:0$878 ($shiftx).
+Removed top 16 bits (of 32) from port Y of cell dir_bank.$or$dir_bank.sv:0$922 ($or).
+Removed top 16 bits (of 32) from port A of cell dir_bank.$or$dir_bank.sv:0$922 ($or).
+Removed top 16 bits (of 32) from port B of cell dir_bank.$or$dir_bank.sv:0$922 ($or).
+Removed top 1 bits (of 2) from port B of cell dir_bank.$eq$dir_bank.sv:100$978 ($eq).
+Removed top 1 bits (of 2) from port B of cell dir_bank.$eq$dir_bank.sv:100$983 ($eq).
+Removed top 29 bits (of 32) from port A of cell dir_bank.$mul$dir_bank.sv:141$992 ($mul).
+Removed top 28 bits (of 32) from port Y of cell dir_bank.$mul$dir_bank.sv:141$992 ($mul).
+Removed top 28 bits (of 32) from port A of cell dir_bank.$add$dir_bank.sv:141$993 ($add).
+Removed top 30 bits (of 32) from port B of cell dir_bank.$add$dir_bank.sv:141$993 ($add).
+Removed top 27 bits (of 32) from port Y of cell dir_bank.$add$dir_bank.sv:141$993 ($add).
+Removed top 26 bits (of 32) from port B of cell dir_bank.$shiftx$dir_bank.sv:0$994 ($shiftx).
+Removed top 1 bits (of 3) from mux cell dir_bank.$procmux$1934 ($mux).
+Removed top 1 bits (of 3) from mux cell dir_bank.$procmux$1937 ($mux).
+Removed top 1 bits (of 2) from mux cell dir_bank.$procmux$2168 ($mux).
+Removed top 30 bits (of 32) from mux cell dir_bank.$ternary$dir_bank.sv:118$643 ($mux).
+Removed top 1 bits (of 2) from port Y of cell dir_bank.$add$dir_bank.sv:276$783 ($add).
+Removed top 16 bits (of 32) from port Y of cell dir_bank.$and$dir_bank.sv:0$806 ($and).
+Removed top 16 bits (of 32) from port B of cell dir_bank.$and$dir_bank.sv:0$806 ($and).
+Removed top 16 bits (of 32) from port Y of cell dir_bank.$shift$dir_bank.sv:0$808 ($shift).
+Removed top 30 bits (of 32) from port Y of cell dir_bank.$shl$dir_bank.sv:118$642 ($shl).
+Removed top 16 bits (of 32) from port Y of cell dir_bank.$not$dir_bank.sv:0$805 ($not).
+Removed top 16 bits (of 32) from port A of cell dir_bank.$not$dir_bank.sv:0$805 ($not).
+Removed top 16 bits (of 32) from port Y of cell dir_bank.$shift$dir_bank.sv:0$804 ($shift).
+Removed top 1 bits (of 2) from wire dir_bank.$4\info_d[1:0].
+Removed top 28 bits (of 32) from wire dir_bank.$add$dir_bank.sv:0$786_Y.
+Removed top 26 bits (of 32) from wire dir_bank.$add$dir_bank.sv:0$792_Y.
+Removed top 28 bits (of 32) from wire dir_bank.$add$dir_bank.sv:0$862_Y.
+Removed top 25 bits (of 32) from wire dir_bank.$add$dir_bank.sv:0$871_Y.
+Removed top 26 bits (of 32) from wire dir_bank.$add$dir_bank.sv:0$877_Y.
+Removed top 30 bits (of 32) from wire dir_bank.$add$dir_bank.sv:128$655_Y.
+Removed top 30 bits (of 32) from wire dir_bank.$add$dir_bank.sv:128$660_Y.
+Removed top 27 bits (of 32) from wire dir_bank.$add$dir_bank.sv:141$993_Y.
+Removed top 31 bits (of 32) from wire dir_bank.$add$dir_bank.sv:276$783_Y.
+Removed top 16 bits (of 32) from wire dir_bank.$and$dir_bank.sv:0$806_Y.
+Removed top 28 bits (of 32) from wire dir_bank.$mul$dir_bank.sv:141$992_Y.
+Removed top 29 bits (of 32) from wire dir_bank.$mul$dir_bank.sv:277$785_Y.
+Removed top 27 bits (of 32) from wire dir_bank.$mul$dir_bank.sv:279$791_Y.
+Removed top 26 bits (of 32) from wire dir_bank.$mul$dir_bank.sv:318$870_Y.
+Removed top 27 bits (of 32) from wire dir_bank.$mul$dir_bank.sv:318$876_Y.
+Removed top 16 bits (of 32) from wire dir_bank.$not$dir_bank.sv:0$805_Y.
+Removed top 30 bits (of 32) from wire dir_bank.$or$dir_bank.sv:0$676_Y.
+Removed top 16 bits (of 32) from wire dir_bank.$or$dir_bank.sv:0$922_Y.
+Removed top 1 bits (of 3) from wire dir_bank.$procmux$1934_Y.
+Removed top 1 bits (of 3) from wire dir_bank.$procmux$1937_Y.
+Removed top 16 bits (of 32) from wire dir_bank.$shift$dir_bank.sv:0$804_Y.
+Removed top 30 bits (of 32) from wire dir_bank.$shl$dir_bank.sv:118$642_Y.
+Removed top 1 bits (of 3) from wire dir_bank.$ternary$dir_bank.sv:287$796_Y.
+Removed top 30 bits (of 32) from wire dir_bank.$ternary$dir_bank.sv:89$610_Y.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dir_bank.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dir_bank'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dir_bank..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Printing statistics.
+
+=== dir_bank ===
+
+   Number of wires:                351
+   Number of wire bits:           2116
+   Number of public wires:          76
+   Number of public wire bits:     391
+   Number of ports:                 20
+   Number of port bits:             96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                341
+     $add                           10
+     $and                            7
+     $check                          2
+     $dff                           16
+     $div                            4
+     $eq                            21
+     $initstate                      1
+     $logic_and                     41
+     $logic_not                     14
+     $logic_or                       7
+     $mem_v2                         2
+     $mod                            2
+     $mul                            6
+     $mux                          135
+     $ne                             3
+     $neg                            3
+     $not                            9
+     $or                             8
+     $pmux                          12
+     $reduce_and                     2
+     $reduce_bool                    6
+     $reduce_or                      6
+     $shift                          6
+     $shiftx                        12
+     $shl                            4
+     $sub                            2
+
+3.15. Executing CHECK pass (checking for obvious problems).
+Checking module dir_bank...
+Found and reported 0 problems.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `dir_bank'. Setting top module to dir_bank.
+
+4.1. Analyzing design hierarchy..
+Top module:  \dir_bank
+
+4.2. Analyzing design hierarchy..
+Top module:  \dir_bank
+Removed 0 unused modules.
+Module dir_bank directly or indirectly contains formal properties -> setting "keep" attribute.
+
+5. Executing jny backend.
+
+6. Executing RTLIL backend.
+Output filename: ../model/design.il
+
+End of script. Logfile hash: af52c1737d, CPU: user 0.20s system 0.01s, MEM: 21.44 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 17% 6x opt_clean (0 sec), 14% 1x chparam (0 sec), ...
