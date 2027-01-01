@@ -16,7 +16,10 @@ All default to 0, which reproduces V1.
 
 ## Done
 
-- V1 simulation: 207 of 207 runs (`verify.txt`). 22 of 22 faults (`mutants.txt`).
+- V1 simulation: 207 of 207 runs (`verify.txt`). The prior full mutation suite
+  detected 22 of 22 faults; after the ready-path factoring, its
+  `hit-during-probe` edit was retargeted and the focused mutant is detected.
+  The full mutation replay on the updated tree remains pending.
 - V1 proofs: 69 of 69 jobs (`formal/outcomes.txt`), 2 to 32 cores at small fixed sizes.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
@@ -257,6 +260,10 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
      The stopped preliminary netlist and partial logs are preserved in
      `checkpoint/layout-v2-readyfactor-aborted-wip-source/`; they contain no
      valid routed timing result.
+      The pre-fix CI failure was the stale `hit-during-probe` mutation anchor.
+      The focused mutant is now detected; current-head CI is pending.
+      The WIP regression source list now points to `../../../rtl/mesi_scalable.sv`;
+      the WIP replay and session proof are still pending.
     Summary output `/tmp/v2-layout-core-p8p16.csv` is archived as
     `checkpoint/layout-v2-core-only-p8p16/summary.csv`; per-design
     logs/artifacts were under `/tmp/v2-layout-core-p8p16/`, and stderr was

@@ -18,7 +18,7 @@ MUTATIONS = {
     # Concurrency between probes, replies and the core.
     "close-on-first-reply": (BANK, "if((pend & ~pr_ready)==0) begin", "if(pr_ready!=0) begin"),
     "probe-misses-victim": (L1, "wire pr_vb=vb_valid && vb_line==pr_line;", "wire pr_vb=1'b0;"),
-    "hit-during-probe": (L1, "assign req_ready=want_core && !pr_ready;", "assign req_ready=want_core;"),
+    "hit-during-probe": (L1, "assign req_ready=!rst && want_core && (core_turn || !want_probe);", "assign req_ready=!rst && want_core;"),
     # Riding.
     "rider-store-lost": (BANK, "end else if(rq_type[2*rider+:2]==GETM) begin\n                        joined", "end else if(1'b0) begin\n                        joined"),
     "upgrade-keeps-copy": (L1, "before it arrives.\n                    state[rset]<=I;", "before it arrives.\n                    if(!hit) state[rset]<=I;"),
