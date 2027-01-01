@@ -310,8 +310,8 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
        no valid routed timing result. The WIP regression source list points to
        `../../../rtl/mesi_scalable.sv`. The pre-fix CI failure was a stale
        `hit-during-probe` mutation anchor; the focused mutant is now detected in
-        both source trees. Both replay checks passed on the preceding research
-        head `e11b10e`; this route-results commit will trigger a fresh CI run.
+        both source trees. Both replay checks passed on route-results head
+        `927337a`; each subsequent research-branch push triggers fresh checks.
          The earlier mapped P16 critical path ran from
          `g_core[4].l1.out_line[2]` through bank 3 line comparison and
          closed/rider eligibility to `g_core[0].l1.out_line[0]`. The WIP

@@ -308,13 +308,26 @@ cost of sessions.
 | 8 | `RIDE=3`, `SESSION=128`, `LINGER=24` | -576.6 ps / 1.7766 ns | 28,482 µm² | 334,753 µm | 23.5251 / 0.6467 mW |
 | 16 | `RIDE=0`, sessions off | -651.0 ps / 1.8510 ns | 47,896 µm² | 722,473 µm | 40.6190 / 1.1034 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24` | -795.0 ps / 1.9950 ns | 51,419 µm² | 770,368 µm | 42.8847 / 1.1828 mW |
+| 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, explicit lowest-index one-hot rider selector | -732.4 ps / 1.9324 ns | 53,432 µm² | 836,304 µm | 43.7690 / 1.2274 mW |
 
-All four routes report zero router violations and empty detailed-route DRC
-reports; none meets 1.2 ns. At P16, the RIDE/session variant's worst path is
-`rst` input to `req_ready[6]` output through the high-fanout reset tree and L1
-arbitration logic (fanout 480), not the data-merge path. The reported power is
-vectorless with fixed activity and is not signoff. Final DEF/SPEF, logs,
-per-design hashes, and the machine-readable summary are archived in the
+All five routes report zero final detailed-route violations; none meets
+1.2 ns. The additional P16 row is a same-source reproduction of the WIP
+lowest-index one-hot rider-selector implementation. It has +32.115 ps hold
+slack, a 1.932391 ns slack-adjusted period (517.5 MHz derived), and its
+worst setup path runs from `g_bank[3].bank.line[2]` to `req_ready[1]`.
+The 1.2 ns target is missed by 0.732391 ns. Its final netlist, DEF, SPEF,
+route/timing log, empty DRC report, summary, and checksums are in the
+[persistent P16 route archive](../../platform/directory/checkpoint/layout-v2-rider-select-p16/reproduced-route-20270101/README.md).
+The route is one-corner and vectorless; zero detailed-route violations do not
+imply LVS or foundry signoff. The grant-ready candidate is a separate,
+unmeasured physical run and is not included in this table.
+
+For the original P16 RIDE/session row, the worst path is `rst` input to
+`req_ready[6]` output through the high-fanout reset tree and L1 arbitration
+logic (fanout 480), not the data-merge path. The reported power estimates are
+vectorless with fixed activity and are not signoff. Final DEF/SPEF, logs,
+per-design hashes, and the machine-readable summary for the earlier P8/P16
+routes are archived in the
 [matched P8/P16 route checkpoint](../../platform/directory/checkpoint/layout-v2-core-only-p8p16/README.md).
 
 ## Limitations and evidence status
