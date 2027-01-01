@@ -1,0 +1,12 @@
+{
+  "parent_commit": "39ccf91cb017de78175ebdd62da01934b34d33aa",
+  "parent_tree": "32fd192c087fcda13a72b08ebf999aea0ab78f5a",
+  "native_gate_sha256": "18cf233545dd802e3c110dd353f62b8263b473a90fcad988d95ee058653c64e3",
+  "reference_rtl_sha256": "b15f77f199e56e75c9480a75da4f62504e40d991be58d0c0f5a750487ddb40a4",
+  "bench_sha256": "e3ca5c547037e2ddd7f292e4006348c95d18cc0ca5bf12f8256a0bf29b6e5f4d",
+  "raw_native_log_sha256": "45e13cefeaf7221c64b6783e5a5c61b3e9e88eb826d90f548fdf18008801707f",
+  "scope": "native Icarus 12.0 finite P8/W2/L3 seed1; completed prior interrupted matrix, exact gate and source hash rechecked",
+  "fresh_replay_native_exit": 0,
+  "fresh_raw_native_log_sha256": "45e13cefeaf7221c64b6783e5a5c61b3e9e88eb826d90f548fdf18008801707f",
+  "fresh_log_byte_identical_prior": true
+}

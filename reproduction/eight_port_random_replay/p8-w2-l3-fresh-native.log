@@ -1,0 +1,2 @@
+PASS ports=8 words=2 latency=3 seed=1 cycles=1120 grants=248 completions=245 reset_cancels=3 waiting_cancels=32 resets=4 hits=7 writebacks=44 ownerships=186 invalidations=106 max_copies=3 read_mask=ff write_mask=ff
+tb_gate8.sv:99: $finish called at 11206000 (1ps)

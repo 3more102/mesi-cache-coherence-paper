@@ -1,0 +1,1 @@
+EXPECTED_REJECT modified-gate-file exact-parent-hash-mismatch; output directory absent

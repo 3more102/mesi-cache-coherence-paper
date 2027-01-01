@@ -1,0 +1,12 @@
+{
+  "case": "p8-w2-l1",
+  "native_compile_exit": 0,
+  "native_vvp_timeout_seconds": 600,
+  "native_process_status": 124,
+  "captured_stdout_stderr_bytes": 0,
+  "qualified": false,
+  "reason": "Host runtime cap expired before native bench completion; no PASS, mismatch or completed-cycle count was emitted.",
+  "netlist_sha256": "f6e2b3cdb8979006cb169f8a74f8287137b3aa200f6911abf806c3fc7fa7e802",
+  "reference_rtl_sha256": "b15f77f199e56e75c9480a75da4f62504e40d991be58d0c0f5a750487ddb40a4",
+  "bench_sha256": "e3ca5c547037e2ddd7f292e4006348c95d18cc0ca5bf12f8256a0bf29b6e5f4d"
+}
