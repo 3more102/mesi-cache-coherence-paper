@@ -113,7 +113,7 @@ module dir_bank #(
     wire others=(rq_valid & ~elig)!=0;
     wire stay=due && !riding && SESSION!=0 && joined && !others;
     wire hand=open && riding && others && (ride_set & ~ride_bit)==0 && selected_getm;
-    assign gr_valid=riding ? ride_bit : due ? {{(PORTS-1){1'b0}},1'b1}<<src : 0;
+    assign gr_valid=riding ? pick : due ? {{(PORTS-1){1'b0}},1'b1}<<src : 0;
     assign gr_kind=hand ? M : stay ? I : !riding ? gr_state : kind==GETM ? I : S;
     assign gr_put=kind==PUTM;
 
