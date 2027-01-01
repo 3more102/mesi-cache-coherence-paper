@@ -5,16 +5,18 @@
 The isolated candidate route is running with the same Nangate45 P16 flow and
 constraints as the baseline reproduction in
 `../reproduced-route-20270101/`. Its output is written directly to this
-directory. The third DRT optimization iteration has reached 90% with 5,986
-intermediate violations. The latest saved state is in
-`progress-snapshot-drt-third-iteration-90pct-20270101/`; the earlier 50%
-snapshot remains preserved separately. All iteration counts are intermediate
-and not comparable to the baseline's final route. The synthesized `net.v` and
-global `route.guide` match the baseline artifacts byte for byte; their
-SHA-256 hashes and references are recorded in the pre-DRT snapshot README, and
-identical copies are not duplicated. These interim router counts are not final
-DRC. Final timing, area, utilization, routed wire, power, and DRT results
-remain pending until the flow exits.
+directory. The third DRT optimization iteration completed with 5,875
+intermediate violations, 836,023 um total wire, and 288,018 vias. The live log
+then started a fourth iteration, which reached 10% with 5,875 violations. The
+latest saved state is in
+`progress-snapshot-drt-fourth-iteration-10pct-20270101/`; earlier snapshots
+remain preserved separately. All iteration counts and the associated wire/via
+figures are intermediate, not final DRC or comparable to the baseline's final
+route. The synthesized `net.v` and global `route.guide` match the baseline
+artifacts byte for byte; their SHA-256 hashes and references are recorded in
+the pre-DRT snapshot README, and identical copies are not duplicated. Final
+timing, area, utilization, routed wire, power, and DRT results remain pending
+until the flow exits.
 
 ## Candidate and source
 
