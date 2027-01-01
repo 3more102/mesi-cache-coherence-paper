@@ -123,6 +123,7 @@ def main():
         DATA / "checkpoint/layout-v2-rider-select-p16/candidate-grant-ready-p16-20270101/progress-snapshot-post-place-20270101/SHA256SUMS",
         DATA / "checkpoint/layout-v2-rider-select-p16/candidate-grant-ready-p16-20270101/progress-snapshot-pre-drt-20270101/SHA256SUMS",
         DATA / "checkpoint/layout-v2-rider-select-p16/candidate-grant-ready-p16-20270101/progress-snapshot-drt-start-20270101/SHA256SUMS",
+        DATA / "checkpoint/layout-v2-rider-select-p16/candidate-grant-ready-p16-20270101/progress-snapshot-drt-30pct-20270101/SHA256SUMS",
     )
     for manifest in manifests:
         verify_manifest(ROOT / manifest)
