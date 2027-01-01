@@ -305,10 +305,10 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
         preserves the original lowest-index priority. Its P2 Z3 and P4 Yices
         progress proofs pass; the 207-case replay matches `verify.txt` exactly,
         and its full output is archived. These proofs are not equivalence
-        proofs. The first full mutation run stopped before completion because
-        its handover test still matched removed source text. The test is
-        retargeted to `selected_getm`, and the corrected suite is being rerun.
-        The physical route remains unstarted.
+        proofs. The corrected full mutation suite passed 35/35; its complete
+        output is archived. The first run's stale handover-test anchor and log
+        are also preserved, and the test now targets `selected_getm`. The
+        matched physical route remains unstarted.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under

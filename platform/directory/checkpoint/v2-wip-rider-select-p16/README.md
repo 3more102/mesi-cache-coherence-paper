@@ -40,13 +40,22 @@ preserves that ordering. Its source SHA-256 is
   first stopped at a stale text anchor for `handover-without-store`, before
   completing. The failed harness output is preserved as
   `mutation-anchor-failure.txt`; the anchor now targets `selected_getm`, and
-  the corrected suite is being rerun. No new route has been started.
+  the corrected suite passed 35/35. Its full output is archived as
+  `mutation-suite-output.txt`. No new route has been started.
 - An earlier highest-index implementation failed exact-output comparison and
   is preserved with its full source, reference/output matrices, and diff in
   `rejected-highest-index/`. It has no physical result and is rejected.
 
-Next: require the corrected full fault-injection suite to pass. If it passes,
-launch the matched P16 route and compare it with the original physical result.
+Reproduce the exact-output and fault-injection suites from the repository root:
+
+```sh
+cd platform/directory/checkpoint/v2-wip
+JOBS=2 bash verify.sh
+python3 mutants.py
+```
+
+Next: launch the matched P16 route and compare it with the original physical
+result.
 
 ## Intended route command
 
