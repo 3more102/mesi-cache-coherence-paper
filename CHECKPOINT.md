@@ -25,7 +25,7 @@ All default to 0, which reproduces V1.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
 - `python3 platform/directory/validate_research_integrity.py` checks the
-  recovered and extended V1 sweeps, the V2 session matrix, seventeen SHA-256
+  recovered and extended V1 sweeps, the V2 session matrix, twenty-one SHA-256
   manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
@@ -302,11 +302,12 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
         The mapped P16 path was traced from `g_core[4].l1.out_line[2]` through
         bank 3's line comparison and closed/rider eligibility into
         `g_core[0].l1.out_line[0]`. A WIP one-hot rider-selector rewrite now
-        preserves the original lowest-index priority. Its P2 progress proof
-        passed, but that is not an equivalence proof; the exact 207-case replay
-        is in progress and no route has been run. The earlier highest-index
-        variant changed 50 workload outputs despite all assertions passing; its
-        source, full output, reference, and diff are archived under
+        preserves the original lowest-index priority. Its P2 Z3 and P4 Yices
+        progress proofs pass; the 207-case replay matches `verify.txt` exactly,
+        and its full output is archived. These proofs are not equivalence
+        proofs. The full mutation suite and physical route remain to be run.
+        The earlier highest-index variant changed 50 workload outputs despite
+        all assertions passing; its source, full output, reference, and diff are archived under
         `checkpoint/v2-wip-rider-select-p16/rejected-highest-index/`.
     Summary output `/tmp/v2-layout-core-p8p16.csv` is archived as
     `checkpoint/layout-v2-core-only-p8p16/summary.csv`; per-design

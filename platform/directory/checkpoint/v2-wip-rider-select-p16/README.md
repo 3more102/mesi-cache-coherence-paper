@@ -31,14 +31,19 @@ preserves that ordering. Its source SHA-256 is
 - The P2 SESSION=128/LINGER=24 Z3 progress proof passed; exact generated input
   and logs are archived in `../formal/v2-rider-select-p2-z3/`. This proves
   that rank property only; it is not an RTL-equivalence proof.
+- The P4 default-geometry Yices progress proof passed base and induction in
+  77 seconds; its generated input and logs are archived in
+  `../formal/v2-rider-select-p4-yices/`.
 - Directed session mutations passed for RAM=0 and RAM=1.
-- The 207-case exact-output replay is running. No new route has been started.
+- The 207-case replay matched `verify.txt` byte for byte; the complete output
+  is archived as `verify-output.txt`. The separate full fault-injection suite
+  remains to be run. No new route has been started.
 - An earlier highest-index implementation failed exact-output comparison and
   is preserved with its full source, reference/output matrices, and diff in
   `rejected-highest-index/`. It has no physical result and is rejected.
 
-Next: require byte-for-byte output equality, then run the full mutation suite
-and matched P16 route. Keep the original physical result unchanged.
+Next: run the full fault-injection suite. If it passes, launch the matched P16
+route and compare it with the original physical result.
 
 ## Intended route command
 

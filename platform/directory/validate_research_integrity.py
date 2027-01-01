@@ -111,6 +111,10 @@ def main():
         DATA / "checkpoint/formal/b32-balanced-peer-max/SHA256SUMS",
         DATA / "checkpoint/formal/proof-decomposition-rejected/SHA256SUMS",
         DATA / "checkpoint/formal/v2-session128-balanced-max/SHA256SUMS",
+        DATA / "checkpoint/formal/v2-rider-select-p2-z3/SHA256SUMS",
+        DATA / "checkpoint/formal/v2-rider-select-p4-yices/SHA256SUMS",
+        DATA / "checkpoint/v2-wip-rider-select-p16/rejected-highest-index/SHA256SUMS",
+        DATA / "checkpoint/v2-wip-rider-select-p16/SHA256SUMS",
     )
     for manifest in manifests:
         verify_manifest(ROOT / manifest)
