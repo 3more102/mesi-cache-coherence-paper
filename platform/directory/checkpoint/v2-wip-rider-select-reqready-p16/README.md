@@ -14,7 +14,9 @@ This branch starts from research commit `602719b`.
 The 16-case Boolean check passes. The 207-case replay completed with all 207
 runs passing, and its output is byte-identical to the canonical
 `checkpoint/v2-wip/verify.txt`; the checksummed output is in `replay-207/`.
-The mutation suite is still running, so the full regression is not complete.
+The full mutation suite detected all 35 injected faults. The complete replay,
+mutation output, and exit codes are checksummed in this directory.
+
 A fixed P4 Yices progress-property attempt passed its depth-2 base case, then
 timed out during induction at 300 seconds without a counterexample. This does
 not prove the candidate's response property. The exact formal input and logs
