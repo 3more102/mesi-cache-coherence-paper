@@ -131,6 +131,7 @@ def main():
         DATA / "checkpoint/layout-v2-rider-select-p16/candidate-grant-ready-p16-20270101/progress-snapshot-drt-third-iteration-50pct-20270101/SHA256SUMS",
         DATA / "checkpoint/layout-v2-rider-select-p16/candidate-grant-ready-p16-20270101/progress-snapshot-drt-third-iteration-90pct-20270101/SHA256SUMS",
         DATA / "checkpoint/layout-v2-rider-select-p16/candidate-grant-ready-p16-20270101/progress-snapshot-drt-fourth-iteration-10pct-20270101/SHA256SUMS",
+        DATA / "checkpoint/layout-v2-rider-select-p16/candidate-grant-ready-p16-20270101/progress-snapshot-drt-fourth-iteration-80pct-20270101/SHA256SUMS",
     )
     for manifest in manifests:
         verify_manifest(ROOT / manifest)
