@@ -19,7 +19,8 @@ All default to 0, which reproduces V1.
 - V1 simulation: 207 of 207 runs (`verify.txt`). The prior full mutation suite
   detected 22 of 22 faults; after the ready-path factoring, its
   `hit-during-probe` edit was retargeted and the focused mutant is detected.
-  The full mutation replay on the updated tree remains pending.
+  The full 207-case replay and 22-fault mutation suite subsequently passed in
+  CI at commit `1111c38`.
 - V1 proofs: 69 of 69 jobs (`formal/outcomes.txt`), 2 to 32 cores at small fixed sizes.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
@@ -258,16 +259,28 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
       matched `verify.txt` exactly, and a P2 SESSION=128/LINGER=24 Z3 progress
       proof passed; its input and logs are archived under
       `checkpoint/formal/v2-wip-readyfactor-p2/`.
-      A later corrected route process was lost when the sandbox restarted; no
-      process or `/tmp` output survived, and it produced no usable timing
-      result. Run one fresh P16 route:
-      `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /tmp/v2-layout-p16-readyfactor-restart --jobs 1 --threads 1 --ports 16 --period 1.2 --util 55 --core-only --only directory_session_p16`.
-      The stopped wrong-source attempt is preserved in
-      `checkpoint/layout-v2-readyfactor-aborted-wip-source/`; it contains no
-      valid routed timing result. The WIP regression source list points to
-      `../../../rtl/mesi_scalable.sv`. The pre-fix CI failure was a stale
-      `hit-during-probe` mutation anchor; the focused mutant is now detected in
-      both source trees and current-head CI remains pending.
+       A corrected route process was previously lost when the sandbox
+       restarted; no process or `/tmp` output survived, and it produced no
+       usable timing result. A later clean rerun completed and is archived
+       under `checkpoint/layout-v2-readyfactor-p16/`, including final
+       DEF/SPEF, synthesized/final netlists, route guide, logs, and checksums.
+       At the same 1.2 ns target, it measured -863.8 ps setup slack, +17.6 ps
+       hold slack, 51,766 µm² area, 776,764 µm routed wire, and zero final
+       detailed-route violations. The prior P16 RIDE/session result was
+       -795.0 ps setup slack, +39.9 ps hold slack, 51,419 µm², and 770,368 µm.
+       The ready-factor candidate therefore worsened setup slack by 68.8 ps,
+       area by 347 µm², and routed wire by 6,396 µm. Its critical path moved
+       from `rst` to `req_ready[6]` to an internal path from
+       `g_core[4].l1.out_line[2]` to `g_core[0].l1.out_line[0]`; do not treat
+       this candidate as a timing improvement. The route is one-corner,
+       vectorless, and not signoff. Its exact command and source hashes are in
+       the archive README. The stopped wrong-source attempt remains preserved
+       in `checkpoint/layout-v2-readyfactor-aborted-wip-source/`; it contains
+       no valid routed timing result. The WIP regression source list points to
+       `../../../rtl/mesi_scalable.sv`. The pre-fix CI failure was a stale
+       `hit-during-probe` mutation anchor; the focused mutant is now detected in
+       both source trees. Both GitHub Actions checks passed at commit `1111c38`;
+       the next archival commit will trigger a fresh CI run.
     Summary output `/tmp/v2-layout-core-p8p16.csv` is archived as
     `checkpoint/layout-v2-core-only-p8p16/summary.csv`; per-design
     logs/artifacts were under `/tmp/v2-layout-core-p8p16/`, and stderr was
