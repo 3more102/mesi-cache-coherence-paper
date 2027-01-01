@@ -21,6 +21,8 @@ p.add_argument("--timeout", type=int, default=3000)
 p.add_argument("--progress", action="store_true", help="add the end-to-end response bound")
 p.add_argument("--progress-core", type=int,
                help="restrict the ghost rank/age assertions to one core (requires --progress)")
+p.add_argument("--progress-balanced-peer-max", action="store_true",
+               help="balance the exact contested-bank peer-max reduction (requires --progress)")
 p.add_argument("--solver", choices=("yices", "z3"), default="yices")
 for name, value in dict(PORTS=2, BANKS=1, LINE_WORDS=2, SETS=2, AW=3, DW=2,
                         HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1,
@@ -32,6 +34,8 @@ if a.progress_core is not None:
         p.error("--progress-core requires --progress")
     if not 0 <= a.progress_core < a.PORTS:
         p.error("--progress-core must be in range [0, PORTS)")
+if a.progress_balanced_peer_max and not a.progress:
+    p.error("--progress-balanced-peer-max requires --progress")
 names = "PORTS BANKS LINE_WORDS SETS AW DW HOP MEM_CYCLES GRAIN PROTOCOL HOLD GAP RIDE ORDERED".split()
 params = " ".join(f"-set {n} {getattr(a, n)}" for n in names)
 
@@ -87,6 +91,51 @@ props = (here / "top.svh").read_text()
 cut = props.index("// Select the home")
 top = once(top, "    genvar p,b;", props[:cut] + "    genvar p,b;")
 progress = (here / "progress.svh").read_text() if a.progress else ""
+if a.progress_balanced_peer_max:
+    # Keep the exact maximum while shortening the generated comparator depth.
+    old = """  reg [15:0] most, count;
+  integer n;
+  always @* begin
+    most=0; count=0;
+    for(n=0;n<PORTS;n=n+1) begin
+      if(pend[n] && f_wait[16*(n*BANKS+gb)+:16]>most) most=f_wait[16*(n*BANKS+gb)+:16];
+      count=count+riders[n];
+    end
+  end"""
+    capacity = 1
+    while capacity < a.PORTS:
+        capacity *= 2
+    tree = []
+    previous = []
+    for index in range(capacity):
+        name = f"f_peer_max_0_{index}"
+        value = (
+            f"(pend[{index}] ? f_wait[16*({index}*BANKS+gb)+:16] : 16'd0)"
+            if index < a.PORTS else "16'd0"
+        )
+        tree.append(f"  wire [15:0] {name} = {value};")
+        previous.append(name)
+    level = 1
+    while len(previous) > 1:
+        current = []
+        for index in range(0, len(previous), 2):
+            name = f"f_peer_max_{level}_{index // 2}"
+            left, right = previous[index:index + 2]
+            tree.append(f"  wire [15:0] {name} = {left}>{right} ? {left} : {right};")
+            current.append(name)
+        previous = current
+        level += 1
+    balanced = "\n".join(tree + [
+        "  wire [15:0] most;",
+        f"  assign most = {previous[0]};",
+        "  reg [15:0] count;",
+        "  integer n;",
+        "  always @* begin",
+        "    count=0;",
+        "    for(n=0;n<PORTS;n=n+1) count=count+riders[n];",
+        "  end",
+    ])
+    progress = once(progress, old, balanced)
 if a.progress_core is not None:
     progress = once(
         progress,
@@ -132,6 +181,7 @@ with (out / "sby.log").open("w") as log:
 text = (out / "sby.log").read_text()
 label = f"{a.solver} {a.mode}{' progress' if a.progress else ''}" \
         f"{f' core={a.progress_core}' if a.progress_core is not None else ''}" \
+        f"{' balanced-peer-max' if a.progress_balanced_peer_max else ''}" \
         f" depth={a.depth} mutant={a.mutant} {params.replace('-set ', '')}"
 if a.mode == "cover":
     reached = set(re.findall(r"Reached cover statement in step \d+ at .*?: (\S+)", text))

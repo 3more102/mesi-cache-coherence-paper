@@ -25,7 +25,7 @@ All default to 0, which reproduces V1.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
 - `python3 platform/directory/validate_research_integrity.py` checks the
-  recovered and extended V1 sweeps, the V2 session matrix, thirteen SHA-256
+  recovered and extended V1 sweeps, the V2 session matrix, sixteen SHA-256
   manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
@@ -232,9 +232,17 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    A focused core-0 pilot kept the other local assertions but still timed out
    at step 0 after 120 seconds; its generated input and logs are in
    `checkpoint/formal/b32-focus-core0-120/`. This slice did not demonstrate
-   that assertion count was the primary bottleneck. Do not infer a full P32
-   result from it; pursue a different decomposition or stronger local lemmas
-   before another long solver run.
+   that assertion count was the primary bottleneck. A proof-only
+   `--progress-balanced-peer-max` rewrite then replaced the serial peer-wait
+   maximum with an exact balanced max tree; it changed neither the RTL,
+   assumptions, rank formula nor property. P2/P4 passed with Z3 in about 3/24
+   seconds; P8/P16 passed with Yices in 19/143 seconds. P8 Z3 passed the base
+   case but timed out in induction at 120 seconds. Inputs and logs are in
+   `checkpoint/formal/b32-balanced-peer-max/`; rejected bound/countdown/slicing
+   pilots are in `checkpoint/formal/proof-decomposition-rejected/`. A single
+   P32 Yices run with a 300-second cap is currently in progress; its exact
+   command is recorded in that archive. No P32 liveness result is claimed yet.
+   Do not infer it from the smaller-core proofs.
  2. The matched P8/P16 core-only Nangate45 batch completed at 1.2 ns and 55%
     requested utilization. Setup slack for P8 baseline, P8 RIDE/session, P16
     baseline, and P16 RIDE/session is -187.1, -576.6, -651.0, and -795.0 ps;
