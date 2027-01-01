@@ -21,7 +21,7 @@ All default to 0, which reproduces V1.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
 - `python3 platform/directory/validate_research_integrity.py` checks the
-  recovered and extended V1 sweeps, the V2 session matrix, nine SHA-256
+  recovered and extended V1 sweeps, the V2 session matrix, ten SHA-256
   manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
@@ -217,11 +217,12 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
 1. Expand active-session proofs across 2–32 cores and both RAM modes. The
    P2 `SESSION=128`, `LINGER=24` induction passes with Z3 in both RAM modes;
    P4 Yices/Z3/ABC-PDR attempts time out. The V1 P32 Yices and minimal
-   ABC-PDR attempts also time out without counterexamples; review the rank
-   invariant and proof decomposition. With the physical route complete, make
-   one capped alternate-solver attempt on the same minimal V1 P32 geometry:
-   `python3 platform/directory/formal/run.py --out /tmp/b32-z3-300 --timeout 300 --progress --solver z3 --PORTS 32 --BANKS 1 --SETS 1 --LINE_WORDS 1 --AW 1 --DW 1`.
-   Preserve its generated design and logs whether it proves or times out.
+   ABC-PDR and capped Z3 attempts also time out without counterexamples; the
+   Z3 base case passed but induction reached its 300-second limit at step 0.
+   The exact input, job configuration, and logs are archived in
+   `checkpoint/formal/b32-z3-300/`. Do not repeat the same solver run without
+   changing the proof decomposition; inspect the rank invariant and obligations
+   first.
  2. The matched P8/P16 core-only Nangate45 batch completed at 1.2 ns and 55%
     requested utilization. Setup slack for P8 baseline, P8 RIDE/session, P16
     baseline, and P16 RIDE/session is -187.1, -576.6, -651.0, and -795.0 ps;
