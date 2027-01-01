@@ -1,0 +1,1 @@
+PASS ports=2 words=2 latency=1 seed=1 cycles=1050 grants=455 completions=454 reset_cancels=1 waiting_cancels=4 resets=4 hits=87 writebacks=196 ownerships=274 invalidations=80

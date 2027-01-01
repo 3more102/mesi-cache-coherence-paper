@@ -1,0 +1,13 @@
+PASS ports=2 words=2 latency=1 cycles=23 grants=12 completions=11 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=2 words=2 latency=3 cycles=43 grants=12 completions=11 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=2 words=2 latency=6 cycles=73 grants=12 completions=11 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=2 words=4 latency=1 cycles=23 grants=12 completions=11 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=2 words=4 latency=3 cycles=43 grants=12 completions=11 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=2 words=4 latency=6 cycles=73 grants=12 completions=11 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=4 words=2 latency=1 cycles=27 grants=14 completions=13 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=4 words=2 latency=3 cycles=51 grants=14 completions=13 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=4 words=2 latency=6 cycles=87 grants=14 completions=13 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=4 words=4 latency=1 cycles=27 grants=14 completions=13 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=4 words=4 latency=3 cycles=51 grants=14 completions=13 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+PASS ports=4 words=4 latency=6 cycles=87 grants=14 completions=13 reset_cancels=1 hits=2 writebacks=4 ownerships=4 invalidations=2
+EXPECTED_REJECT mutant-eviction GATE_OUTPUT_MISMATCH
