@@ -1,0 +1,7 @@
+p2-w2-all-address-pattern ports=2 words=2 latency=1 depth=6 PASS
+p2-w4-all-address-pattern ports=2 words=4 latency=1 depth=6 PASS
+p4-w2-directed-eviction ports=4 words=2 latency=1 depth=10 PASS
+p4-w4-directed-eviction ports=4 words=4 latency=1 depth=10 PASS
+p4-w4-directed-sharing ports=4 words=4 latency=1 depth=12 PASS
+mutant-dirty-eviction ports=4 words=4 latency=1 depth=7 EXPECTED_COUNTEREXAMPLE
+mutant-peer-forwarding ports=4 words=4 latency=1 depth=7 EXPECTED_COUNTEREXAMPLE
