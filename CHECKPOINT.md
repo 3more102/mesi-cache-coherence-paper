@@ -21,7 +21,7 @@ All default to 0, which reproduces V1.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
 - `python3 platform/directory/validate_research_integrity.py` checks the
-  recovered and extended V1 sweeps, the V2 session matrix, seven SHA-256
+  recovered and extended V1 sweeps, the V2 session matrix, eight SHA-256
   manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
@@ -227,13 +227,15 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    critical endpoints map from bank 2's `left[1]` to bank 3's `mem[3][1]`,
    and from core 1's `out_left[1]` to `req_ready[1]`; intermediate logic is
    generic. The P16 baseline endpoint is `g_bank[2].bank.mem[3][8]`; its
-   startpoint remains generic. P16 RIDE/session is still active. Do not
-   duplicate the batch.
+   startpoint remains generic. P16 RIDE/session is still active. A completed
+   synthesis log and an incomplete route-log snapshot are preserved under
+   `checkpoint/layout-v2-core-only-p8p16/directory_session_p16/`; neither is
+   final physical evidence. Do not duplicate the batch.
    Summary output is `/tmp/v2-layout-core-p8p16.csv`, per-design
    logs/artifacts are under `/tmp/v2-layout-core-p8p16/`, and stderr is
    `/tmp/v2-layout-core-p8p16.stderr`. Command:
    `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /tmp/v2-layout-core-p8p16 --jobs 1 --threads 1 --ports 8 16 --period 1.2 --util 55 --core-only --only directory_p8 directory_session_p8 directory_p16 directory_session_p16`.
-   Archive its reports only after the process exits and results are checked.
+   Add final reports only after the process exits and results are checked.
 3. Record grant-time rider-batch sizes and bank waiting time before fitting
    the analytical model. Complete the full-text related-work review before
    making any priority claim; the latest review attempt is blocked as noted
