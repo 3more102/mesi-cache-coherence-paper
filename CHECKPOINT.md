@@ -252,22 +252,22 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
      to the outputs; an exhaustive 128-combination predicate check passed.
      The 207-case canonical simulation output matched `verify.txt` exactly,
      and the canonical RTL passed the P2 Z3 progress induction. The physical
-     driver reads its RTL from `checkpoint/v2-wip/`; the same factor is now
-     applied there. The first attempted route used the unmodified WIP copy and
-      was stopped after synthesis, before any routed result. The WIP simulation
-      replay matched `verify.txt` exactly, and a P2 SESSION=128/LINGER=24
-      Z3 progress proof passed; its input and logs are archived under
-      `checkpoint/formal/v2-wip-readyfactor-p2/`. Proceed with one valid
-      P16 reroute:
-     `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /tmp/v2-layout-p16-readyfactor --jobs 1 --threads 1 --ports 16 --period 1.2 --util 55 --core-only --only directory_session_p16`.
-     The stopped preliminary netlist and partial logs are preserved in
-     `checkpoint/layout-v2-readyfactor-aborted-wip-source/`; they contain no
-     valid routed timing result.
-      The pre-fix CI failure was the stale `hit-during-probe` mutation anchor.
-      The focused mutant is now detected; current-head CI is pending.
-      The WIP regression source list now points to `../../../rtl/mesi_scalable.sv`.
-      The focused `hit-during-probe` mutant was detected in both canonical and
-      WIP RTL; the complete current-head CI replay is pending.
+      driver reads its RTL from `checkpoint/v2-wip/`; the same factor is now
+      applied there. The first route used the unmodified WIP copy and stopped
+      after synthesis, before any routed result. The WIP simulation replay
+      matched `verify.txt` exactly, and a P2 SESSION=128/LINGER=24 Z3 progress
+      proof passed; its input and logs are archived under
+      `checkpoint/formal/v2-wip-readyfactor-p2/`.
+      A later corrected route process was lost when the sandbox restarted; no
+      process or `/tmp` output survived, and it produced no usable timing
+      result. Run one fresh P16 route:
+      `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /tmp/v2-layout-p16-readyfactor-restart --jobs 1 --threads 1 --ports 16 --period 1.2 --util 55 --core-only --only directory_session_p16`.
+      The stopped wrong-source attempt is preserved in
+      `checkpoint/layout-v2-readyfactor-aborted-wip-source/`; it contains no
+      valid routed timing result. The WIP regression source list points to
+      `../../../rtl/mesi_scalable.sv`. The pre-fix CI failure was a stale
+      `hit-during-probe` mutation anchor; the focused mutant is now detected in
+      both source trees and current-head CI remains pending.
     Summary output `/tmp/v2-layout-core-p8p16.csv` is archived as
     `checkpoint/layout-v2-core-only-p8p16/summary.csv`; per-design
     logs/artifacts were under `/tmp/v2-layout-core-p8p16/`, and stderr was
