@@ -54,14 +54,16 @@ JOBS=2 bash verify.sh
 python3 mutants.py
 ```
 
-The matched one-corner P16 route is running at the same 1.2 ns target and 55%
-requested utilization as the original route. Its first attempt reached 90%
-before the sandbox restarted; the 70% snapshot is preserved in
-`../layout-v2-rider-select-p16/partial-running-route-20270101/`. The identical
-rerun has entered its second detailed-routing optimization iteration; the
-preserved log snapshot records 10% and 5,972 intermediate violations. Neither
-count is final DRC. Compare timing, area, and wire against the preserved
-baseline only after the route completes.
+The matched one-corner P16 route's first attempt reached 90% before the
+sandbox restarted; its 70% snapshot is preserved in
+`../layout-v2-rider-select-p16/partial-running-route-20270101/`. A later route
+completed and reported -0.7324 ns setup slack, +0.0321 ns hold slack, 53,432
+µm² area, 66% utilization, and zero final detailed-route violations. Its
+temporary output tree was reaped before its final netlist, DEF, SPEF, and raw
+route log could be archived. A same-source reproduction is now writing
+directly into `../layout-v2-rider-select-p16/reproduced-route-20270101/`.
+Treat the captured metrics as provisional until they match that persistent
+artifact-backed run; the target is not met.
 
 ## Intended route command
 

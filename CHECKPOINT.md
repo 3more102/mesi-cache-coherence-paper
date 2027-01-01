@@ -308,13 +308,13 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
         proofs. The corrected full mutation suite passed 35/35; its complete
         output is archived. The first run's stale handover-test anchor and log
         are also preserved, and the test now targets `selected_getm`. The
-        matched one-corner P16 route is running at the original 1.2 ns target
-        and 55% requested utilization. The first attempt reached 90% and 8,136
-        intermediate violations, then its temporary directory was lost on
-        sandbox restart; its 70%/5,406 snapshot is preserved. The identical
-        rerun's saved log reached the second detailed-routing optimization
-        iteration at 10%/5,972 intermediate violations. These are not final DRC
-        results; the rerun's physical result is pending.
+        The first matched P16 attempt's 70%/5,406 snapshot is preserved; it later
+        reached 90%/8,136 before sandbox restart. A later route completed, with
+        captured final log values of -0.7324 ns setup WNS, +0.0321 ns hold WNS,
+        53,432 µm² area, 66% utilization, and zero detailed-route violations.
+        Its `/tmp` tree was reaped before final artifacts were copied, so these
+        values are provisional pending the same-source reproduction now writing
+        directly into `checkpoint/layout-v2-rider-select-p16/reproduced-route-20270101/`.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under
