@@ -217,7 +217,10 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    P2 `SESSION=128`, `LINGER=24` induction passes with Z3 in both RAM modes;
    P4 Yices/Z3/ABC-PDR attempts time out. The V1 P32 Yices and minimal
    ABC-PDR attempts also time out without counterexamples; review the rank
-   invariant and proof decomposition.
+   invariant and proof decomposition. With the physical route complete, make
+   one capped alternate-solver attempt on the same minimal V1 P32 geometry:
+   `python3 platform/directory/formal/run.py --out /tmp/b32-z3-300 --timeout 300 --progress --solver z3 --PORTS 32 --BANKS 1 --SETS 1 --LINE_WORDS 1 --AW 1 --DW 1`.
+   Preserve its generated design and logs whether it proves or times out.
  2. The matched P8/P16 core-only Nangate45 batch completed at 1.2 ns and 55%
     requested utilization. Setup slack for P8 baseline, P8 RIDE/session, P16
     baseline, and P16 RIDE/session is -187.1, -576.6, -651.0, and -795.0 ps;
