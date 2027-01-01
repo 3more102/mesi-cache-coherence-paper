@@ -25,7 +25,7 @@ All default to 0, which reproduces V1.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
 - `python3 platform/directory/validate_research_integrity.py` checks the
-  recovered and extended V1 sweeps, the V2 session matrix, twenty-two SHA-256
+  recovered and extended V1 sweeps, the V2 session matrix, twenty-three SHA-256
   manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
@@ -251,7 +251,11 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    pilots are in `checkpoint/formal/proof-decomposition-rejected/`. The
    bounded P32 Yices run passed its base case but timed out during induction
    at step 0 after 300 seconds, without a counterexample; its exact input and
-   logs are archived. No P32 liveness result is claimed.
+    logs are archived. A separate V2 WIP balanced-max ABC-PDR attempt with
+    SESSION=128/LINGER=24 timed out at 300 seconds in frame 8, also without a
+    proof or counterexample; its exact input and logs are in
+    `checkpoint/formal/v2-rider-select-p32-abcpdr/`. No P32 liveness result is
+    claimed.
    Do not infer it from the smaller-core proofs.
  2. The matched P8/P16 core-only Nangate45 batch completed at 1.2 ns and 55%
     requested utilization. Setup slack for P8 baseline, P8 RIDE/session, P16

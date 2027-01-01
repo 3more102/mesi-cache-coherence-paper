@@ -23,6 +23,12 @@ configurations. Smaller-core results do not imply P32. The P32 attempt's
 generated input and logs are in `p32-yices-timeout/`; it must finish with both
 base and induction PASS before it can be reported as proven.
 
+A separate V2 WIP P32 attempt used the same balanced peer-max decomposition
+with `SESSION=128`, `LINGER=24`, and ABC-PDR. It timed out at 300 seconds in
+frame 8 without a proof or counterexample. Its exact input and logs are
+preserved in `../v2-rider-select-p32-abcpdr/`; this result does not prove V2
+P32 liveness.
+
 ## Reproduction
 
 From the repository root, run `platform/directory/formal/run.py` with
