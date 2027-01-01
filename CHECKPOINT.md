@@ -225,9 +225,11 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    observer now proves P2/RAM=0 with Z3 and P4/RAM=0 at default geometry with
    Yices (70 seconds). It changes no RTL, assumption, rank formula, or
    assertion. Exact inputs and logs are archived in
-   `checkpoint/formal/v2-session128-balanced-max/`; P8 and larger remain
-   unproven. A bounded P8 Yices attempt with the same decomposition is
-   currently running. The V1 P32 Yices and minimal
+   `checkpoint/formal/v2-session128-balanced-max/`; a bounded P8 Yices attempt
+   passed the base case but timed out during induction at 300 seconds without
+   a counterexample. Its exact input and logs are archived; P8 is unproven, and
+   P16/P32 have not been attempted with this V2 decomposition. The V1 P32
+   Yices and minimal
    ABC-PDR and capped Z3 attempts also time out without counterexamples; the
    Z3 base case passed but induction reached its 300-second limit at step 0.
    The exact input, job configuration, and logs are archived in

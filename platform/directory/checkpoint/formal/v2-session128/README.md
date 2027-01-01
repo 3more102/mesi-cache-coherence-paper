@@ -28,8 +28,10 @@ input and solver output are archived in
 and the exact command. Applying the same exact reduction proves P4 with Yices
 at the default two-bank geometry in 70 seconds; its input and logs are archived
 beside the P2 run. These proofs establish only their fixed configurations and
-do not prove P8 or larger. A separate bounded P8 Yices attempt using the same
-balanced reduction is in progress; its result will be archived independently.
+do not prove P8 or larger. A separate P8 Yices attempt using the same balanced
+reduction passed its base case but timed out during induction at 300 seconds
+without a counterexample; it is archived in
+`v2-session128-balanced-max/p8-yices-timeout/`.
 
 Reproduction commands from the repository root:
 

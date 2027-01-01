@@ -11,6 +11,7 @@ maximum pending-peer wait is replaced by an exact balanced binary max tree.
 |---:|---|---|---:|---|
 | 2 | Z3 | Minimal, one bank, RAM=0 | 60 s | PASS, base case and induction, 11 s |
 | 4 | Yices | Default, two banks, RAM=0 | 300 s | PASS, base case and induction, 70 s |
+| 8 | Yices | Default datapath, two banks, RAM=0 | 300 s | Base case PASS; induction timed out, no counterexample |
 
 These prove only their fixed parameterizations.
 
@@ -42,6 +43,19 @@ Unspecified options use runner defaults, including two words per line,
 `HOP=2`, and `MEM_CYCLES=8`. Yices passed the base case and induction in 70
 seconds. The exact generated input and logs are in `p4-yices-defaults/`.
 
+### P8 attempt
+
+```sh
+python3 platform/directory/checkpoint/v2-wip/formal/run.py \
+  --out /tmp/v2-balanced-max-p8-yices --timeout 300 \
+  --progress --progress-balanced-peer-max --solver yices \
+  --PORTS 8 --BANKS 2 --SESSION 128 --LINGER 24 --RIDE 3 --RAM 0
+```
+
+The base case passed; induction timed out at step 0 after 300 seconds without
+a counterexample. The exact input and logs are in `p8-yices-timeout/`. This is
+inconclusive and does not prove P8.
+
 ## Source hashes
 
 The run used these V2 work-in-progress sources:
@@ -57,7 +71,7 @@ d2da8207fffff11f4b3414901da92a27f5556c3f60d5f82e79dbb3b174d52c83  platform/direc
 eff3a3979e2996675086ff08f19ca079dccb9232650faacd3908c7121807355f  platform/directory/checkpoint/v2-wip/mesi_directory.sv
 ```
 
-The bounded P8 Yices attempt is in progress; it is not implied by either
-passing result. The balanced reduction only rewrites a proof observer. Pads
-to the next power-of-two port count use zero leaves, and each real leaf uses
-zero when its peer is not pending, preserving the original maximum exactly.
+The balanced reduction only rewrites a proof observer. Pads to the next
+power-of-two port count use zero leaves, and each real leaf uses zero when its
+peer is not pending, preserving the original maximum exactly. P8 timed out;
+P16/P32 have not been tried with this V2 transformation.
