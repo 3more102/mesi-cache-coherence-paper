@@ -21,7 +21,7 @@ All default to 0, which reproduces V1.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
 - `python3 platform/directory/validate_research_integrity.py` checks the
-  recovered and extended V1 sweeps, the V2 session matrix, eight SHA-256
+  recovered and extended V1 sweeps, the V2 session matrix, nine SHA-256
   manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
@@ -218,25 +218,26 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    P4 Yices/Z3/ABC-PDR attempts time out. The V1 P32 Yices and minimal
    ABC-PDR attempts also time out without counterexamples; review the rank
    invariant and proof decomposition.
-2. The matched P8/P16 core-only Nangate45 batch is active at the same 1.2 ns
-   target and 55% requested utilization as P4. P8 baseline, P8 RIDE/session,
-   and P16 baseline routes finished with -187.1 ps, -576.6 ps, and -651.0 ps
-   setup slack; all are archived under
-   `checkpoint/layout-v2-core-only-p8p16/`. The P8 comparison changes both
-   `RIDE` and session settings, so it is not a session-only ablation. P8
-   critical endpoints map from bank 2's `left[1]` to bank 3's `mem[3][1]`,
-   and from core 1's `out_left[1]` to `req_ready[1]`; intermediate logic is
-   generic. The P16 baseline endpoint is `g_bank[2].bank.mem[3][8]`; its
-   startpoint remains generic. P16 RIDE/session is still active. A completed
-   synthesis log and incomplete route-log snapshots are preserved under
-   `checkpoint/layout-v2-core-only-p8p16/directory_session_p16/`; the route
-   snapshots are incomplete and are not final physical evidence. Do not
-   duplicate the batch.
-   Summary output is `/tmp/v2-layout-core-p8p16.csv`, per-design
-   logs/artifacts are under `/tmp/v2-layout-core-p8p16/`, and stderr is
-   `/tmp/v2-layout-core-p8p16.stderr`. Command:
+ 2. The matched P8/P16 core-only Nangate45 batch completed at 1.2 ns and 55%
+    requested utilization. Setup slack for P8 baseline, P8 RIDE/session, P16
+    baseline, and P16 RIDE/session is -187.1, -576.6, -651.0, and -795.0 ps;
+    all final artifacts are archived under
+    `checkpoint/layout-v2-core-only-p8p16/`. The P8 comparison changes both
+    `RIDE` and session settings, so it is not a session-only ablation. P8
+    critical endpoints map from bank 2's `left[1]` to bank 3's `mem[3][1]`,
+    and from core 1's `out_left[1]` to `req_ready[1]`; intermediate logic is
+    generic. The P16 baseline endpoint is `g_bank[2].bank.mem[3][8]`; its
+    startpoint remains generic. The P16 RIDE/session critical path is the
+    reset-to-ready I/O path `rst` → `req_ready[6]`, including a reset fanout
+    of 480 and L1 arbitration logic; it is not the data-merge path. Earlier
+    partial logs remain alongside final outputs for provenance. Analyze this
+    path before any new route run; all four miss the 1.2 ns target.
+    Summary output `/tmp/v2-layout-core-p8p16.csv` is archived as
+    `checkpoint/layout-v2-core-only-p8p16/summary.csv`; per-design
+    logs/artifacts were under `/tmp/v2-layout-core-p8p16/`, and stderr was
+    `/tmp/v2-layout-core-p8p16.stderr`. Command:
    `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /tmp/v2-layout-core-p8p16 --jobs 1 --threads 1 --ports 8 16 --period 1.2 --util 55 --core-only --only directory_p8 directory_session_p8 directory_p16 directory_session_p16`.
-   Add final reports only after the process exits and results are checked.
+    No duplicate route is needed.
 3. Record grant-time rider-batch sizes and bank waiting time before fitting
    the analytical model. Complete the full-text related-work review before
    making any priority claim; the latest review attempt is blocked as noted

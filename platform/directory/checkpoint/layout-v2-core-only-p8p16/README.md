@@ -1,13 +1,13 @@
-# Partial matched P8/P16 core-only Nangate45 route
+# Matched P8/P16 core-only Nangate45 routes (WIP)
 
-This directory is a WIP checkpoint from the four-design batch. At this
-checkpoint, the P8 default-directory and RIDE/session routes and P16
-default-directory route have finished. Their route logs contain
-`RESULT vias_wires done`, their detailed-route DRC reports are empty, and the
-flow reported zero router violations. The P16 RIDE/session route is still
-active; do not launch a duplicate batch. Partial route-log snapshots and the
-completed synthesis log are preserved under `directory_session_p16/` as WIP,
-not as final physical evidence.
+This directory contains final route evidence for all four designs in the
+batch. Every route log contains `RESULT vias_wires done`, every detailed-route
+DRC report is empty, and the flow reported zero router violations. These are
+comparative one-corner results, not signoff. Two partial route-log snapshots
+are retained alongside the completed P16 session route under
+`directory_session_p16/` for provenance.
+The machine-readable four-route summary is [`summary.csv`](summary.csv), with
+its own hash manifest.
 
 ## Completed P8 default-directory result (`RIDE=0`, sessions off)
 
@@ -58,6 +58,35 @@ The setup-critical path is register-to-register, from generic mapped register
 are not fully mapped to RTL. This route misses the 1.2 ns target by 651.0 ps.
 `directory_p16/` preserves final DEF/SPEF, synthesis and route logs, the empty
 DRC report, and its hash manifest.
+
+## Completed P16 RIDE/session result
+
+This variant uses `RIDE=3`, `SESSION=128`, and `LINGER=24`. It changes both
+RIDE and session settings relative to the baseline, so it is not a
+session-only ablation.
+
+| Metric | Result |
+|---|---:|
+| Target period | 1.2000 ns |
+| Setup slack | -0.7950 ns |
+| Hold slack | +0.0399 ns |
+| Achieved period | 1.9950 ns |
+| Maximum frequency | 501.3 MHz |
+| Area | 51,419 µm² |
+| Reported utilization | 65% |
+| Routed wire length | 770,368 µm |
+| Router violations | 0 |
+| Vectorless dynamic power | 42.8847 mW |
+| Vectorless leakage power | 1.1828 mW |
+
+The setup-critical path is a reset-to-ready I/O path from input `rst` to
+output `req_ready[6]`, not an internal data-merge path. The report shows
+`rst` driving a high-fanout buffer tree (fanout 480) and L1 arbitration logic.
+In RTL, `req_ready` is derived from `want_core` and `pr_ready`, both gated by
+`rst` (`dir_l1.sv`). The 0.795 ns miss includes the flow's 0.240 ns input and
+0.240 ns output delays. `directory_session_p16/` preserves final DEF/SPEF, the
+completed route and synthesis logs, the empty DRC report, both earlier partial
+route-log snapshots, and a SHA-256 manifest. Vectorless power is not signoff.
 
 ## Completed P8 RIDE/session result
 
