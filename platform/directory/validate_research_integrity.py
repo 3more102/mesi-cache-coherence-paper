@@ -99,6 +99,7 @@ def main():
         DATA / "checkpoint/formal/b32-z3-300/SHA256SUMS",
         DATA / "checkpoint/formal/b32-focus-core0-120/SHA256SUMS",
         DATA / "checkpoint/formal/v2-session128-p2-ram1/SHA256SUMS",
+        DATA / "checkpoint/formal/v2-wip-readyfactor-p2/SHA256SUMS",
         DATA / "checkpoint/proto-directory-snapshot-20270101/SHA256SUMS",
         DATA / "checkpoint/layout-v2-core-only-p8p16/directory_p8/SHA256SUMS",
         DATA / "checkpoint/layout-v2-core-only-p8p16/directory_session_p8/SHA256SUMS",

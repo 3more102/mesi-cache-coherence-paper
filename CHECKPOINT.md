@@ -24,7 +24,7 @@ All default to 0, which reproduces V1.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
 - `python3 platform/directory/validate_research_integrity.py` checks the
-  recovered and extended V1 sweeps, the V2 session matrix, twelve SHA-256
+  recovered and extended V1 sweeps, the V2 session matrix, thirteen SHA-256
   manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
@@ -254,16 +254,20 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
      and the canonical RTL passed the P2 Z3 progress induction. The physical
      driver reads its RTL from `checkpoint/v2-wip/`; the same factor is now
      applied there. The first attempted route used the unmodified WIP copy and
-     was stopped after synthesis, before any routed result. Run the WIP
-     simulation replay and P2 session proof before one valid P16 reroute:
+      was stopped after synthesis, before any routed result. The WIP simulation
+      replay matched `verify.txt` exactly, and a P2 SESSION=128/LINGER=24
+      Z3 progress proof passed; its input and logs are archived under
+      `checkpoint/formal/v2-wip-readyfactor-p2/`. Proceed with one valid
+      P16 reroute:
      `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /tmp/v2-layout-p16-readyfactor --jobs 1 --threads 1 --ports 16 --period 1.2 --util 55 --core-only --only directory_session_p16`.
      The stopped preliminary netlist and partial logs are preserved in
      `checkpoint/layout-v2-readyfactor-aborted-wip-source/`; they contain no
      valid routed timing result.
       The pre-fix CI failure was the stale `hit-during-probe` mutation anchor.
       The focused mutant is now detected; current-head CI is pending.
-      The WIP regression source list now points to `../../../rtl/mesi_scalable.sv`;
-      the WIP replay and session proof are still pending.
+      The WIP regression source list now points to `../../../rtl/mesi_scalable.sv`.
+      The focused `hit-during-probe` mutant was detected in both canonical and
+      WIP RTL; the complete current-head CI replay is pending.
     Summary output `/tmp/v2-layout-core-p8p16.csv` is archived as
     `checkpoint/layout-v2-core-only-p8p16/summary.csv`; per-design
     logs/artifacts were under `/tmp/v2-layout-core-p8p16/`, and stderr was
