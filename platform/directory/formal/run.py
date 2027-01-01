@@ -19,12 +19,19 @@ p.add_argument("--depth", type=int, default=2)
 p.add_argument("--mutant", choices=("none", *MUTATIONS), default="none")
 p.add_argument("--timeout", type=int, default=3000)
 p.add_argument("--progress", action="store_true", help="add the end-to-end response bound")
+p.add_argument("--progress-core", type=int,
+               help="restrict the ghost rank/age assertions to one core (requires --progress)")
 p.add_argument("--solver", choices=("yices", "z3"), default="yices")
 for name, value in dict(PORTS=2, BANKS=1, LINE_WORDS=2, SETS=2, AW=3, DW=2,
                         HOP=1, MEM_CYCLES=0, GRAIN=1, PROTOCOL=1,
                         HOLD=0, GAP=0, RIDE=3, ORDERED=0).items():
     p.add_argument("--" + name, type=int, default=value)
 a = p.parse_args()
+if a.progress_core is not None:
+    if not a.progress:
+        p.error("--progress-core requires --progress")
+    if not 0 <= a.progress_core < a.PORTS:
+        p.error("--progress-core must be in range [0, PORTS)")
 names = "PORTS BANKS LINE_WORDS SETS AW DW HOP MEM_CYCLES GRAIN PROTOCOL HOLD GAP RIDE ORDERED".split()
 params = " ".join(f"-set {n} {getattr(a, n)}" for n in names)
 
@@ -80,6 +87,17 @@ props = (here / "top.svh").read_text()
 cut = props.index("// Select the home")
 top = once(top, "    genvar p,b;", props[:cut] + "    genvar p,b;")
 progress = (here / "progress.svh").read_text() if a.progress else ""
+if a.progress_core is not None:
+    progress = once(
+        progress,
+        "if(st!=0) assert(f_rank>=1 && age+f_rank<=FK);",
+        f"if(st!=0 && gp=={a.progress_core}) assert(f_rank>=1 && age+f_rank<=FK);",
+    )
+    progress = once(
+        progress,
+        "if(st!=0) assert(age<FK);",
+        f"if(st!=0 && gp=={a.progress_core}) assert(age<FK);",
+    )
 top = once(top, "endmodule", props[cut:] + progress + "\nendmodule")
 
 out = a.out.resolve()
@@ -112,7 +130,9 @@ with (out / "sby.log").open("w") as log:
     code = subprocess.run(["sby", "-f", "job.sby"], cwd=out, stdout=log,
                           stderr=subprocess.STDOUT).returncode
 text = (out / "sby.log").read_text()
-label = f"{a.solver} {a.mode}{' progress' if a.progress else ''} depth={a.depth} mutant={a.mutant} {params.replace('-set ', '')}"
+label = f"{a.solver} {a.mode}{' progress' if a.progress else ''}" \
+        f"{f' core={a.progress_core}' if a.progress_core is not None else ''}" \
+        f" depth={a.depth} mutant={a.mutant} {params.replace('-set ', '')}"
 if a.mode == "cover":
     reached = set(re.findall(r"Reached cover statement in step \d+ at .*?: (\S+)", text))
     label += f" covers={len(reached)}"

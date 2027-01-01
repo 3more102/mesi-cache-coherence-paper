@@ -222,7 +222,12 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    The exact input, job configuration, and logs are archived in
    `checkpoint/formal/b32-z3-300/`. Do not repeat the same solver run without
    changing the proof decomposition; inspect the rank invariant and obligations
-   first.
+   first. Structurally, each per-core bound reads a home-bank `f_busy`, whose
+   contested-bank branch takes a max over pending cores' `f_wait` values. This
+   wide coupling is a proof-slicing hypothesis, not a confirmed timeout cause.
+   The next bounded pilot isolates only core 0's ghost rank/age assertions:
+   `python3 platform/directory/formal/run.py --out /tmp/b32-focus-core0-120 --timeout 120 --progress --progress-core 0 --solver z3 --PORTS 32 --BANKS 1 --SETS 1 --LINE_WORDS 1 --AW 1 --DW 1`.
+   A selected-core result alone is not a complete P32 proof.
  2. The matched P8/P16 core-only Nangate45 batch completed at 1.2 ns and 55%
     requested utilization. Setup slack for P8 baseline, P8 RIDE/session, P16
     baseline, and P16 RIDE/session is -187.1, -576.6, -651.0, and -795.0 ps;
