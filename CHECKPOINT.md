@@ -165,9 +165,10 @@ An extended V1 proof matrix was stopped on purpose after 34 jobs, all passing
   cycle, latency and fairness tables, a scoped related-work section, two
   paired-seed SVG charts, a banked-architecture and grant-time-service
   diagram, Locality-Aware results with explicit scope limits, ordered-RIDE
-  and ownership-hold ablations, and a V2 line-session protocol diagram. The
-  analytical model is in `research/analytical-model.md`. V2 pilot findings
-  remain in a separate WIP note and are not folded into V1.
+  and ownership-hold ablations, a V2 line-session protocol diagram, and a
+  clearly separated V2 physical implementation table. The analytical model is
+  in `research/analytical-model.md`. V2 pilot findings remain in a separate
+  WIP section and are not folded into the V1 measurements.
 - The completed 7,870-row recovery used an immutable copy of V1 commit
   `4e8c70c`; only the CSV display format in the testbench changed. The
   row-by-row validator passed before the recovered file replaced the active

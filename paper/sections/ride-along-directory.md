@@ -295,6 +295,28 @@ The V2 protocol-state diagram is
 [`figures/v2-session-path.svg`](../figures/v2-session-path.svg). It documents
 the still-experimental session extension, not the V1 results above.
 
+## Physical implementation (V2, WIP)
+
+The completed core-only Nangate45 routes use a 1.2 ns target, 55% requested
+utilization, and one typical process corner. The comparison variant enables
+both `RIDE=3` and `SESSION=128/LINGER=24`, so it does not isolate the physical
+cost of sessions.
+
+| Cores | Configuration | Setup slack / achieved period | Area | Routed wire | Vectorless dynamic / leakage |
+|---:|---|---:|---:|---:|---:|
+| 8 | `RIDE=0`, sessions off | -187.1 ps / 1.3871 ns | 25,143 µm² | 278,886 µm | 21.4584 / 0.5583 mW |
+| 8 | `RIDE=3`, `SESSION=128`, `LINGER=24` | -576.6 ps / 1.7766 ns | 28,482 µm² | 334,753 µm | 23.5251 / 0.6467 mW |
+| 16 | `RIDE=0`, sessions off | -651.0 ps / 1.8510 ns | 47,896 µm² | 722,473 µm | 40.6190 / 1.1034 mW |
+| 16 | `RIDE=3`, `SESSION=128`, `LINGER=24` | -795.0 ps / 1.9950 ns | 51,419 µm² | 770,368 µm | 42.8847 / 1.1828 mW |
+
+All four routes report zero router violations and empty detailed-route DRC
+reports; none meets 1.2 ns. At P16, the RIDE/session variant's worst path is
+`rst` input to `req_ready[6]` output through the high-fanout reset tree and L1
+arbitration logic (fanout 480), not the data-merge path. The reported power is
+vectorless with fixed activity and is not signoff. Final DEF/SPEF, logs,
+per-design hashes, and the machine-readable summary are archived in the
+[matched P8/P16 route checkpoint](../../platform/directory/checkpoint/layout-v2-core-only-p8p16/README.md).
+
 ## Limitations and evidence status
 
 All performance results here come from synthetic request streams, a
