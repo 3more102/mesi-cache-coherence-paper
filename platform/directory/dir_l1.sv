@@ -72,9 +72,10 @@ module dir_l1 #(
         fsm==READY && (GAP==0 || quiet<GAP);
 
     // The probe wins unless it also won the previous contested cycle.
-    wire want_core=!rst && fsm==READY && req_valid;
-    assign pr_ready=!rst && pr_valid && !gr_valid && !defer && !(core_turn && want_core);
-    assign req_ready=want_core && !pr_ready;
+    wire want_core=fsm==READY && req_valid;
+    wire want_probe=pr_valid && !gr_valid && !defer;
+    assign pr_ready=!rst && want_probe && !(core_turn && want_core);
+    assign req_ready=!rst && want_core && (core_turn || !want_probe);
     wire hit=state[rset]!=I && tags[rset]==rline;
     assign local_hit=req_ready && hit && (!req_write || state[rset]>=E);
     wire victim_dirty=!hit && state[rset]==M;
