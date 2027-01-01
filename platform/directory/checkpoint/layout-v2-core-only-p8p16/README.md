@@ -5,7 +5,7 @@ checkpoint, the P8 default-directory and RIDE/session routes and P16
 default-directory route have finished. Their route logs contain
 `RESULT vias_wires done`, their detailed-route DRC reports are empty, and the
 flow reported zero router violations. The P16 RIDE/session route is still
-active; do not launch a duplicate batch. Its current route-log snapshot and
+active; do not launch a duplicate batch. Partial route-log snapshots and the
 completed synthesis log are preserved under `directory_session_p16/` as WIP,
 not as final physical evidence.
 

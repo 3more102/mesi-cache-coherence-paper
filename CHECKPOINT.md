@@ -228,9 +228,10 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    and from core 1's `out_left[1]` to `req_ready[1]`; intermediate logic is
    generic. The P16 baseline endpoint is `g_bank[2].bank.mem[3][8]`; its
    startpoint remains generic. P16 RIDE/session is still active. A completed
-   synthesis log and an incomplete route-log snapshot are preserved under
-   `checkpoint/layout-v2-core-only-p8p16/directory_session_p16/`; neither is
-   final physical evidence. Do not duplicate the batch.
+   synthesis log and incomplete route-log snapshots are preserved under
+   `checkpoint/layout-v2-core-only-p8p16/directory_session_p16/`; the route
+   snapshots are incomplete and are not final physical evidence. Do not
+   duplicate the batch.
    Summary output is `/tmp/v2-layout-core-p8p16.csv`, per-design
    logs/artifacts are under `/tmp/v2-layout-core-p8p16/`, and stderr is
    `/tmp/v2-layout-core-p8p16.stderr`. Command:
