@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Parameterized experimental snooping model. Supported configurations: 2 or 4 ports.
+// Parameterized experimental snooping model. Supported configurations: 2, 4 or 8 ports.
 // One globally outstanding accepted request. Each L1: 4 sets, 2 or 4 words/line.
 module mesi_multi #(parameter integer PORTS=2, BUS_CYCLES=3, LINE_WORDS=2)(
  input wire clk, rst,
@@ -19,8 +19,8 @@ module mesi_multi #(parameter integer PORTS=2, BUS_CYCLES=3, LINE_WORDS=2)(
  // Only the supported geometries below can reach a simulation clock edge.
  localparam integer GEOMETRY_WORDS=(LINE_WORDS==2 || LINE_WORDS==4) ? LINE_WORDS : 2;
  generate
-  if ((PORTS!=2 && PORTS!=4) || (LINE_WORDS!=2 && LINE_WORDS!=4)) begin : unsupported_configuration
-   initial $fatal(1,"MESI_PARAMETER_CONTRACT: PORTS=%0d LINE_WORDS=%0d; both must be 2 or 4",PORTS,LINE_WORDS);
+  if ((PORTS!=2 && PORTS!=4 && PORTS!=8) || (LINE_WORDS!=2 && LINE_WORDS!=4)) begin : unsupported_configuration
+   initial $fatal(1,"MESI_PARAMETER_CONTRACT: PORTS=%0d LINE_WORDS=%0d; PORTS must be 2, 4 or 8; LINE_WORDS must be 2 or 4",PORTS,LINE_WORDS);
   end
  endgenerate
  localparam integer OFFSET=$clog2(GEOMETRY_WORDS);

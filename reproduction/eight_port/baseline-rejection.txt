@@ -1,0 +1,4 @@
+Baseline parent: 52efb6ec92aacbf7293616d5caf295a0cd591910
+PORTS=8 LINE_WORDS=4 BUS_CYCLES=3
+FATAL: MESI_PARAMETER_CONTRACT: PORTS=8 LINE_WORDS=4; both must be 2 or 4
+Time: 0 Scope: protocol_scoreboard.dut.unsupported_configuration

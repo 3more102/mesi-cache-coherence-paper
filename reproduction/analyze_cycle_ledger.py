@@ -39,7 +39,7 @@ def parse_rows(f,ports):
         yield r
 
 def analyze(f,*,ports,words,latency,bursts,random_cycles):
-    if ports not in (2,4) or words not in (2,4) or latency not in (1,3,6):
+    if ports not in (2,4,8) or words not in (2,4) or latency not in (1,3,6):
         raise LedgerError("unsupported capture configuration")
     if type(bursts) is not int or bursts<1 or type(random_cycles) is not int or random_cycles<1:
         raise LedgerError("invalid capture workload bounds")
@@ -181,7 +181,7 @@ def analyze(f,*,ports,words,latency,bursts,random_cycles):
         round_no=i//ports
         check(p==i%ports and ac==first+i*interval,last_cycle,"analytic saturation round-robin interval mismatch")
         expected_wait=p*interval if round_no==0 else (ports-1)*interval
-        expected_addr=(p+4*((round_no+1)%2))*words
+        expected_addr=(p+max(4,ports)*((round_no+1)%2))*words
         check((wait,service,eviction,wr,a,own,copies,hit)==(expected_wait,2*latency,1,1,expected_addr,1,0,0),
               last_cycle,"analytic saturated transaction mismatch")
         check(done==ac+2*latency,last_cycle,"analytic completion mismatch")

@@ -42,3 +42,13 @@ native cycle traces, then verifies long asymmetric contention, wait bounds,
 response/service timing, reset cancellations and event conservation.
 Run `bash reproduce_cycle_ledger.sh`; original paper results and RTL are
 unchanged. This is synthetic simulation evidence, not processor timing.
+
+## Experimental eight-port snooping extension
+
+The [eight-port qualification](reproduction/eight_port/README.md) expands the
+simulation parameter contract from 2/4 ports to 2/4/8, still with 2/4 words per
+line and one globally outstanding accepted request. Run
+`bash reproduce_eight_port.sh` and `bash reproduce_parameter_contract.sh`.
+The original paper data and historical results remain unchanged; the additional
+native comparisons do not establish unbounded formal equivalence, timing,
+hardware performance or support for other parameters.

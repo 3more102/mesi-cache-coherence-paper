@@ -61,8 +61,8 @@ module cycle_ledger #(
   $fdisplay(fd,"cycle,phase,reset,req,wr,addr,data,ready,prebusy,valid,response,postbusy,ownership,invalidation,writeback,local_hit,copies");
   random_word=32'h9e3779b9 ^ SEED;
   repeat(3) @(negedge clk);rst=0;
-  // Warm one private dirty line per port. Distinct sets prevent inter-port
-  // interference. Round robin turn returns to zero after the warm-up batch.
+  // Warm one private dirty line per port. Distinct line IDs prevent inter-port
+  // sharing, even when separate L1s use matching set indices. Round robin turn returns to zero after the warm-up batch.
   for(p=0;p<PORTS;p++) begin
    req[p]=1;wr[p]=1;addr[6*p+:6]=p*LINE_WORDS;data[32*p+:32]=32'hA1000000+p;
   end
@@ -76,7 +76,7 @@ module cycle_ledger #(
    for(p=0;p<PORTS;p++) if(!req[p] && !outstanding[p] && issued[p]<BURSTS) begin
     issued[p]++;
     req[p]=1;wr[p]=1;
-    addr[6*p+:6]=(p+4*(issued[p]%2))*LINE_WORDS;
+    addr[6*p+:6]=(p+((PORTS>4)?PORTS:4)*(issued[p]%2))*LINE_WORDS;
     data[32*p+:32]=32'hC0000000+(p<<16)+issued[p];
    end
    @(negedge clk);req=req&~accepted;

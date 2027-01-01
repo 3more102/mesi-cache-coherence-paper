@@ -1,0 +1,13 @@
+MATCH baseline/run.sh
+MATCH baseline/run_bursts.sh
+MATCH baseline/run_contention.sh
+MATCH baseline/run_tag_trace.sh
+MATCH run_baseline_equivalence.sh
+MATCH run_scale.sh
+MATCH run_independent.sh
+MATCH run_negative_controls.sh
+MATCH run_pure_false_sharing.sh
+MATCH run_independent_wide.sh
+MATCH protocol_scoreboard (24 configurations/seeds)
+MATCH protocol_mutants (6 intended negative controls)
+MATCH external cycle ledger and native fairness controls

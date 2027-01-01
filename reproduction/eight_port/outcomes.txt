@@ -1,0 +1,94 @@
+PASS ports=8 words=2 latency=1 seed=1 cycles=3861 accepts=1704 completes=1701 canceled=3 multi=2513 evict=235 dirtyread=180 upgrade=28 localE=6 inv_events=361 inv_copies=501 hits=319 states=123552 tags=93420 cache_words=186840 memory_words=247104 wait_checks=17386 clean_invariant_checks=247104
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=2 latency=1 bursts=32 random_cycles=5000 seed=1 cycles=6566 live_resets=13
+PASS ports=8 words=2 latency=1 cycles=6566 accepts=3153 completes=3140 canceled=13 canceled_offers=38 live_resets=13 max_wait=21 bound=23 max_intervening=7 saturated_cycles=768 saturated_transactions=256 interval=3 inv_events=525 inv_copies=708 writeback=984 hits=453
+DIGEST 8-2-1-1 trace=955902fda46b26728e6bc19dd0dd05d8dfa4b3ae8009cfd7c3826f872c31b2a0 ledger=3afe66685234b7a432c356b3a0396941bc315065245c4f9ae182741583552347
+PASS ports=8 words=2 latency=1 seed=173 cycles=3868 accepts=1722 completes=1719 canceled=3 multi=2513 evict=235 dirtyread=186 upgrade=39 localE=10 inv_events=360 inv_copies=507 hits=348 states=123776 tags=96342 cache_words=192684 memory_words=247552 wait_checks=17385 clean_invariant_checks=247552
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=2 latency=1 bursts=32 random_cycles=5000 seed=173 cycles=6560 live_resets=13
+PASS ports=8 words=2 latency=1 cycles=6560 accepts=3145 completes=3132 canceled=13 canceled_offers=32 live_resets=13 max_wait=21 bound=23 max_intervening=7 saturated_cycles=768 saturated_transactions=256 interval=3 inv_events=518 inv_copies=691 writeback=971 hits=436
+DIGEST 8-2-1-173 trace=fe338d5a5b39c054de9767c655b86c7863e8d029a5282989c7049bc9fce39097 ledger=1ed6da1d6017f834360aee33185c29fb3b57fc91546e40e122ed494371b233bb
+PASS ports=8 words=2 latency=1 seed=353 cycles=3860 accepts=1726 completes=1723 canceled=3 multi=2513 evict=209 dirtyread=191 upgrade=25 localE=7 inv_events=370 inv_copies=510 hits=338 states=123520 tags=92058 cache_words=184116 memory_words=247040 wait_checks=17369 clean_invariant_checks=247040
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=2 latency=1 bursts=32 random_cycles=5000 seed=353 cycles=6561 live_resets=13
+PASS ports=8 words=2 latency=1 cycles=6561 accepts=3146 completes=3133 canceled=13 canceled_offers=32 live_resets=13 max_wait=21 bound=23 max_intervening=7 saturated_cycles=768 saturated_transactions=256 interval=3 inv_events=551 inv_copies=718 writeback=986 hits=452
+DIGEST 8-2-1-353 trace=5873a44fad854472b9b5c784b75cd6d069a19d21ffaac8f70047b009d48306ab ledger=d2b00c3b4801b0d65365807c9262707330dbbaa16030262938801030484400ea
+PASS ports=8 words=2 latency=3 seed=1 cycles=4420 accepts=1105 completes=1102 canceled=3 multi=2524 evict=115 dirtyread=91 upgrade=17 localE=4 inv_events=174 inv_copies=233 hits=292 states=141440 tags=111285 cache_words=222570 memory_words=282880 wait_checks=17509 clean_invariant_checks=282880
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=2 latency=3 bursts=32 random_cycles=5000 seed=1 cycles=8116 live_resets=13
+PASS ports=8 words=2 latency=3 cycles=8116 accepts=1987 completes=1974 canceled=13 canceled_offers=48 live_resets=13 max_wait=49 bound=55 max_intervening=7 saturated_cycles=1792 saturated_transactions=256 interval=7 inv_events=229 inv_copies=318 writeback=565 hits=363
+DIGEST 8-2-3-1 trace=db505aaf859088297482d8c851fff44525952b25dea9e103c0c5ed4de5d2c4ff ledger=9ee396b0bf6cedb9ae067e68a193dbf833292eca24afb0d4f39ae7e65cb31f07
+PASS ports=8 words=2 latency=3 seed=173 cycles=4416 accepts=1122 completes=1119 canceled=3 multi=2526 evict=111 dirtyread=95 upgrade=22 localE=6 inv_events=179 inv_copies=251 hits=312 states=141312 tags=112771 cache_words=225542 memory_words=282624 wait_checks=17528 clean_invariant_checks=282624
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=2 latency=3 bursts=32 random_cycles=5000 seed=173 cycles=8123 live_resets=13
+PASS ports=8 words=2 latency=3 cycles=8123 accepts=1957 completes=1944 canceled=13 canceled_offers=47 live_resets=13 max_wait=49 bound=55 max_intervening=7 saturated_cycles=1792 saturated_transactions=256 interval=7 inv_events=223 inv_copies=318 writeback=571 hits=332
+DIGEST 8-2-3-173 trace=f2d94817ab0b7b5e7c267840dc6e73f063314277907e227b1f349d2e07df93f1 ledger=91f0bdeb6c71edab19ce31975564bbdb1cfe261a627faee4b2743054fd237ba3
+PASS ports=8 words=2 latency=3 seed=353 cycles=4418 accepts=1118 completes=1115 canceled=3 multi=2525 evict=108 dirtyread=95 upgrade=11 localE=4 inv_events=178 inv_copies=246 hits=303 states=141376 tags=108904 cache_words=217808 memory_words=282752 wait_checks=17517 clean_invariant_checks=282752
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=2 latency=3 bursts=32 random_cycles=5000 seed=353 cycles=8117 live_resets=13
+PASS ports=8 words=2 latency=3 cycles=8117 accepts=1952 completes=1939 canceled=13 canceled_offers=46 live_resets=13 max_wait=49 bound=55 max_intervening=7 saturated_cycles=1792 saturated_transactions=256 interval=7 inv_events=254 inv_copies=358 writeback=574 hits=338
+DIGEST 8-2-3-353 trace=d86c0a8f056b53af7d918f2bffb463c2a5296d797fc31e1d45befa46529b8b22 ledger=07ad67dc3a2157a6c667c5a819d4cab9037603a8110095b6e1e5c02a629885f8
+PASS ports=8 words=2 latency=6 seed=1 cycles=5261 accepts=857 completes=854 canceled=3 multi=2540 evict=69 dirtyread=54 upgrade=10 localE=3 inv_events=86 inv_copies=117 hits=279 states=168352 tags=135551 cache_words=271102 memory_words=336704 wait_checks=17598 clean_invariant_checks=336704
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=2 latency=6 bursts=32 random_cycles=5000 seed=1 cycles=10494 live_resets=13
+PASS ports=8 words=2 latency=6 cycles=10494 accepts=1480 completes=1467 canceled=13 canceled_offers=58 live_resets=13 max_wait=91 bound=103 max_intervening=7 saturated_cycles=3328 saturated_transactions=256 interval=13 inv_events=115 inv_copies=174 writeback=400 hits=310
+DIGEST 8-2-6-1 trace=d55232a9f3449851d6922dd0c11b70cadbfb38de1dcf70ca7be174ab61b45777 ledger=2840958e99ebf40310605918c3ca5212df8fed5b6b928e889cbf6301c4a327a0
+PASS ports=8 words=2 latency=6 seed=173 cycles=5276 accepts=866 completes=863 canceled=3 multi=2543 evict=64 dirtyread=57 upgrade=12 localE=5 inv_events=105 inv_copies=151 hits=282 states=168832 tags=137037 cache_words=274074 memory_words=337664 wait_checks=17640 clean_invariant_checks=337664
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=2 latency=6 bursts=32 random_cycles=5000 seed=173 cycles=10475 live_resets=13
+PASS ports=8 words=2 latency=6 cycles=10475 accepts=1476 completes=1463 canceled=13 canceled_offers=54 live_resets=13 max_wait=91 bound=103 max_intervening=7 saturated_cycles=3328 saturated_transactions=256 interval=13 inv_events=104 inv_copies=164 writeback=404 hits=297
+DIGEST 8-2-6-173 trace=c1afda2bd545f38bfe0050857141bfd08786e87e4cd155a173162833291343b2 ledger=2219ff13fdb5ea26aee0fe583681b8ad53caae8a9c5d40b8f0453ddd56805975
+PASS ports=8 words=2 latency=6 seed=353 cycles=5246 accepts=866 completes=863 canceled=3 multi=2537 evict=62 dirtyread=56 upgrade=8 localE=3 inv_events=102 inv_copies=142 hits=285 states=167872 tags=132322 cache_words=264644 memory_words=335744 wait_checks=17609 clean_invariant_checks=335744
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=2 latency=6 bursts=32 random_cycles=5000 seed=353 cycles=10487 live_resets=13
+PASS ports=8 words=2 latency=6 cycles=10487 accepts=1461 completes=1448 canceled=13 canceled_offers=61 live_resets=13 max_wait=91 bound=103 max_intervening=7 saturated_cycles=3328 saturated_transactions=256 interval=13 inv_events=107 inv_copies=165 writeback=419 hits=303
+DIGEST 8-2-6-353 trace=bc3ded8d41b874cb937616986c9405c7bb3af61f8c6ca712c4769fb791e3152f ledger=fc8ebffd78be6ec69a39e07b3fd4e8c41ce70c75d22dd648253c121db551529c
+PASS ports=8 words=4 latency=1 seed=1 cycles=3728 accepts=1753 completes=1750 canceled=3 multi=2512 evict=153 dirtyread=220 upgrade=49 localE=3 inv_events=478 inv_copies=697 hits=468 states=119296 tags=76930 cache_words=307720 memory_words=238592 wait_checks=17379 clean_invariant_checks=238592
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=4 latency=1 bursts=32 random_cycles=5000 seed=1 cycles=6430 live_resets=13
+PASS ports=8 words=4 latency=1 cycles=6430 accepts=3261 completes=3248 canceled=13 canceled_offers=34 live_resets=13 max_wait=21 bound=23 max_intervening=7 saturated_cycles=768 saturated_transactions=256 interval=3 inv_events=664 inv_copies=936 writeback=922 hits=684
+DIGEST 8-4-1-1 trace=f830706f1e33699e3e548e58574830d74bd55d8c12842fdc7b023986c3b17caf ledger=b04c3588d6f656a31851ad95bcb446cae5d50ad85fecf705a319fd6d81f9d577
+PASS ports=8 words=4 latency=1 seed=173 cycles=3728 accepts=1767 completes=1764 canceled=3 multi=2511 evict=136 dirtyread=250 upgrade=58 localE=3 inv_events=490 inv_copies=717 hits=479 states=119296 tags=77101 cache_words=308404 memory_words=238592 wait_checks=17364 clean_invariant_checks=238592
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=4 latency=1 bursts=32 random_cycles=5000 seed=173 cycles=6433 live_resets=13
+PASS ports=8 words=4 latency=1 cycles=6433 accepts=3245 completes=3232 canceled=13 canceled_offers=33 live_resets=13 max_wait=21 bound=23 max_intervening=7 saturated_cycles=768 saturated_transactions=256 interval=3 inv_events=683 inv_copies=954 writeback=958 hits=660
+DIGEST 8-4-1-173 trace=ac1c9ef6f195ea19aea00242c021f934177b04a1e79030e49ed25aa11bbc09bb ledger=0e5c463347009adc8a0e07f3f81964fc4173e8791a6f45e624564d04e648708a
+PASS ports=8 words=4 latency=1 seed=353 cycles=3731 accepts=1777 completes=1774 canceled=3 multi=2511 evict=126 dirtyread=250 upgrade=42 localE=5 inv_events=470 inv_copies=697 hits=486 states=119392 tags=77741 cache_words=310964 memory_words=238784 wait_checks=17357 clean_invariant_checks=238784
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=4 latency=1 bursts=32 random_cycles=5000 seed=353 cycles=6432 live_resets=13
+PASS ports=8 words=4 latency=1 cycles=6432 accepts=3267 completes=3254 canceled=13 canceled_offers=34 live_resets=13 max_wait=21 bound=23 max_intervening=7 saturated_cycles=768 saturated_transactions=256 interval=3 inv_events=735 inv_copies=1009 writeback=930 hits=677
+DIGEST 8-4-1-353 trace=fb1cc5688f0defa79ebbe7b4e74a9081cebf14856c5717550e540a91216ae7b4 ledger=92a196955d23c2370fa65efea423ea381e0f4b84e2c12c24b6d81799d66425a1
+PASS ports=8 words=4 latency=3 seed=1 cycles=4032 accepts=1140 completes=1137 canceled=3 multi=2526 evict=78 dirtyread=112 upgrade=24 localE=2 inv_events=231 inv_copies=333 hits=431 states=129024 tags=83305 cache_words=333220 memory_words=258048 wait_checks=17513 clean_invariant_checks=258048
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=4 latency=3 bursts=32 random_cycles=5000 seed=1 cycles=7725 live_resets=13
+PASS ports=8 words=4 latency=3 cycles=7725 accepts=2024 completes=2011 canceled=13 canceled_offers=46 live_resets=13 max_wait=49 bound=55 max_intervening=7 saturated_cycles=1792 saturated_transactions=256 interval=7 inv_events=301 inv_copies=425 writeback=569 hits=512
+DIGEST 8-4-3-1 trace=65ea07cf8f6db344b5c894be0a87f6fe788120209a7daaeb5c58e875045b9774 ledger=58bd752e85070a1a65c658c86fb323086c12b73ff2322dd609c4813dd6e844c1
+PASS ports=8 words=4 latency=3 seed=173 cycles=4033 accepts=1153 completes=1150 canceled=3 multi=2527 evict=69 dirtyread=129 upgrade=33 localE=2 inv_events=249 inv_copies=364 hits=439 states=129056 tags=85524 cache_words=342096 memory_words=258112 wait_checks=17525 clean_invariant_checks=258112
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=4 latency=3 bursts=32 random_cycles=5000 seed=173 cycles=7729 live_resets=13
+PASS ports=8 words=4 latency=3 cycles=7729 accepts=2035 completes=2022 canceled=13 canceled_offers=36 live_resets=13 max_wait=49 bound=55 max_intervening=7 saturated_cycles=1792 saturated_transactions=256 interval=7 inv_events=327 inv_copies=492 writeback=570 hits=510
+DIGEST 8-4-3-173 trace=935c6f9b0a97617c43c7e220526193b3518d9e349b3d05557c63a4723deaccb1 ledger=a8498330c1a490963afa34107a8e49450fdc072534bd6e7c16a439ff710c7ca1
+PASS ports=8 words=4 latency=3 seed=353 cycles=4030 accepts=1147 completes=1144 canceled=3 multi=2518 evict=70 dirtyread=118 upgrade=21 localE=3 inv_events=225 inv_copies=341 hits=433 states=128960 tags=86171 cache_words=344684 memory_words=257920 wait_checks=17491 clean_invariant_checks=257920
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=4 latency=3 bursts=32 random_cycles=5000 seed=353 cycles=7729 live_resets=13
+PASS ports=8 words=4 latency=3 cycles=7729 accepts=2012 completes=1999 canceled=13 canceled_offers=47 live_resets=13 max_wait=49 bound=55 max_intervening=7 saturated_cycles=1792 saturated_transactions=256 interval=7 inv_events=337 inv_copies=476 writeback=562 hits=492
+DIGEST 8-4-3-353 trace=c3c3dcef8e7aebd57233836b17dde8429076fd38e69e512423b41ea2d958aaf7 ledger=568093d580fa516c915aae6609ed3aaacc1c64f9be1caa1ddbe6dcab5ac09c29
+PASS ports=8 words=4 latency=6 seed=1 cycles=4484 accepts=884 completes=881 canceled=3 multi=2537 evict=51 dirtyread=67 upgrade=16 localE=1 inv_events=125 inv_copies=183 hits=422 states=143488 tags=95159 cache_words=380636 memory_words=286976 wait_checks=17587 clean_invariant_checks=286976
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=4 latency=6 bursts=32 random_cycles=5000 seed=1 cycles=9702 live_resets=13
+PASS ports=8 words=4 latency=6 cycles=9702 accepts=1502 completes=1489 canceled=13 canceled_offers=56 live_resets=13 max_wait=91 bound=103 max_intervening=7 saturated_cycles=3328 saturated_transactions=256 interval=13 inv_events=157 inv_copies=227 writeback=411 hits=438
+DIGEST 8-4-6-1 trace=e57469c7888e523742aea73bc93074e145e15c80963d6520eeb1d5da4ef60cce ledger=1478c9ae6d7e34a7be85840fc56935d153c1a6f1f10b76ff545717e5660ff1e8
+PASS ports=8 words=4 latency=6 seed=173 cycles=4502 accepts=890 completes=887 canceled=3 multi=2543 evict=39 dirtyread=76 upgrade=23 localE=1 inv_events=139 inv_copies=213 hits=414 states=144064 tags=100790 cache_words=403160 memory_words=288128 wait_checks=17637 clean_invariant_checks=288128
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=4 latency=6 bursts=32 random_cycles=5000 seed=173 cycles=9695 live_resets=13
+PASS ports=8 words=4 latency=6 cycles=9695 accepts=1501 completes=1488 canceled=13 canceled_offers=59 live_resets=13 max_wait=91 bound=103 max_intervening=7 saturated_cycles=3328 saturated_transactions=256 interval=13 inv_events=164 inv_copies=246 writeback=416 hits=439
+DIGEST 8-4-6-173 trace=3391fef268290034ed9d53d4a533f5500ae18b1a61123f7ff46b1cbf78ea6e87 ledger=759713aaa4a0d555ee36373994c8a425db5753280d0dd75ea0157381bd39d2eb
+PASS ports=8 words=4 latency=6 seed=353 cycles=4476 accepts=882 completes=879 canceled=3 multi=2547 evict=44 dirtyread=67 upgrade=11 localE=3 inv_events=126 inv_copies=195 hits=414 states=143232 tags=94739 cache_words=378956 memory_words=286464 wait_checks=17647 clean_invariant_checks=286464
+EIGHT_PORT_COVERAGE max_copies=7 completed=ff written=ff read=ff
+CAPTURE ports=8 words=4 latency=6 bursts=32 random_cycles=5000 seed=353 cycles=9673 live_resets=13
+PASS ports=8 words=4 latency=6 cycles=9673 accepts=1493 completes=1480 canceled=13 canceled_offers=57 live_resets=13 max_wait=91 bound=103 max_intervening=7 saturated_cycles=3328 saturated_transactions=256 interval=13 inv_events=163 inv_copies=239 writeback=412 hits=439
+DIGEST 8-4-6-353 trace=f7417fce141b5616f51c80cee3fd24b47692dbc0e2a68a29ef1d76af74fa7d0f ledger=9df96fcfe5391e4b08b6ec7ec93822f216de57952d9b77946d2e126ac3e52974
+REJECT ignore-upper-four-sharers EVENT cycle=50 got=1/1/0/0/4 expected=1/1/0/0/7
+REJECT truncate-seven-invalidation-copies EVENT cycle=50 got=1/1/0/0/3 expected=1/1/0/0/7
+REJECT truncate-upper-port-arbitration GRANT cycle=27 got=00000000 expected=00010000
+REJECT ignore-upper-four-invalidations STATE cycle=50 port=4 set=0 got=1 expected=0

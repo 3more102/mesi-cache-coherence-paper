@@ -23,7 +23,7 @@ module parameter_contract #(
   end
   if(resp_valid[0] !== 1'b1) $fatal(1,"no response");
   $display("RESPONSE ports=%0d words=%0d bus=%0d cycles=%0d data=%h",PORTS,LINE_WORDS,BUS_CYCLES,latency,resp_data[0+:32]);
-  if(PORTS!=2 && PORTS!=4 || LINE_WORDS!=2 && LINE_WORDS!=4)
+  if(PORTS!=2 && PORTS!=4 && PORTS!=8 || LINE_WORDS!=2 && LINE_WORDS!=4)
    $fatal(1,"unsupported configuration reached response");
   if(resp_data[0+:32] !== 32'd0 || latency!=(BUS_CYCLES<1?1:BUS_CYCLES))
    $fatal(1,"incorrect supported read");

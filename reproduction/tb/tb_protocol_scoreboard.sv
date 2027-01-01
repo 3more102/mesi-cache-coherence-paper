@@ -29,6 +29,8 @@ module protocol_scoreboard #(
  integer accepts=0,completions=0,canceled=0,reset_events=0;
  integer multi_offers=0,dirty_evictions=0,dirty_reads=0,upgrades=0,local_e_writes=0;
  integer inv_events=0,inv_copies=0,local_hits=0,state_checks=0,data_checks=0,memory_checks=0;
+ integer max_copies=0;
+ reg [PORTS-1:0] completed_ports=0, written_ports=0, read_ports=0;
  integer evict_resets=0,snoop_resets=0,wait_checks=0,tag_checks=0,invariant_checks=0;
  reg [PORTS-1:0] held_req=0,held_wr=0;
  reg [6*PORTS-1:0] held_addr=0;
@@ -152,9 +154,12 @@ module protocol_scoreboard #(
    if(response[32*p_owner+:32]!==expected_response)
     $fatal(1,"DATA cycle=%0d port=%0d got=%h expected=%h",cycles,p_owner,response[32*p_owner+:32],expected_response);
    completions++;
+   completed_ports[p_owner]=1;
+   if(p_write) written_ports[p_owner]=1; else read_ports[p_owner]=1;
   end
   if(expected_inv) inv_events++;
   inv_copies+=expected_copies;
+  if(expected_copies>max_copies) max_copies=expected_copies;
   if(expected_hit) local_hits++;
 
   // Compare complete directory/cache valid contents/backing memory on every
@@ -274,6 +279,12 @@ module protocol_scoreboard #(
   $display("PASS ports=%0d words=%0d latency=%0d seed=%0d cycles=%0d accepts=%0d completes=%0d canceled=%0d multi=%0d evict=%0d dirtyread=%0d upgrade=%0d localE=%0d inv_events=%0d inv_copies=%0d hits=%0d states=%0d tags=%0d cache_words=%0d memory_words=%0d wait_checks=%0d clean_invariant_checks=%0d",
       PORTS,LINE_WORDS,BUS_CYCLES,SEED,cycles,accepts,completions,canceled,multi_offers,dirty_evictions,dirty_reads,
       upgrades,local_e_writes,inv_events,inv_copies,local_hits,state_checks,tag_checks,data_checks,memory_checks,wait_checks,invariant_checks);
+  if(PORTS==8) begin
+   if(max_copies!=PORTS-1 || completed_ports!={PORTS{1'b1}} ||
+      written_ports!={PORTS{1'b1}} || read_ports!={PORTS{1'b1}})
+    $fatal(1,"EIGHT_PORT_COVERAGE max_copies=%0d completed=%h written=%h read=%h",max_copies,completed_ports,written_ports,read_ports);
+   $display("EIGHT_PORT_COVERAGE max_copies=%0d completed=%h written=%h read=%h",max_copies,completed_ports,written_ports,read_ports);
+  end
   $finish;
  end
  initial begin #5000000;$fatal(1,"watchdog timeout");end
