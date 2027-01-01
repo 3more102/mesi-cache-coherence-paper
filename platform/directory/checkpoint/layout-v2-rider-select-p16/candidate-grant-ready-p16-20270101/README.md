@@ -5,11 +5,15 @@
 The isolated candidate route is running with the same Nangate45 P16 flow and
 constraints as the baseline reproduction in
 `../reproduced-route-20270101/`. Its output is written directly to this
-directory. OpenROAD is in placement/setup repair; detailed routing has not yet
-started. The current point-in-time files are preserved in
-`progress-snapshot-post-place-20270101/`. Intermediate setup or router
-violations are not final timing or DRC. Final timing, area, utilization,
-routed wire, power, and DRT results remain pending until the flow exits.
+directory. OpenROAD has initialized the global-route guide, but no detailed-
+routing iteration has begun. The post-place and pre-DRT log snapshots are in
+`progress-snapshot-post-place-20270101/` and
+`progress-snapshot-pre-drt-20270101/`. The synthesized `net.v` and global
+`route.guide` match the baseline artifacts byte for byte; their SHA-256 hashes
+and references are recorded in the pre-DRT snapshot README, and identical
+copies are not duplicated. Intermediate setup or router violations are not
+final timing or DRC. Final timing, area, utilization, routed wire, power, and
+DRT results remain pending until the flow exits.
 
 ## Candidate and source
 
