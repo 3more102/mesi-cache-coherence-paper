@@ -334,8 +334,18 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
          area increases 2,013 µm² and wire increases 65,936 µm. The complete
          route log, final DEF/SPEF/netlists, summary, empty DRC report, and
          checksums are archived. This one-corner vectorless flow is not
-         signoff. The isolated grant-ready candidate still needs its matched
-         route before timing conclusions.
+         signoff. The isolated grant-ready rewrite has now completed a matched
+         route with exit_code=0 and zero final DRT violations. Its summary
+         matches the one-hot baseline row: -732.4 ps setup, +32.1 ps hold,
+         1.9324 ns achieved period (517.5 MHz derived), 53,432 um2, 836,304 um
+         routed wire, and 43.7690 / 1.2274 mW vectorless dynamic/leakage. It
+         still misses 1.2 ns by 732.4 ps and is physically neutral: final DEF,
+         netlists, guide, and DRC match; SPEF differs only in its generated
+         DATE header. Full outputs and SHA-256 manifest are in the
+         [candidate archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-grant-ready-20270101/platform/directory/checkpoint/layout-v2-rider-select-p16/candidate-grant-ready-p16-20270101/README.md).
+         Continue with a distinct optimization on the measured line-match,
+         eligibility, and rider cone; do not describe zero DRT as LVS or
+         foundry signoff.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under

@@ -318,9 +318,20 @@ worst setup path runs from `g_bank[3].bank.line[2]` to `req_ready[1]`.
 The 1.2 ns target is missed by 0.732391 ns. Its final netlist, DEF, SPEF,
 route/timing log, empty DRC report, summary, and checksums are in the
 [persistent P16 route archive](../../platform/directory/checkpoint/layout-v2-rider-select-p16/reproduced-route-20270101/README.md).
-The route is one-corner and vectorless; zero detailed-route violations do not
-imply LVS or foundry signoff. The grant-ready candidate is a separate,
-unmeasured physical run and is not included in this table.
+
+A separately routed grant-ready gating rewrite completed with zero final
+detailed-route violations and the same P16 summary metrics as the one-hot
+selector row: -732.4 ps setup slack, +32.1 ps hold slack, 1.9324 ns achieved
+period, 53,432 µm² area, 836,304 µm routed wire, and 43.7690 / 1.2274 mW
+vectorless dynamic / leakage power. Its `final.def`, `final.v`, `net.v`,
+`route.guide`, and empty DRC report are byte-identical to the baseline
+reproduction; the extracted SPEF differs only in its generated date header.
+The rewrite therefore did not change the mapped or physical implementation
+and did not improve timing. Its final logs, netlist, DEF, SPEF, summary, and
+SHA-256 manifest are in the
+[grant-ready P16 archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-grant-ready-20270101/platform/directory/checkpoint/layout-v2-rider-select-p16/candidate-grant-ready-p16-20270101/README.md).
+Both routes remain one-corner, vectorless experiments; zero detailed-route
+violations do not imply LVS or foundry signoff.
 
 For the original P16 RIDE/session row, the worst path is `rst` input to
 `req_ready[6]` output through the high-fanout reset tree and L1 arbitration
