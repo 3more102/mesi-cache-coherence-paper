@@ -308,7 +308,8 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
         proofs. The corrected full mutation suite passed 35/35; its complete
         output is archived. The first run's stale handover-test anchor and log
         are also preserved, and the test now targets `selected_getm`. The
-        matched physical route remains unstarted.
+        matched one-corner P16 route is running at the original 1.2 ns target
+        and 55% requested utilization; its result is not yet available.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under

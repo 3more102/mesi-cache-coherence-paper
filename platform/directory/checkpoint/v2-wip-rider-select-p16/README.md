@@ -41,7 +41,7 @@ preserves that ordering. Its source SHA-256 is
   completing. The failed harness output is preserved as
   `mutation-anchor-failure.txt`; the anchor now targets `selected_getm`, and
   the corrected suite passed 35/35. Its full output is archived as
-  `mutation-suite-output.txt`. No new route has been started.
+  `mutation-suite-output.txt`.
 - An earlier highest-index implementation failed exact-output comparison and
   is preserved with its full source, reference/output matrices, and diff in
   `rejected-highest-index/`. It has no physical result and is rejected.
@@ -54,8 +54,10 @@ JOBS=2 bash verify.sh
 python3 mutants.py
 ```
 
-Next: launch the matched P16 route and compare it with the original physical
-result.
+The matched one-corner P16 route is running at the same 1.2 ns target and 55%
+requested utilization as the original route. Its result is pending.
+After it completes, compare timing, area, and wire against the preserved
+baseline.
 
 ## Intended route command
 
