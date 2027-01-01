@@ -2,6 +2,7 @@
 """Generate and execute an isolated adaptive coherence formal job."""
 import argparse
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -81,7 +82,12 @@ bridge.sv
                   else "assert(phase==SRC);")
         lines = [i for i, line in enumerate((out / "bridge.sv").read_text().splitlines(), 1)
                  if target in line]
-        if len(lines) != 1 or f"bridge.sv:{lines[0]}." not in fail.read_text():
+        # Yosys can attribute an assertion to a multi-line source span
+        # beginning on the preceding statement. Match the reported span,
+        # not the internal assertion ID or just its starting line.
+        spans = re.findall(r"at (?:[^\s]*\/)?bridge\.sv:(\d+)\.\d+-(\d+)\.\d+", fail.read_text())
+        if len(lines) != 1 or not any(int(lo) <= lines[0] <= int(hi)
+                                      for lo, hi in spans):
             raise RuntimeError("mutant failed at an unexpected assertion")
         print(f"DETECTED {a.mutant}: counterexample retained")
         return
