@@ -5,9 +5,11 @@
 The isolated candidate route is running with the same Nangate45 P16 flow and
 constraints as the baseline reproduction in
 `../reproduced-route-20270101/`. Its output is written directly to this
-directory. Intermediate router violations, if present, are not final DRC.
-Final timing, area, utilization, routed wire, power, and DRT results remain
-pending until the flow exits.
+directory. OpenROAD is in placement/setup repair; detailed routing has not yet
+started. The current point-in-time files are preserved in
+`progress-snapshot-post-place-20270101/`. Intermediate setup or router
+violations are not final timing or DRC. Final timing, area, utilization,
+routed wire, power, and DRT results remain pending until the flow exits.
 
 ## Candidate and source
 
