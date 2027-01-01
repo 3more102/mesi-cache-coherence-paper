@@ -1,0 +1,14 @@
+# Candidate route checkpoint: third DRT iteration at 90%
+
+At capture, the third detailed-routing optimization iteration had reached 90%
+and reported 5,986 intermediate violations. It had not completed; this count
+is not final DRC.
+
+The route log at this point is preserved as `route.log.snapshot`. Final timing,
+DRT, area, utilization, wire, and power remain pending.
+
+The candidate synthesized netlist and global route guide are byte-identical
+to the baseline artifacts. Their hashes and references are recorded in
+`../progress-snapshot-drt-start-20270101/README.md`; identical files are not
+duplicated. The candidate source hash is
+`b5865ea601ddc0628d764a4580720c40a0e9d50111d4d74770f7eef8c55c6b71`.
