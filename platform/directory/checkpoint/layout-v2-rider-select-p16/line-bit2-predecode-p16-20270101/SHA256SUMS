@@ -1,4 +1,4 @@
-0d9e70691247a995603f9dd3fbfecfaeea8649cbf3bbac78e33912b5ff8cde64  ./README.md
+263567dbc532489421f3b55dd7bb41db56f20b32fde4663fe5ef66fdb1b9820f  ./README.md
 c03221ea2e7facc2db5f9af6033b72061bccb1e5d20adc8d2a2c8437615cf238  ./formal/full-proof-attempt/p2-pdr/job.sby
 196c53f224661468ba30a484a4b7d53aa54bba350fbca5ab86bbed1632548088  ./formal/full-proof-attempt/p2-pdr/job/engine_0/logfile.txt
 ae67f192791cf26310c74c3c01b73dff99b2edb1fb5322a08016ce878a73e044  ./formal/full-proof-attempt/p2-pdr/status
@@ -29,5 +29,6 @@ f65868bf0a0aec69e3bc2e4d2e9e81e5dd8dd9fe340d9f194ea0b00f2584a546  ./formal/invar
 c618dd14645ee40ddb9f5f50881fe1a7b78e81797bb929555882534d2bc1ade6  ./formal/invariant-proof/line_bit2/src/dir_bank.sv
 4d489b9bfaac73d73a64a4023bf4d947ca1d4216d9f72864c97bfb6a2bc07d56  ./formal/invariant-proof/line_bit2/status
 606f0731f83dbaf0ca47723a09314c7d058a8b3885eb2c8206a8e91df1241764  ./formal/invariant-proof/line_bit2/status.sqlite
+b58089b9ccde2e2ae4e7183e29889f1e50b4e240a93f3b3d4528d83cecf038ae  ./progress-snapshot-placement-1/route.log
 d44d86b1777f7962d5957955d485aa99eba27911656424489ca70907b20cc22e  ./synth/directory_session_p16/net.v
 7df908548e1ef2e3fa3c9c5706f2ef89489b78b7038b0109573416ce9c950d08  ./synth/directory_session_p16/synth.log

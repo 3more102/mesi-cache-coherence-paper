@@ -1,6 +1,6 @@
 # P16 line-bit predecode candidate — WIP
 
-**Physical routing has not started.** This isolated candidate changes the
+**The physical route is in progress; do not rerun it while active.** This isolated candidate changes the
 measured `g_bank[3].bank.line[2]` comparison on the critical path to
 `req_ready[1]`. Instead of recomputing that equality from the binary `line[2]`
 state, each bank keeps a two-bit one-hot copy, updated on reset and whenever
@@ -37,10 +37,18 @@ Neither produced a reachable counterexample. These attempts are preserved in
 `formal/full-proof-attempt/`. No end-to-end response proof is claimed for this
 candidate.
 
-## Next measurement
+## Active run checkpoint
 
-After the focused equivalence and synthesis checks above, run the matched P16
-route with the original constraints:
+The route was launched once after confirming no matching OpenROAD process and an
+empty output directory. The immutable log snapshot in
+`progress-snapshot-placement-1/` was captured at 18:49 UTC during detailed
+placement. It contains intermediate placement information only, not final
+timing or DRT results. The live `directory_session_p16/` output is mutable and
+is excluded from `SHA256SUMS` until the run exits.
+
+## Route command
+
+The active run uses the original matched P16 constraints:
 
 ```sh
 python3 platform/directory/checkpoint/v2-wip/layout.py \
