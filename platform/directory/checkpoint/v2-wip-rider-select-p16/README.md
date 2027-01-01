@@ -37,13 +37,16 @@ preserves that ordering. Its source SHA-256 is
 - Directed session mutations passed for RAM=0 and RAM=1.
 - The 207-case replay matched `verify.txt` byte for byte; the complete output
   is archived as `verify-output.txt`. The separate full fault-injection suite
-  remains to be run. No new route has been started.
+  first stopped at a stale text anchor for `handover-without-store`, before
+  completing. The failed harness output is preserved as
+  `mutation-anchor-failure.txt`; the anchor now targets `selected_getm`, and
+  the corrected suite is being rerun. No new route has been started.
 - An earlier highest-index implementation failed exact-output comparison and
   is preserved with its full source, reference/output matrices, and diff in
   `rejected-highest-index/`. It has no physical result and is rejected.
 
-Next: run the full fault-injection suite. If it passes, launch the matched P16
-route and compare it with the original physical result.
+Next: require the corrected full fault-injection suite to pass. If it passes,
+launch the matched P16 route and compare it with the original physical result.
 
 ## Intended route command
 

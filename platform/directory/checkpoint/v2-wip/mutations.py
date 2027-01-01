@@ -33,7 +33,7 @@ MUTATIONS = {
     "session-keeps-old-owner": (BANK, "closed<=0;\n                    owned[x]<=0;", "closed<=0;"),
     "handover-forgets-owner": (BANK, "closed<=0; riders<=0;\n                    owned[x]<=1;", "closed<=0; riders<=0;"),
     "handover-names-wrong-owner": (BANK, "info_we=1; info_d=rider;", "info_we=1; info_d=src;"),
-    "handover-without-store": (BANK, "(ride_set & ~ride_bit)==0 && rq_type[2*rider+:2]==GETM;", "(ride_set & ~ride_bit)==0;"),
+    "handover-without-store": (BANK, "&& selected_getm;", ";"),
     # Storage in RAM.
     "ram-reads-previous-request": (BANK, "wire [AW-OFF-1:0] next_line=rq_line[(AW-OFF)*choice+:AW-OFF];", "wire [AW-OFF-1:0] next_line=line;"),
     "ram-entry-not-forwarded": (BANK, "assign entry=fsm!=LOOKUP ? now :", "assign entry="),
