@@ -239,9 +239,10 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
    seconds; P8/P16 passed with Yices in 19/143 seconds. P8 Z3 passed the base
    case but timed out in induction at 120 seconds. Inputs and logs are in
    `checkpoint/formal/b32-balanced-peer-max/`; rejected bound/countdown/slicing
-   pilots are in `checkpoint/formal/proof-decomposition-rejected/`. A single
-   P32 Yices run with a 300-second cap is currently in progress; its exact
-   command is recorded in that archive. No P32 liveness result is claimed yet.
+   pilots are in `checkpoint/formal/proof-decomposition-rejected/`. The
+   bounded P32 Yices run passed its base case but timed out during induction
+   at step 0 after 300 seconds, without a counterexample; its exact input and
+   logs are archived. No P32 liveness result is claimed.
    Do not infer it from the smaller-core proofs.
  2. The matched P8/P16 core-only Nangate45 batch completed at 1.2 ns and 55%
     requested utilization. Setup slack for P8 baseline, P8 RIDE/session, P16

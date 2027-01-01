@@ -16,11 +16,12 @@ formula, or assertion.
 | 8 | Yices | 120 s | PASS, 19 s |
 | 16 | Yices | 180 s | PASS, 143 s |
 | 8 | Z3 | 120 s | Base case PASS; induction timed out, no counterexample |
-| 32 | Yices | 300 s | In progress when this checkpoint was prepared |
+| 32 | Yices | 300 s | Base case PASS; induction timed out without a counterexample |
 
 The P2/P4/P8/P16 runs prove the unchanged bounded-rank assertions for those
-configurations. Smaller-core results do not imply P32. The P32 run must finish
-with both base and induction PASS before it can be reported as proven.
+configurations. Smaller-core results do not imply P32. The P32 attempt's
+generated input and logs are in `p32-yices-timeout/`; it must finish with both
+base and induction PASS before it can be reported as proven.
 
 ## Reproduction
 
