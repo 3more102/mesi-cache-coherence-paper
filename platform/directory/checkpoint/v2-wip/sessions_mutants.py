@@ -13,7 +13,7 @@ mutations = {
         "end else if(stay) begin\n                    closed<=0;",
     ),
     "handover-without-store": (
-        "&& rq_type[2*rider+:2]==GETM;",
+        "&& selected_getm;",
         ";",
     ),
 }

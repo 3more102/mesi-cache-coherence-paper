@@ -299,6 +299,15 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
        `hit-during-probe` mutation anchor; the focused mutant is now detected in
        both source trees. Both GitHub Actions checks passed at commit `1111c38`;
        the next archival commit will trigger a fresh CI run.
+        The mapped P16 path was traced from `g_core[4].l1.out_line[2]` through
+        bank 3's line comparison and closed/rider eligibility into
+        `g_core[0].l1.out_line[0]`. A WIP one-hot rider-selector rewrite now
+        preserves the original lowest-index priority. Its P2 progress proof
+        passed, but that is not an equivalence proof; the exact 207-case replay
+        is in progress and no route has been run. The earlier highest-index
+        variant changed 50 workload outputs despite all assertions passing; its
+        source, full output, reference, and diff are archived under
+        `checkpoint/v2-wip-rider-select-p16/rejected-highest-index/`.
     Summary output `/tmp/v2-layout-core-p8p16.csv` is archived as
     `checkpoint/layout-v2-core-only-p8p16/summary.csv`; per-design
     logs/artifacts were under `/tmp/v2-layout-core-p8p16/`, and stderr was

@@ -66,11 +66,13 @@ module dir_bank #(
     // line complete first, one per cycle. The winner goes last. The set is
     // fixed on the first grant cycle, so the winner cannot be starved.
     wire [PORTS-1:0] elig;
-    reg [PORTS-1:0] riders, ride_bit;
-    reg [PW-1:0] rider;
+    reg [PORTS-1:0] riders;
+    wire [PORTS-1:0] ride_bit;
     reg closed;
-    integer e;
     genvar g;
+    genvar pick_core;
+    genvar index_bit;
+    genvar encoded_core;
     generate for(g=0;g<PORTS;g=g+1) begin : g_elig
         assign elig[g]=RIDE!=0 && rq_valid[g] && rq_line[(AW-OFF)*g+:AW-OFF]==line &&
             ((kind==GETM && RIDE%2==1 && rq_type[2*g+:2]!=PUTM) ||
@@ -85,18 +87,32 @@ module dir_bank #(
     wire [PORTS-1:0] ride_set=closed ? riders : open && left==0 ? 0 : elig;
     wire due=!rst && fsm==GRANT && left==0;
     wire riding=(due || open) && ride_set!=0;
+    wire [PORTS-1:0] pick;
+    wire [PORTS-1:0] pick_getm;
+    generate for(pick_core=0;pick_core<PORTS;pick_core=pick_core+1) begin : g_pick
+        if(pick_core==0) begin
+            assign pick[pick_core]=ride_set[pick_core];
+        end else begin
+            assign pick[pick_core]=ride_set[pick_core] && !(|ride_set[pick_core-1:0]);
+        end
+        assign pick_getm[pick_core]=pick[pick_core] && rq_type[2*pick_core+:2]==GETM;
+    end endgenerate
+    wire selected_getm=|pick_getm;
+    wire [PW-1:0] rider;
+    generate for(index_bit=0;index_bit<PW;index_bit=index_bit+1) begin : g_rider_index
+        wire [PORTS-1:0] encoded_bits;
+        for(encoded_core=0;encoded_core<PORTS;encoded_core=encoded_core+1) begin : g_index_bit
+            assign encoded_bits[encoded_core]=pick[encoded_core] & ((encoded_core >> index_bit) & 1);
+        end
+        assign rider[index_bit]=|encoded_bits;
+    end endgenerate
+    assign ride_bit=riding ? pick : 0;
     // Requests for other lines. They stop a session from starting, and end
     // one by giving the line to the last store of a round. That avoids
     // writing the array and reading it back.
     wire others=(rq_valid & ~elig)!=0;
     wire stay=due && !riding && SESSION!=0 && joined && !others;
-    wire hand=open && riding && others && (ride_set & ~ride_bit)==0 && rq_type[2*rider+:2]==GETM;
-    always @* begin
-        rider=0;
-        for(e=PORTS-1;e>=0;e=e-1) if(ride_set[e]) rider=e[PW-1:0];
-        ride_bit=0;
-        if(riding) ride_bit[rider]=1;
-    end
+    wire hand=open && riding && others && (ride_set & ~ride_bit)==0 && selected_getm;
     assign gr_valid=riding ? ride_bit : due ? {{(PORTS-1){1'b0}},1'b1}<<src : 0;
     assign gr_kind=hand ? M : stay ? I : !riding ? gr_state : kind==GETM ? I : S;
     assign gr_put=kind==PUTM;
