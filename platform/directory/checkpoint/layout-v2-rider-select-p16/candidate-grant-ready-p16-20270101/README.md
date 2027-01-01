@@ -5,15 +5,18 @@
 The isolated candidate route is running with the same Nangate45 P16 flow and
 constraints as the baseline reproduction in
 `../reproduced-route-20270101/`. Its output is written directly to this
-directory. OpenROAD is in DRT optimization iteration 0; the latest saved
-snapshot reached 30% with 2,547 intermediate violations. No iteration has
-completed yet. The post-place, pre-DRT, DRT-start, and 30% log snapshots are in
-their corresponding `progress-snapshot-*` directories. The synthesized
-`net.v` and global `route.guide` match the baseline artifacts byte for byte;
-their SHA-256 hashes and references are recorded in the pre-DRT snapshot
-README, and identical copies are not duplicated. Intermediate setup or router
-counts are not final timing or DRC. Final timing, area, utilization, routed
-wire, power, and DRT results remain pending until the flow exits.
+directory. DRT iteration 0 reported 14,148 intermediate violations; iteration
+1 has reached 30% with 12,116 intermediate violations. The latest saved log is
+in `progress-snapshot-drt-iteration1-30pct-20270101/`; the earlier 20% log is
+preserved separately. Iteration 0 also logged 842,854 um of total wire and
+293,028 vias, both intermediate measurements and not comparable to the
+baseline's final route. Earlier post-place, pre-DRT, DRT-start, and DRT-30%
+snapshots remain in their corresponding `progress-snapshot-*` directories.
+The synthesized `net.v` and global `route.guide` match the baseline artifacts
+byte for byte; their SHA-256 hashes and references are recorded in the pre-DRT
+snapshot README, and identical copies are not duplicated. These interim
+router counts are not final DRC. Final timing, area, utilization, routed wire,
+power, and DRT results remain pending until the flow exits.
 
 ## Candidate and source
 
