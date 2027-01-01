@@ -43,6 +43,10 @@ _[@key] markers reference sources in research/sources.json._
 
 - The delegated search attempts returned HTTP 402 before source selection; no full-text evidence was saved.
 
+### Additional full-text retrieval attempts (2027-01-01)
+
+- `webFetch` attempts for the [Active Memory Operations](https://users.cs.utah.edu/~map/papers/ics07.pdf), [FSLite](https://www.cse.iitk.ac.in/users/swarnendu/files/papers/micro24.pdf), and [PhasedStore](https://iacoma.cs.uiuc.edu/iacoma-papers/hpca26_2.pdf) PDFs returned HTTP 402 Payment Required. No text was obtained and no related-work claim was changed.
+
 ## Conflicts & Open Questions
 
 - An abstract/metadata-only lead reported by a delegated search is not evidence for this review and remains unverified.
