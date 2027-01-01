@@ -258,8 +258,13 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
      run with the same balanced-max property passed its depth-2 base case, then
      timed out during induction at 300 seconds without a counterexample; its
      exact SMT2 input and logs are in
-     `checkpoint/formal/v2-rider-select-p32-yices/`. Neither P32 run proves
-     liveness, and no P32 liveness result is claimed.
+      `checkpoint/formal/v2-rider-select-p32-yices/`. A third V2 P32
+      balanced-max Z3 run passed its depth-2 base case, then timed out during
+      induction at 300 seconds without a counterexample; its exact input and
+      logs are in
+      `checkpoint/formal/v2-rider-select-p32-z3-attempt-2-20270101/`. None of
+      the V2 P32 attempts proves liveness; do not infer it from smaller-core
+      proofs.
    Do not infer it from the smaller-core proofs.
  2. The matched P8/P16 core-only Nangate45 batch completed at 1.2 ns and 55%
     requested utilization. Setup slack for P8 baseline, P8 RIDE/session, P16

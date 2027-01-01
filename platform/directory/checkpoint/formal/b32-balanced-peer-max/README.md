@@ -35,6 +35,12 @@ out at 300 seconds without a proof or counterexample. The exact SMT2 input and
 logs are preserved in `../v2-rider-select-p32-yices/`; this result also does
 not prove V2 P32 liveness.
 
+A third V2 WIP P32 attempt used Z3 with the same decomposition and parameters.
+Its depth-2 base case passed, but induction timed out at 300 seconds without a
+proof or counterexample. The exact SMT2 input and logs are preserved in
+`../v2-rider-select-p32-z3-attempt-2-20270101/`; this result also does not
+prove V2 P32 liveness.
+
 ## Reproduction
 
 From the repository root, run `platform/directory/formal/run.py` with

@@ -118,6 +118,7 @@ def main():
         DATA / "checkpoint/layout-v2-rider-select-p16/partial-running-route-20270101/SHA256SUMS",
         DATA / "checkpoint/formal/v2-rider-select-p32-abcpdr/SHA256SUMS",
         DATA / "checkpoint/formal/v2-rider-select-p32-yices/SHA256SUMS",
+        DATA / "checkpoint/formal/v2-rider-select-p32-z3-attempt-2-20270101/SHA256SUMS",
     )
     for manifest in manifests:
         verify_manifest(ROOT / manifest)

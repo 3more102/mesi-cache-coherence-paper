@@ -1,0 +1,31 @@
+SBY 16:21:25 [job] Removing directory '/mesi/platform/directory/checkpoint/formal/v2-rider-select-p32-z3-attempt-2-20270101/job'.
+SBY 16:21:25 [job] Copy '/mesi/platform/directory/checkpoint/formal/v2-rider-select-p32-z3-attempt-2-20270101/design.sv' to '/mesi/platform/directory/checkpoint/formal/v2-rider-select-p32-z3-attempt-2-20270101/job/src/design.sv'.
+SBY 16:21:26 [job] engine_0: smtbmc --unroll z3
+SBY 16:21:26 [job] base: starting process "cd job/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 16:23:29 [job] base: finished (returncode=0)
+SBY 16:23:30 [job] prep: starting process "cd job/model; yosys -ql design_prep.log design_prep.ys"
+SBY 16:23:54 [job] prep: finished (returncode=0)
+SBY 16:23:54 [job] smt2: starting process "cd job/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 16:23:56 [job] smt2: finished (returncode=0)
+SBY 16:23:56 [job] engine_0.basecase: starting process "cd job; yosys-smtbmc -s z3 --presat --unroll --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 16:23:57 [job] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 16:24:01 [job] engine_0.basecase: ##   0:00:03  Checking assumptions in step 0..
+SBY 16:24:01 [job] engine_0.basecase: ##   0:00:03  Checking assertions in step 0..
+SBY 16:24:06 [job] engine_0.basecase: ##   0:00:08  Checking assumptions in step 1..
+SBY 16:24:11 [job] engine_0.basecase: ##   0:00:14  Checking assertions in step 1..
+SBY 16:24:12 [job] engine_0.basecase: ##   0:00:15  Status: passed
+SBY 16:24:13 [job] engine_0.basecase: finished (returncode=0)
+SBY 16:24:13 [job] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 16:24:13 [job] engine_0.induction: starting process "cd job; yosys-smtbmc -s z3 --presat --unroll -i --noprogress -t 2  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 16:24:13 [job] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 16:24:15 [job] engine_0.induction: ##   0:00:02  Trying induction in step 2..
+SBY 16:24:18 [job] engine_0.induction: ##   0:00:05  Trying induction in step 1..
+SBY 16:24:40 [job] engine_0.induction: ##   0:00:26  Trying induction in step 0..
+SBY 16:25:40 [job] engine_0.induction: ##   0:01:26  waiting for solver (1 minute)
+SBY 16:26:27 [job] Reached TIMEOUT (300 seconds). Terminating all subprocesses.
+SBY 16:26:27 [job] engine_0.induction: terminating process
+SBY 16:26:27 [job] summary: Elapsed clock time [H:MM:SS (secs)]: 0:05:01 (301)
+SBY 16:26:27 [job] summary: Elapsed process time [H:MM:SS (secs)]: 0:02:25 (145)
+SBY 16:26:27 [job] summary: engine_0 (smtbmc --unroll z3) returned pass for basecase
+SBY 16:26:27 [job] summary: engine_0 did not produce any traces
+SBY 16:26:27 [job] DONE (TIMEOUT, rc=8)
