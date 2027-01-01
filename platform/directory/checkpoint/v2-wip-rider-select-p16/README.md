@@ -55,11 +55,13 @@ python3 mutants.py
 ```
 
 The matched one-corner P16 route is running at the same 1.2 ns target and 55%
-requested utilization as the original route. A partial snapshot is preserved
-in `partial-running-route-20270101/`; at capture, detailed routing had reached
-70% with 5,406 intermediate violations. That is not final DRC. The route result
-is pending. After it completes, compare timing, area, and wire against the
-preserved baseline.
+requested utilization as the original route. Its first attempt reached 90%
+before the sandbox restarted; the 70% snapshot is preserved in
+`../layout-v2-rider-select-p16/partial-running-route-20270101/`. The identical
+rerun has entered its second detailed-routing optimization iteration; the
+preserved log snapshot records 10% and 5,972 intermediate violations. Neither
+count is final DRC. Compare timing, area, and wire against the preserved
+baseline only after the route completes.
 
 ## Intended route command
 

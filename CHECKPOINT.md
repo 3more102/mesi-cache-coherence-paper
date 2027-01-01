@@ -309,9 +309,12 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
         output is archived. The first run's stale handover-test anchor and log
         are also preserved, and the test now targets `selected_getm`. The
         matched one-corner P16 route is running at the original 1.2 ns target
-        and 55% requested utilization; its result is not yet available.
-         A partial route snapshot is preserved; it reached 70% with 5,406
-         intermediate violations, which are not the final DRC result.
+        and 55% requested utilization. The first attempt reached 90% and 8,136
+        intermediate violations, then its temporary directory was lost on
+        sandbox restart; its 70%/5,406 snapshot is preserved. The identical
+        rerun's saved log reached the second detailed-routing optimization
+        iteration at 10%/5,972 intermediate violations. These are not final DRC
+        results; the rerun's physical result is pending.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under
