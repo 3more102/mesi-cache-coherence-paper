@@ -25,7 +25,7 @@ All default to 0, which reproduces V1.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
 - `python3 platform/directory/validate_research_integrity.py` checks the
-  recovered and extended V1 sweeps, the V2 session matrix, twenty-one SHA-256
+  recovered and extended V1 sweeps, the V2 session matrix, twenty-two SHA-256
   manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
@@ -310,6 +310,8 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
         are also preserved, and the test now targets `selected_getm`. The
         matched one-corner P16 route is running at the original 1.2 ns target
         and 55% requested utilization; its result is not yet available.
+         A partial route snapshot is preserved; it reached 70% with 5,406
+         intermediate violations, which are not the final DRC result.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under

@@ -115,6 +115,7 @@ def main():
         DATA / "checkpoint/formal/v2-rider-select-p4-yices/SHA256SUMS",
         DATA / "checkpoint/v2-wip-rider-select-p16/rejected-highest-index/SHA256SUMS",
         DATA / "checkpoint/v2-wip-rider-select-p16/SHA256SUMS",
+        DATA / "checkpoint/layout-v2-rider-select-p16/partial-running-route-20270101/SHA256SUMS",
     )
     for manifest in manifests:
         verify_manifest(ROOT / manifest)

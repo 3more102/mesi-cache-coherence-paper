@@ -55,9 +55,11 @@ python3 mutants.py
 ```
 
 The matched one-corner P16 route is running at the same 1.2 ns target and 55%
-requested utilization as the original route. Its result is pending.
-After it completes, compare timing, area, and wire against the preserved
-baseline.
+requested utilization as the original route. A partial snapshot is preserved
+in `partial-running-route-20270101/`; at capture, detailed routing had reached
+70% with 5,406 intermediate violations. That is not final DRC. The route result
+is pending. After it completes, compare timing, area, and wire against the
+preserved baseline.
 
 ## Intended route command
 
