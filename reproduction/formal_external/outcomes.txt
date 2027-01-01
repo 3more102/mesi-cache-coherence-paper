@@ -1,0 +1,14 @@
+p2-w2-l1 ports=2 words=2 latency=1 depth=12 PASS vars=222648 clauses=639746
+p2-w2-l3 ports=2 words=2 latency=3 depth=12 PASS vars=223166 clauses=641202
+p2-w2-l6 ports=2 words=2 latency=6 depth=18 PASS vars=336160 clauses=965974
+p2-w4-l1 ports=2 words=4 latency=1 depth=12 PASS vars=221104 clauses=635350
+p2-w4-l3 ports=2 words=4 latency=3 depth=12 PASS vars=221622 clauses=636806
+p2-w4-l6 ports=2 words=4 latency=6 depth=18 PASS vars=333812 clauses=959280
+p4-w2-l1 ports=4 words=2 latency=1 depth=12 PASS vars=315488 clauses=897236
+p4-w2-l3 ports=4 words=2 latency=3 depth=12 PASS vars=316524 clauses=900148
+p4-w2-l6 ports=4 words=2 latency=6 depth=18 PASS vars=477274 clauses=1357524
+p4-w4-l1 ports=4 words=4 latency=1 depth=12 PASS vars=312424 clauses=888504
+p4-w4-l3 ports=4 words=4 latency=3 depth=12 PASS vars=313460 clauses=891416
+p4-w4-l6 ports=4 words=4 latency=6 depth=18 PASS vars=472614 clauses=1344226
+mutant-wrong-response ports=4 words=4 latency=1 depth=8 EXPECTED_COUNTEREXAMPLE vars=209876 clauses=596492
+mutant-fixed-priority ports=4 words=4 latency=1 depth=8 EXPECTED_COUNTEREXAMPLE vars=142984 clauses=408968
