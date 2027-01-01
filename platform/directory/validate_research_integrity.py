@@ -110,6 +110,7 @@ def main():
         DATA / "checkpoint/layout-v2-readyfactor-p16/SHA256SUMS",
         DATA / "checkpoint/formal/b32-balanced-peer-max/SHA256SUMS",
         DATA / "checkpoint/formal/proof-decomposition-rejected/SHA256SUMS",
+        DATA / "checkpoint/formal/v2-session128-balanced-max/SHA256SUMS",
     )
     for manifest in manifests:
         verify_manifest(ROOT / manifest)

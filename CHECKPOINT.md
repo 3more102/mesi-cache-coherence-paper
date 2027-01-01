@@ -25,7 +25,7 @@ All default to 0, which reproduces V1.
 - V1 response bound (no deadlock or starvation): proven up to 16 cores.
 - V1 sweep: 7,870 runs, `results/sweep.csv`.
 - `python3 platform/directory/validate_research_integrity.py` checks the
-  recovered and extended V1 sweeps, the V2 session matrix, sixteen SHA-256
+  recovered and extended V1 sweeps, the V2 session matrix, seventeen SHA-256
   manifests, and `research/status.json`; the complete suite passes.
 - Recovery/provenance pushed in `3ab3000`; the full V2 session matrix and
   analysis pushed in `cc70c9c` on the research branch. `main` remains
@@ -219,8 +219,15 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
 ## Next steps, in order
 
 1. Expand active-session proofs across 2–32 cores and both RAM modes. The
-   P2 `SESSION=128`, `LINGER=24` induction passes with Z3 in both RAM modes;
-   P4 Yices/Z3/ABC-PDR attempts time out. The V1 P32 Yices and minimal
+   P2 `SESSION=128`, `LINGER=24` induction passes with Z3 in both RAM modes.
+   P4 Yices/Z3/ABC-PDR attempts using the serial peer-max reduction timed out
+   without counterexamples; an exact balanced max-tree rewrite of this proof
+   observer now proves P2/RAM=0 with Z3 and P4/RAM=0 at default geometry with
+   Yices (70 seconds). It changes no RTL, assumption, rank formula, or
+   assertion. Exact inputs and logs are archived in
+   `checkpoint/formal/v2-session128-balanced-max/`; P8 and larger remain
+   unproven. A bounded P8 Yices attempt with the same decomposition is
+   currently running. The V1 P32 Yices and minimal
    ABC-PDR and capped Z3 attempts also time out without counterexamples; the
    Z3 base case passed but induction reached its 300-second limit at step 0.
    The exact input, job configuration, and logs are archived in
