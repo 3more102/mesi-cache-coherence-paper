@@ -14,9 +14,51 @@ Nangate45 PDK, OpenROAD `26Q4-5229-g4460b8d2ae`, 16 ports, 1.2 ns target,
 written directly into this archive so it survives temporary-directory
 cleanup.
 
-The final timing, routing, area, power, and DRC results will be recorded here
-after the flow exits successfully. The flow is one-corner, vectorless, and not
-signoff: it does not run LVS or foundry DRC.
+## Final results
+
+The route exited successfully (`exit_code=0`). Detailed routing ended at zero
+violations; the intermediate per-iteration counts in `route.log` are not final
+DRC results. The flow's empty `drc.rpt` and the final router report are
+preserved. There is no LVS or foundry signoff in this flow.
+
+| Metric | Result |
+|---|---:|
+| Target period | 1.200000 ns |
+| Setup WNS | -0.732391 ns |
+| Hold WNS | +0.032115 ns |
+| Setup-path data arrival / required | 1.6924 / 0.9600 ns |
+| Slack-adjusted period | 1.932391 ns |
+| Derived frequency (`1000 / period`) | 517.5 MHz |
+| Area | 53,432 µm² |
+| Reported utilization (55% requested) | 66% |
+| Routed wire length | 836,304 µm |
+| Final detailed-route violations | 0 |
+| Dynamic power (vectorless) | 43.76898 mW |
+| Leakage power (vectorless) | 1.227375 mW |
+| Total power (vectorless) | 44.99636 mW |
+| Total vias | 292,643 |
+
+The 1.2 ns target is missed by 0.732391 ns. The worst setup path is a
+register-to-output path from `_53952_` (`g_bank[3].bank.line[2]` in `final.v`)
+to `req_ready[1]`. Its 1.6924 ns arrival is checked against 0.9600 ns after
+the 0.2400 ns output external delay. The worst hold path is from input
+`req_addr[44]` to register `_55330_`, with +0.0321 ns slack. The complete
+timing paths and final extraction records are in `directory_session_p16/route.log`;
+there is no separate timing report file.
+
+| P16 implementation | Setup WNS | Hold WNS | Area | Routed wire | Final DRT |
+|---|---:|---:|---:|---:|---:|
+| Prior RIDE/session | -0.7950 ns | +0.0399 ns | 51,419 µm² | 770,368 µm | 0 |
+| Prior ready-factor | -0.8638 ns | +0.0176 ns | 51,766 µm² | 776,764 µm | 0 |
+| This same-source reproduction | -0.7324 ns | +0.0321 ns | 53,432 µm² | 836,304 µm | 0 |
+
+Compared with the prior RIDE/session implementation, setup slack improves
+62.6 ps, hold slack decreases 7.8 ps, area increases 2,013 µm², and routed
+wire increases 65,936 µm. Compared with ready-factor, setup slack improves
+131.4 ps, hold slack improves 14.5 ps, area increases 1,666 µm², and routed
+wire increases 59,540 µm. Both comparisons remain below the 1.2 ns target.
+Power is a one-corner vectorless estimate using the flow's default activity,
+not workload-derived power or signoff.
 
 ## Reproduction command
 

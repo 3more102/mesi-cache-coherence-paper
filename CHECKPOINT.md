@@ -310,24 +310,32 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
        no valid routed timing result. The WIP regression source list points to
        `../../../rtl/mesi_scalable.sv`. The pre-fix CI failure was a stale
        `hit-during-probe` mutation anchor; the focused mutant is now detected in
-       both source trees. Both GitHub Actions checks passed at commit `1111c38`;
-       the next archival commit will trigger a fresh CI run.
-        The mapped P16 path was traced from `g_core[4].l1.out_line[2]` through
-        bank 3's line comparison and closed/rider eligibility into
-        `g_core[0].l1.out_line[0]`. A WIP one-hot rider-selector rewrite now
-        preserves the original lowest-index priority. Its P2 Z3 and P4 Yices
-        progress proofs pass; the 207-case replay matches `verify.txt` exactly,
-        and its full output is archived. These proofs are not equivalence
-        proofs. The corrected full mutation suite passed 35/35; its complete
-        output is archived. The first run's stale handover-test anchor and log
-        are also preserved, and the test now targets `selected_getm`. The
-        The first matched P16 attempt's 70%/5,406 snapshot is preserved; it later
-        reached 90%/8,136 before sandbox restart. A later route completed, with
-        captured final log values of -0.7324 ns setup WNS, +0.0321 ns hold WNS,
-        53,432 µm² area, 66% utilization, and zero detailed-route violations.
-        Its `/tmp` tree was reaped before final artifacts were copied, so these
-        values are provisional pending the same-source reproduction now writing
-        directly into `checkpoint/layout-v2-rider-select-p16/reproduced-route-20270101/`.
+        both source trees. Both replay checks passed on the preceding research
+        head `e11b10e`; this route-results commit will trigger a fresh CI run.
+         The earlier mapped P16 critical path ran from
+         `g_core[4].l1.out_line[2]` through bank 3 line comparison and
+         closed/rider eligibility to `g_core[0].l1.out_line[0]`. The WIP
+         one-hot rider-selector rewrite preserves lowest-index priority. Its
+         P2 Z3 and P4 Yices progress proofs pass; 207 replay cases match
+         `verify.txt`, and the corrected mutation suite detects 35/35 injected
+         faults. These are not equivalence proofs. The stale handover-test
+         anchor and log remain preserved; the corrected test targets
+         `selected_getm`.
+         The same-source P16 route is now reproduced with persistent final
+         artifacts in `checkpoint/layout-v2-rider-select-p16/reproduced-route-20270101/`.
+         It exited 0, and the final detailed router reported zero violations.
+         Setup WNS is -0.732391 ns and hold WNS +0.032115 ns against 1.2 ns.
+         The worst path is `g_bank[3].bank.line[2]` to `req_ready[1]`, with
+         1.6924 ns data arrival and 0.9600 ns required time. The slack-adjusted
+         period is 1.932391 ns (517.5 MHz derived), so the target is still
+         missed. Area is 53,432 µm² at 66% utilization; routed wire is
+         836,304 µm; vectorless total power is 44.99636 mW. Compared with the
+         prior P16 RIDE/session result, setup slack improves 62.6 ps, while
+         area increases 2,013 µm² and wire increases 65,936 µm. The complete
+         route log, final DEF/SPEF/netlists, summary, empty DRC report, and
+         checksums are archived. This one-corner vectorless flow is not
+         signoff. The isolated grant-ready candidate still needs its matched
+         route before timing conclusions.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under

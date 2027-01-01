@@ -116,6 +116,7 @@ def main():
         DATA / "checkpoint/v2-wip-rider-select-p16/rejected-highest-index/SHA256SUMS",
         DATA / "checkpoint/v2-wip-rider-select-p16/SHA256SUMS",
         DATA / "checkpoint/layout-v2-rider-select-p16/partial-running-route-20270101/SHA256SUMS",
+        DATA / "checkpoint/layout-v2-rider-select-p16/reproduced-route-20270101/SHA256SUMS",
         DATA / "checkpoint/formal/v2-rider-select-p32-abcpdr/SHA256SUMS",
         DATA / "checkpoint/formal/v2-rider-select-p32-yices/SHA256SUMS",
         DATA / "checkpoint/formal/v2-rider-select-p32-z3-attempt-2-20270101/SHA256SUMS",

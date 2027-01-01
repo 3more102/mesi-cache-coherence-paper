@@ -36,7 +36,9 @@ The detailed-router iteration reports ended at 0 violations. `drc.rpt` was
 empty. This flow did not run LVS or foundry DRC. Power used global vectorless
 activity 0.1 and duty 0.5, not workload-derived activity.
 
-The third run reproduces the same source and configuration directly into the
-repository so its full netlist, DEF, SPEF, logs, and result CSV survive
-temporary-storage cleanup. Revalidate the captured values against that run
-before using them in publication text.
+The same-source reproduction is complete in `../reproduced-route-20270101/`.
+It preserves the final netlist, DEF, SPEF, DRC file, route log, summary CSV,
+and checksums. The reproduced timing, area, utilization, final DRT, power, and
+via values match this capture. Its exact routed-wire total is 836,304 µm; this
+note's earlier 836,300 µm value was rounded. Use the persistent reproduction
+for publication citations and future comparisons.

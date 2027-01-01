@@ -18,11 +18,16 @@ counts, not final DRC results or completed timing reports.
 A subsequent run exited successfully and reported zero final detailed-route
 violations, but its temporary output tree was also reaped before the final
 artifacts could be copied. The captured metrics and artifact-loss caveat are
-recorded in `completed-attempt-capture.md`. The third reproduction is writing
-to the persistent sibling directory `../reproduced-route-20270101/`; use its
-final files to validate the captured summary.
+recorded in `completed-attempt-capture.md`. A persistent same-source
+reproduction is now complete in `../reproduced-route-20270101/`; use its final
+DEF, SPEF, netlists, route log, summary, and checksums as the artifact-backed
+result. The intermediate snapshots in this directory are historical progress
+only.
 
 The run used the current WIP `dir_bank.sv` source hash
 `7b1596ab6329ff9ce51f18665834946343038f491b4b82095721470a6c7e3e1b` and the
 same 1.2 ns target and 55% requested utilization as the archived
-ready-factor P16 route. Its final result will be archived separately.
+ready-factor P16 route. The persistent reproduction confirms the captured
+timing, area, utilization, final-router-violation, power, and via values. Its
+wire-length total is 836,304 µm in the final summary; the older capture rounded
+that value to 836,300 µm.
