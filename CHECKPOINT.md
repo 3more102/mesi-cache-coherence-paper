@@ -247,8 +247,10 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
     path before any new route run; all four miss the 1.2 ns target. A
     Boolean-equivalent L1 ready-path factoring candidate moves reset gating to
     the outputs; an exhaustive 128-combination predicate check passed, but
-    physical impact is unmeasured. After the simulation regression, run only
-    the P16 RIDE/session case:
+     physical impact is unmeasured. The 207-case simulation output matched
+     `verify.txt` exactly, and the changed RTL passed the P2 Z3 progress
+     induction at the default small geometry. The P16 reroute has not run yet;
+     run only the P16 RIDE/session case:
    `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /tmp/v2-layout-p16-session-resetfactored --jobs 1 --threads 1 --ports 16 --period 1.2 --util 55 --core-only --only directory_session_p16`.
     Summary output `/tmp/v2-layout-core-p8p16.csv` is archived as
     `checkpoint/layout-v2-core-only-p8p16/summary.csv`; per-design
