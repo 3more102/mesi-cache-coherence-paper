@@ -52,3 +52,11 @@ line and one globally outstanding accepted request. Run
 The original paper data and historical results remain unchanged; the additional
 native comparisons do not establish unbounded formal equivalence, timing,
 hardware performance or support for other parameters.
+
+## Eight-port generic gate research (qualified subset)
+
+The [eight-port synthesis experiment](reproduction/eight_port_synthesis/README.md)
+adds actual generic Yosys netlists and native Icarus comparison for the
+initial qualified P8/W2/L1 and P8/W2/L3 cases; broader synthesis and randomized
+gate replay are separately scoped as recorded there. This is not technology
+mapping or hardware timing evidence.

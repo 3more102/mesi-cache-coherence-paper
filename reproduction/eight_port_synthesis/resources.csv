@@ -1,0 +1,3 @@
+case,ports,words,bus_cycles,generic_cells,sequential_bit_cells,mux_cells,nonsequential_cells,netlist_sha256
+p8-w2-l1,8,2,1,23640,4674,9937,18966,f6e2b3cdb8979006cb169f8a74f8287137b3aa200f6911abf806c3fc7fa7e802
+p8-w2-l3,8,2,3,23640,4674,9937,18966,18cf233545dd802e3c110dd353f62b8263b473a90fcad988d95ee058653c64e3

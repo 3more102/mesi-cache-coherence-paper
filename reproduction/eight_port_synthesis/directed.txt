@@ -1,0 +1,2 @@
+PASS ports=8 words=2 latency=1 cycles=78 grants=39 completions=38 reset_cancels=1 hits=1 writebacks=10 ownerships=11 invalidations=6 max_copies=7 read_mask=ff write_mask=ff
+PASS ports=8 words=2 latency=3 cycles=154 grants=39 completions=38 reset_cancels=1 hits=1 writebacks=10 ownerships=11 invalidations=6 max_copies=7 read_mask=ff write_mask=ff
