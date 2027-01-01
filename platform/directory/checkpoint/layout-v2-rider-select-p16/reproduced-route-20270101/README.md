@@ -46,6 +46,23 @@ the 0.2400 ns output external delay. The worst hold path is from input
 timing paths and final extraction records are in `directory_session_p16/route.log`;
 there is no separate timing report file.
 
+## Gate-level critical-path trace
+
+The setup path's first data gate is XNOR2 `_31235_`: its `net12760` input is
+buffered from `g_bank[3].bank.line[2]`, and its `net12486` input is buffered
+from `g_core[14].l1.out_line[2]`. The path then passes through NAND3 `_31239_`,
+NOR3 `_31240_`, and AOI22 `_31244_`, whose other input cone includes
+`g_bank[3].bank.riders[14]`; it continues through the eligibility/rider and
+ready-selection logic to `req_ready[1]`. The full routed path is in
+`directory_session_p16/route.log` around lines 971–1008, and the mapped cells
+are preserved in `directory_session_p16/final.v`.
+
+This trace identifies the line-match/eligibility/rider cone as a measured
+optimization target, rather than only the final grant mux. The isolated
+grant-ready rewrite currently under route produced byte-identical synthesized
+netlist and global-route guide hashes to this baseline, so it has not changed
+the mapped logic. Its final physical result is still pending.
+
 | P16 implementation | Setup WNS | Hold WNS | Area | Routed wire | Final DRT |
 |---|---:|---:|---:|---:|---:|
 | Prior RIDE/session | -0.7950 ns | +0.0399 ns | 51,419 µm² | 770,368 µm | 0 |
