@@ -355,9 +355,10 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
          the old route had exited and no OpenROAD process remained, one durable
          replacement route was launched. Its persistent output is
          `platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-predecode-rerun-20270102/`;
-         the latest immutable branch snapshot is at first DRT optimization
-         iteration 1, 60%, with 10,150 intermediate violations. The route is
-         still running; no final timing, area, power, or DRC result is claimed.
+         the latest immutable branch snapshot is at DRT optimization iteration
+         2, 30%, with 6,059 intermediate violations. An earlier iteration-1,
+         60% snapshot remains available separately. The route is still running;
+         no final timing, area, power, or DRC result is claimed.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under
