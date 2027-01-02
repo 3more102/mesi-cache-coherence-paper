@@ -422,9 +422,17 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
             checksums are in the
             [final archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-rider-priority-factor-20270102/platform/directory/checkpoint/v2-wip-priority-factor-p16-20270102/final-route-20270102/README.md).
             The empty DRC report is not foundry DRC, LVS, or signoff. All
-            interim route snapshots remain labeled intermediate. Next timing
-            work should target the measured L1 out-line to out-type path; this
-            candidate does not achieve closure.
+            interim route snapshots remain labeled intermediate. The next
+            isolated candidate,
+            `experiment/p16-bank-local-tag-match-20270102`, narrows the
+            same-bank line comparator using the top-level bank-filter
+            invariant. Canonical replay, all mutation suites, and a P4/BANKS4
+            Yices progress proof passed. Its matched P16 route has started;
+            latest inspection showed synthesis in progress and no OpenROAD
+            route metrics. Do not restart or duplicate it. The WIP pointer and
+            exact command are in
+            [the bank-local tag-match checkpoint](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-bank-local-tag-match-20270102/platform/directory/checkpoint/v2-wip-bank-local-tag-match-p16-20270102/README.md).
+            This follow-up remains experimental and is not timing closure.
             Verify both replay checks against the latest pushed research head;
             do not carry forward CI results from an older commit.
         The earlier highest-index variant changed 50 workload outputs despite
