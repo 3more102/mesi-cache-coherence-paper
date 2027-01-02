@@ -20,7 +20,11 @@ The change is a timing hypothesis, not a proven improvement. One matched P16
 route has been launched with output directed to
 `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-staticwrite-rerun-20270102/`.
 Do not restart or duplicate this attempt. No area, delay, power, or DRC result
-is claimed until the wrapper exits successfully.
+is claimed until the wrapper exits successfully. The latest immutable
+checkpoint is
+`progress-snapshot-drt-opt0-90pct-20270102/`; detailed-route optimization
+iteration 0 was at 90%, with 8,613 intermediate violations. This is not final
+DRC.
 
 ## Validation completed
 
