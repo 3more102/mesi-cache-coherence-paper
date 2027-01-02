@@ -37,30 +37,34 @@ Neither produced a reachable counterexample. These attempts are preserved in
 `formal/full-proof-attempt/`. No end-to-end response proof is claimed for this
 candidate.
 
-## Active run checkpoint
+## Completed-attempt status
 
-The route was launched once after confirming no matching OpenROAD process and an
-empty output directory. The immutable log snapshot in
-`progress-snapshot-placement-1/` was captured at 18:49 UTC during detailed
-placement. It contains intermediate placement information only, not final
-timing or DRT results. The live `directory_session_p16/` output is mutable and
-is excluded from `SHA256SUMS` until the run exits.
+The route process has exited and is no longer active. Its wrapper reported
+`exit_code=0`, but the live output tree was in a temporary worktree that
+disappeared during the sandbox reset before final artifacts were archived. No
+route restart occurred. This archive preserves the immutable placement log and
+the 50%-DRT snapshot in `progress-snapshot-drt-50pct-20270101/`; the 2,409
+violations shown there are intermediate, not final DRC results. The final
+DEF, SPEF, netlists, timing, DRC report, route summary, and final tool log were
+not recovered. No final PPA or DRC result is claimed for this predecode
+candidate.
 
 ## Route command
 
-The active run uses the original matched P16 constraints:
+To repeat the matched P16 route without overwriting these snapshots, use a new
+output directory under the persistent `/mesi` checkout:
 
 ```sh
 python3 platform/directory/checkpoint/v2-wip/layout.py \
   --pdk /opt/pdk \
   --openroad /opt/or/usr/bin/openroad \
-  --out platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-predecode-p16-20270101 \
+  --out /mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-predecode-rerun-20270102 \
   --jobs 1 --threads 1 \
   --ports 16 --period 1.2 --util 55 --core-only \
   --only directory_session_p16
 ```
 
-The route must be evaluated against the baseline's 1.2 ns target. Report
-setup/hold slack, critical path, area, utilization, routed wire, power and final
-DRT only after the route exits successfully. This one-corner flow is not LVS or
-foundry signoff.
+The original 1.2 ns target still applies. Report setup/hold slack, critical
+path, area, utilization, routed wire, power, and final DRT only from the
+completed rerun's final outputs. This one-corner flow is not LVS or foundry
+signoff.
