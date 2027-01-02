@@ -22,10 +22,10 @@ route has been launched with output directed to
 Do not restart or duplicate this attempt. No area, delay, power, or DRC result
 is claimed until the wrapper exits successfully. The latest immutable
 checkpoint is
-`progress-snapshot-drt-opt1-90pct-20270102/`; detailed-route optimization
-iteration 1 was at 90%, with 9,044 intermediate violations. The earlier
-iteration-0 90% and iteration-1 10%/30%/70% snapshots remain preserved. None
-of these counts is final DRC.
+`progress-snapshot-drt-opt2-10pct-20270102/`; detailed-route optimization
+iteration 2 was at 10%, with 6,931 intermediate violations. The earlier
+iteration-0 and iteration-1 snapshots remain preserved. None of these counts
+is final DRC.
 
 ## Validation completed
 
