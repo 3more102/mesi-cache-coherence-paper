@@ -22,10 +22,10 @@ Validation passed before routing:
 - `python3 formal/progress_mutants.py` detected all 10 progress mutations.
 
 The single matched P16 physical-flow job remains active. At the latest
-inspection, OpenROAD was in detailed-route optimization iteration 0 at 80%,
-reporting 8,579 intermediate violations. This is not final DRC; no final
-timing, area, power, or routing result is available. Do not restart or
-duplicate this run.
+inspection, optimization iteration 0 had reached 100% with 11,352
+intermediate violations and iteration 1 had started at 10% with 15,593.
+Neither count is final DRC. No final timing, area, power, or routing result
+is available. Do not restart or duplicate this run.
 
 Exact command:
 
@@ -49,5 +49,7 @@ The checksummed
 [`progress-snapshot-drt-iteration0-60pct-20270102/`](progress-snapshot-drt-iteration0-60pct-20270102/)
 preserves a later route-log prefix at 60%. The checksummed
 [`progress-snapshot-drt-iteration0-80pct-20270102/`](progress-snapshot-drt-iteration0-80pct-20270102/)
-preserves the 80% route-log prefix. These snapshots are intermediate only;
-do not treat progress counts as final DRC.
+preserves the 80% route-log prefix. The checksummed
+[`progress-snapshot-drt-iteration1-10pct-20270102/`](progress-snapshot-drt-iteration1-10pct-20270102/)
+preserves the iteration transition and 10% progress. All are intermediate
+only; do not treat progress counts as final DRC.
