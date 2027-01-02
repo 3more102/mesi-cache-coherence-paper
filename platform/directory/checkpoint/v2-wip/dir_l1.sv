@@ -93,14 +93,19 @@ module dir_l1 #(
     end
     // Tag and data arrays: one write port, never reset. State guards them.
     wire fill=!rst && gr_valid && fsm==WAITGET && gr_state!=I;
-    wire [SW-1:0] wset=fill ? aset : rset;
-    integer n;
-    always @(posedge clk) begin
-        if(fill) tags[wset]<=aline;
-        for(n=0;n<LINE_WORDS;n=n+1)
-            if(fill || (local_hit && req_write && rword==n))
-                cache[wset][n*DW+:DW]<=fill ? filled[n*DW+:DW] : req_data;
-    end
+    genvar cache_set, cache_word;
+    generate for(cache_set=0;cache_set<SETS;cache_set=cache_set+1) begin : g_cache_write_set
+        always @(posedge clk)
+            if(fill && aset==cache_set) tags[cache_set]<=aline;
+        for(cache_word=0;cache_word<LINE_WORDS;cache_word=cache_word+1) begin : g_cache_write_word
+            always @(posedge clk) begin
+                if(fill && aset==cache_set)
+                    cache[cache_set][cache_word*DW+:DW]<=filled[cache_word*DW+:DW];
+                else if(!fill && local_hit && req_write && rset==cache_set && rword==cache_word)
+                    cache[cache_set][cache_word*DW+:DW]<=req_data;
+            end
+        end
+    end endgenerate
     integer k;
     always @(posedge clk) begin
         resp_valid<=0;
