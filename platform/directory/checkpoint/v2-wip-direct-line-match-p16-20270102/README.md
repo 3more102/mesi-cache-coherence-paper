@@ -22,10 +22,12 @@ match on the now-critical path. No physical result is claimed yet.
 
 One matched P16 route is active at
 `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-staticwrite-directmatch-rerun-20270102/`.
-At the last inspection, detailed-route optimization iteration 0 had reached
-90% with 9,017 intermediate violations, and iteration 1 had just started. The
-checksummed `progress-snapshot-drt-opt0-90pct-20270102/` preserves the log
-prefix through that 90% entry plus the guide, synthesized netlist, and
+At the last inspection, detailed-route optimization iteration 1 had reached
+90% with 6,946 intermediate violations. The checksummed
+`progress-snapshot-drt-opt1-90pct-20270102/` preserves the route-log prefix
+through that entry. The sibling
+`progress-snapshot-drt-opt0-90pct-20270102/` preserves iteration 0 at 90%
+(9,017 intermediate violations), the route guide, synthesized netlist, and
 synthesis log. These are progress artifacts, not final DRC. Final DEF/SPEF,
 timing, area, power, and DRC outputs are pending. Do not restart or duplicate
 the active route.
