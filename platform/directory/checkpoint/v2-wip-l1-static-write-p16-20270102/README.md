@@ -19,10 +19,8 @@ removes the dynamic set and shared data selection from that write path.
 The change is a timing hypothesis, not a proven improvement. One matched P16
 route has been launched with output directed to
 `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-staticwrite-rerun-20270102/`.
-At the latest check, the layout wrapper was active and had written
-`directory_session_p16/synth.log`; OpenROAD had not started yet. Do not
-restart or duplicate this attempt. No area, delay, power, or DRC result is
-claimed until the wrapper exits successfully.
+Do not restart or duplicate this attempt. No area, delay, power, or DRC result
+is claimed until the wrapper exits successfully.
 
 ## Validation completed
 
