@@ -407,23 +407,24 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
             manifest are on the isolated
             [direct-match branch](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-direct-line-match-20270102/platform/directory/checkpoint/v2-wip-direct-line-match-p16-20270102/final-route-20270102/README.md);
             earlier staged log snapshots remain labeled intermediate.
-            A priority-factor follow-up is pushed on
-            `experiment/p16-rider-priority-factor-20270102`. Its replay,
+            The priority-factor follow-up is complete on
+            `experiment/p16-rider-priority-factor-20270102`. Replay, directed
             session/data/policy mutations, 10/10 progress mutations, and
-            524,280 exhaustive selector-equivalence cases passed. The matched
-            P16 physical flow is active at
-            `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/priority-factor-rerun-20270102/`;
-            latest inspection found detailed-route iteration 2 complete at
-            100% with 6,167 intermediate violations, followed by iteration 3
-            at 40% with 4,629. These are progress counts, not final DRC; no
-            final metrics are available. Checksummed route-log snapshots
-            preserve the transition and earlier stages. Do not restart or
-            duplicate.
-            Its current state and exact command are in the
-            [priority-factor WIP checkpoint](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-rider-priority-factor-20270102/platform/directory/checkpoint/v2-wip-priority-factor-p16-20270102/README.md).
-            The next optimization decision should use this route's measured
-            critical path; the direct full-line comparator and static-write
-            variants are completed experiments, not timing closure.
+            524,280 selector-equivalence cases passed. The matched P16 route
+            exited 0 with zero final detailed-route violations. Setup/hold WNS
+            are -0.837983/+0.023898 ns; area is 53,326 um2, wire 873,416 um,
+            vias 315,997, and vectorless total power 46.00697 mW. Its path is
+            `g_core[0].l1.out_line[2]` to `g_core[6].l1.out_type[0]`; it misses
+            1.2 ns by 837.983 ps and setup is 170.328 ps worse than
+            direct-line-match. The slack-adjusted period is 2.037983 ns
+            (490.681 MHz derived). Final DEF/SPEF/netlists, route guide/logs,
+            synthesis log, source lock, command, exit status, summary, and
+            checksums are in the
+            [final archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-rider-priority-factor-20270102/platform/directory/checkpoint/v2-wip-priority-factor-p16-20270102/final-route-20270102/README.md).
+            The empty DRC report is not foundry DRC, LVS, or signoff. All
+            interim route snapshots remain labeled intermediate. Next timing
+            work should target the measured L1 out-line to out-type path; this
+            candidate does not achieve closure.
             Verify both replay checks against the latest pushed research head;
             do not carry forward CI results from an older commit.
         The earlier highest-index variant changed 50 workload outputs despite

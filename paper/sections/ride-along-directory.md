@@ -312,8 +312,9 @@ cost of sessions.
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, one-hot selector + registered line-bit2 predecode | -795.9 ps / 1.9959 ns | 53,446 µm² | 823,868 µm | 43.7677 / 1.2270 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, predecode + static per-set/per-word L1 writes | -662.6 ps / 1.8626 ns | 53,079 µm² | 800,364 µm | 44.1161 / 1.2296 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, static writes + direct full-line match | -667.7 ps / 1.8677 ns | 53,025 µm² | 811,777 µm | 44.0436 / 1.2338 mW |
+| 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, static writes + factored rider-priority selection | -838.0 ps / 2.0380 ns | 53,326 µm² | 873,416 µm | 44.7723 / 1.2347 mW |
 
-All eight configurations shown here report zero final detailed-route violations;
+All nine configurations shown here report zero final detailed-route violations;
 none meets
 1.2 ns. The additional P16 row is a same-source reproduction of the WIP
 lowest-index one-hot rider-selector implementation. It has +32.115 ps hold
@@ -361,6 +362,24 @@ netlists, guide, logs, empty DRC report, summary, source lock, and checksums
 are in the [direct-line-match archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-direct-line-match-20270102/platform/directory/checkpoint/v2-wip-direct-line-match-p16-20270102/final-route-20270102/README.md).
 The empty DRC report is not foundry DRC or LVS; all these single-corner
 vectorless results are not signoff.
+
+The priority-factor candidate computes the lowest eligible-request and
+stored-rider indices separately, then applies the session closed/open mux.
+Its byte-identical replay, directed session/data/policy mutation tests, 10/10
+progress mutations, and 524,280 selector-equivalence cases passed. The
+matched P16 route completed with wrapper exit 0 and zero final detailed-route
+violations. Setup/hold WNS are −837.983/+23.898 ps; the worst path is
+`g_core[0].l1.out_line[2]` → `g_core[6].l1.out_type[0]`, with 2.1958 ns
+arrival and 1.3578 ns required. The slack-adjusted period is 2.037983 ns
+(490.681 MHz derived), missing the 1.2 ns target by 837.983 ps. Compared with
+the direct-line-match route, setup is 170.328 ps worse, hold is 21.800 ps
+worse, area increases 301 µm², wire 61,639 µm, vias 13,385, and vectorless
+total power 0.72961 mW. This selector factoring does not improve timing. The
+archive contains the final DEF/SPEF/netlists, route guide/log, synthesis log,
+empty DRC report, source lock, summary, exact command, exit status, and
+SHA-256 manifest
+([priority-factor P16 archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-rider-priority-factor-20270102/platform/directory/checkpoint/v2-wip-priority-factor-p16-20270102/final-route-20270102/README.md)).
+The empty DRC report is not foundry DRC, LVS, or signoff.
 
 A separately routed grant-ready gating rewrite completed with zero final
 detailed-route violations and the same P16 summary metrics as the one-hot
