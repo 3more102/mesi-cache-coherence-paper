@@ -48,20 +48,18 @@ there is no separate timing report file.
 
 ## Gate-level critical-path trace
 
-The setup path's first data gate is XNOR2 `_31235_`: its `net12760` input is
-buffered from `g_bank[3].bank.line[2]`, and its `net12486` input is buffered
-from `g_core[14].l1.out_line[2]`. The path then passes through NAND3 `_31239_`,
-NOR3 `_31240_`, and AOI22 `_31244_`, whose other input cone includes
-`g_bank[3].bank.riders[14]`; it continues through the eligibility/rider and
-ready-selection logic to `req_ready[1]`. The full routed path is in
+The setup path's first data gate is XNOR2 `_31235_`: `net12760` is buffered
+from `g_bank[3].bank.line[2]`, and `net12486` is buffered from
+`g_core[14].l1.out_line[2]`. The path continues through NAND3 `_31239_`,
+NOR3 `_31240_`, and AOI22 `_31244_`; the latter also receives a cone containing
+`g_bank[3].bank.riders[14]`. The path then passes through eligibility and
+rider selection to `req_ready[1]`. The complete routed path is in
 `directory_session_p16/route.log` around lines 971–1008, and the mapped cells
-are preserved in `directory_session_p16/final.v`.
+are in `directory_session_p16/final.v`.
 
-This trace identifies the line-match/eligibility/rider cone as a measured
-optimization target, rather than only the final grant mux. The isolated
-grant-ready rewrite currently under route produced byte-identical synthesized
-netlist and global-route guide hashes to this baseline, so it has not changed
-the mapped logic. Its final physical result is still pending.
+This trace points to the line-match/eligibility/rider cone as the measured
+optimization target. The separate grant-ready rewrite did not change the
+mapped logic and was physically neutral in its matched route.
 
 | P16 implementation | Setup WNS | Hold WNS | Area | Routed wire | Final DRT |
 |---|---:|---:|---:|---:|---:|

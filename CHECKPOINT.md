@@ -346,6 +346,14 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
          Continue with a distinct optimization on the measured line-match,
          eligibility, and rider cone; do not describe zero DRT as LVS or
          foundry signoff.
+         A separate registered line-bit predecode candidate passed its 207-case
+         replay and focused invariant proof, but its P16 route output was lost
+         when the temporary worktree disappeared after the route wrapper exited
+         with code 0. Its branch preserves placement and 50%-DRT progress
+         snapshots only; the 2,409 snapshot violations are intermediate, not
+         final DRC. No final predecode timing, area, power, or DRC result is
+         available. The old route is no longer running and was not restarted;
+         the candidate archive README gives a durable-output rerun command.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under
