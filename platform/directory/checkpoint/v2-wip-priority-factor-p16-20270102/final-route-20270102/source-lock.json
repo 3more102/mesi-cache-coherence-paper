@@ -1,0 +1,29 @@
+{
+  "rtl_source_commit": "a3a0aefc8b795f536207f3ac6251870a32ac179e",
+  "candidate_branch": "experiment/p16-rider-priority-factor-20270102",
+  "source_files": {
+    "platform/directory/checkpoint/v2-wip/dir_bank.sv": "0b97956a9067845164b8f93f8ef915efc2cd6bc95567970a76b18b51e508cb27",
+    "platform/directory/checkpoint/v2-wip/dir_l1.sv": "760fc0be283fe9bd9cbb58d9f6408a879f256a11c757dbceeca85c898a046b61",
+    "platform/directory/checkpoint/v2-wip/layout.py": "5267ab1e12472478f561e0656c641ece6b2f0b1bed6d56791f2353ce43cc955e"
+  },
+  "run_parameters": {
+    "ports": 16,
+    "period_ns": 1.2,
+    "utilization_target_pct": 55,
+    "jobs": 1,
+    "threads": 1,
+    "core_only": true,
+    "design": "directory_session_p16"
+  },
+  "tools": {
+    "openroad_version": "26Q4-5229-g4460b8d2ae",
+    "openroad_path": "/opt/or/usr/bin/openroad",
+    "pdk_path": "/opt/pdk"
+  },
+  "wrapper_exit_status": 0,
+  "notes": [
+    "RTL source hashes match the source commit.",
+    "PDK kit identity/version metadata was not captured separately.",
+    "OpenROAD detailed-route zero-violation result is not foundry DRC, LVS, or signoff."
+  ]
+}
