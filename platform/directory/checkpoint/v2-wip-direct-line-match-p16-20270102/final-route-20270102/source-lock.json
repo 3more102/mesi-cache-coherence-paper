@@ -1,0 +1,26 @@
+{
+  "repository": "3more102/mesi-cache-coherence-paper",
+  "rtl_branch": "experiment/p16-direct-line-match-20270102",
+  "rtl_commit": "f5bada2c586e1e951c2d2eccaae89d75dc6db1d9",
+  "rtl_file": "platform/directory/checkpoint/v2-wip/dir_bank.sv",
+  "rtl_file_sha256": "220fa9f3ce005e426801d6e5d6c8a6d966b4d389613375b2900f63c56d6c880a",
+  "flow_script": "platform/directory/checkpoint/v2-wip/layout.py",
+  "flow_script_sha256": "5267ab1e12472478f561e0656c641ece6b2f0b1bed6d56791f2353ce43cc955e",
+  "flow": {
+    "ports": 16,
+    "period_ns": 1.2,
+    "requested_utilization_percent": 55,
+    "jobs": 1,
+    "threads": 1,
+    "core_only": true,
+    "configuration": "directory_session_p16"
+  },
+  "tools": {
+    "openroad": "26Q4-5229-g4460b8d2ae",
+    "yosys": "0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "python": "3.14.4"
+  },
+  "pdk_path": "/opt/pdk",
+  "output_directory": "/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-staticwrite-directmatch-rerun-20270102",
+  "wrapper_exit_status": 0
+}

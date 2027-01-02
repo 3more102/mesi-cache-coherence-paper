@@ -18,19 +18,26 @@ match on the now-critical path. No physical result is claimed yet.
 - `python3 formal/progress_mutants.py` — passed; 10/10 progress mutations were
   rejected. This is mutation coverage, not an unbounded liveness proof.
 
-## Current matched run
+## Completed matched run
 
-One matched P16 route is active at
-`/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-staticwrite-directmatch-rerun-20270102/`.
-OpenROAD PID 9974 was still active at the last live check. The latest
-checksummed route-log prefix, in
-`progress-snapshot-drt-opt3-30pct-20270102/`, records optimization iteration 3
-at 30% with 5,455 intermediate violations. Earlier snapshots preserve
-iteration 3 at 10%, iteration 1 at 90% (6,946), and iteration 0 at 90%
-(9,017). The iteration-0 snapshot also preserves the route guide, synthesized
-netlist, and synthesis log. These are progress artifacts, not final DRC.
-Final DEF/SPEF, timing, area, power, and DRC outputs are pending. Do not
-restart or duplicate the active route.
+The one matched P16 route completed with wrapper exit status 0 and zero final
+detailed-route violations. Its full final DEF/SPEF, netlists, route guide,
+synthesis/routing logs, empty DRC report, source lock, summary, and SHA-256
+manifest are in
+[`final-route-20270102/`](final-route-20270102/). The empty DRC report is not
+foundry DRC, LVS, or signoff evidence.
+
+Setup WNS is −0.667655 ns and hold WNS is +0.045698 ns at the 1.2 ns target.
+Area is 53,025 µm² at 66% reported utilization, routed wire is 811,777 µm,
+vias are 302,612, and vectorless dynamic/leakage/total power is
+44.04357/1.233781/45.27736 mW. The measured path is
+`g_bank[0].bank.line[2]` → `req_ready[1]`; the slack-adjusted period is
+1.867655 ns (535.431 MHz derived), missing the target by 667.655 ps. Compared
+with the paired static-write candidate, setup is 5.062 ps worse; direct
+line-match did not improve timing or close the target.
+
+The earlier checksummed route-log progress snapshots remain separately
+preserved and labeled intermediate; none is presented as final DRC.
 
 ## Matched route
 

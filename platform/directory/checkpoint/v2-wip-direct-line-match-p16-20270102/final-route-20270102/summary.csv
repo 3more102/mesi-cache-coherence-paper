@@ -1,0 +1,21 @@
+metric,value,units,notes
+route_wrapper_exit_status,0,code,completed
+target_period,1.2,ns,requested
+requested_utilization,55,percent,flow parameter
+reported_utilization,66,percent,OpenROAD design area report
+setup_wns,-0.6676549313411329,ns,RESULT setup_wns converted from seconds
+hold_wns,0.0456975984830521,ns,RESULT hold_wns converted from seconds
+max_data_arrival,1.6277,ns,critical output path
+max_data_required,0.9600,ns,critical output path
+slack_adjusted_period,1.867654931341133,ns,derived as target period minus setup WNS
+derived_frequency,535.430814,MHz,1000 divided by slack-adjusted period; not a signoff clock result
+critical_path_start,g_bank[0].bank.line[2],signal,from final timing report
+critical_path_end,req_ready[1],signal,from final timing report
+final_detailed_route_violations,0,count,final 7th stubborn-tiles iteration
+final_drc_report_bytes,0,bytes,empty report is not foundry DRC or LVS
+area,53025,um2,reported design area
+routed_wire,811777,um,final route log
+vias,302612,count,final route log
+vectorless_dynamic_power,44.04357,mW,internal plus switching power
+vectorless_leakage_power,1.233781,mW,leakage estimate
+vectorless_total_power,45.27736,mW,vectorless estimate
