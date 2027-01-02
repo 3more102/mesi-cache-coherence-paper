@@ -311,8 +311,9 @@ cost of sessions.
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, explicit lowest-index one-hot rider selector | -732.4 ps / 1.9324 ns | 53,432 µm² | 836,304 µm | 43.7690 / 1.2274 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, one-hot selector + registered line-bit2 predecode | -795.9 ps / 1.9959 ns | 53,446 µm² | 823,868 µm | 43.7677 / 1.2270 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, predecode + static per-set/per-word L1 writes | -662.6 ps / 1.8626 ns | 53,079 µm² | 800,364 µm | 44.1161 / 1.2296 mW |
+| 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, static writes + direct full-line match | -667.7 ps / 1.8677 ns | 53,025 µm² | 811,777 µm | 44.0436 / 1.2338 mW |
 
-All seven configurations shown here report zero final detailed-route violations;
+All eight configurations shown here report zero final detailed-route violations;
 none meets
 1.2 ns. The additional P16 row is a same-source reproduction of the WIP
 lowest-index one-hot rider-selector implementation. It has +32.115 ps hold
@@ -346,6 +347,20 @@ route, not timing closure. The exact source, completed DEF/SPEF/netlists,
 timing/power/routing logs, empty DRC report, summary, and manifest are in the
 [static-write route archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-l1-static-write-20270102/platform/directory/checkpoint/v2-wip-l1-static-write-p16-20270102/final-route-20270102/README.md).
 These one-corner vectorless estimates are not signoff.
+
+A follow-on direct full-line-match candidate removed the registered bank-side
+line-bit2 predecode while retaining static per-set/per-word L1 writes. Its
+final route has zero detailed-route violations, +45.698 ps hold slack, and
+critical path `g_bank[0].bank.line[2]` → `req_ready[1]` (1.6277 ns arrival,
+0.9600 ns required). The slack-adjusted period is 1.867655 ns (535.431 MHz
+derived), still 667.655 ps beyond the 1.2 ns target. Against the paired
+static-write route, setup is 5.062 ps worse, hold improves by 29.231 ps, area
+falls 54 µm², wire rises 11,413 µm, vias rise 842, and vectorless total power
+falls 0.06828 mW. This candidate did not improve timing. Its final DEF/SPEF,
+netlists, guide, logs, empty DRC report, summary, source lock, and checksums
+are in the [direct-line-match archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-direct-line-match-20270102/platform/directory/checkpoint/v2-wip-direct-line-match-p16-20270102/final-route-20270102/README.md).
+The empty DRC report is not foundry DRC or LVS; all these single-corner
+vectorless results are not signoff.
 
 A separately routed grant-ready gating rewrite completed with zero final
 detailed-route violations and the same P16 summary metrics as the one-hot

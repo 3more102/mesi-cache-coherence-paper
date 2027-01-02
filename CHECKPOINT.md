@@ -389,11 +389,30 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
            attribution. Full DEF/SPEF/netlists/logs/summary/source hashes and
            SHA-256 manifest are on the isolated
            [static-write branch](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-l1-static-write-20270102/platform/directory/checkpoint/v2-wip-l1-static-write-p16-20270102/final-route-20270102/README.md).
-           No route is active. A next isolated timing experiment should target
-           the new request/bank/probe arbitration path to `req_ready[10]`;
-           do not repeat the completed static-write route.
-           Both replay checks passed on research head `17438f4`; this
-           checkpoint push will trigger fresh checks on the new head.
+            A direct full-line-match follow-up removed the registered bank-side
+            line-bit2 predecode while retaining static per-set/per-word L1
+            writes. The isolated route completed with wrapper exit 0 and zero
+            final DRT violations; its empty DRC report is not foundry DRC, LVS,
+            or signoff. Setup WNS is -0.667655 ns, hold WNS +0.045698 ns, area
+            53,025 um2, reported utilization 66%, routed wire 811,777 um, vias
+            302,612, and vectorless dynamic/leakage/total power
+            44.04357/1.233781/45.27736 mW. Its critical path is
+            `g_bank[0].bank.line[2]` to `req_ready[1]`, with 1.6277 ns arrival
+            and 0.9600 ns required. The slack-adjusted period is 1.867655 ns
+            (535.431 MHz derived), missing 1.2 ns by 667.655 ps. Against the
+            paired static-write route, setup is 5.062 ps worse; hold improves
+            29.231 ps, area falls 54 um2, wire rises 11,413 um, vias rise 842,
+            and vectorless total power falls 0.06828 mW. This does not improve
+            timing. Final DEF/SPEF/netlists/logs/summary/source lock and SHA-256
+            manifest are on the isolated
+            [direct-match branch](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-direct-line-match-20270102/platform/directory/checkpoint/v2-wip-direct-line-match-p16-20270102/final-route-20270102/README.md);
+            earlier staged log snapshots remain labeled intermediate.
+            No route is active. A next isolated timing candidate must target
+            the measured bank-line-to-`req_ready[1]` cone; the direct full-line
+            comparator and static-write variants are completed experiments,
+            not timing closure.
+            Verify both replay checks against the latest pushed research head;
+            do not carry forward CI results from an older commit.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under
