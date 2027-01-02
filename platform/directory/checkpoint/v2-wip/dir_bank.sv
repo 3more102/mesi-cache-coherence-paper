@@ -40,6 +40,7 @@ module dir_bank #(
         NL=(1<<(AW-OFF))/BANKS, NG=(PORTS+GRAIN-1)/GRAIN,
         // One field is an owner number or a sharer map, never both.
         IW=NG>PW ? NG : PW, XW=NL>1 ? $clog2(NL) : 1,
+        BANK_BITS=(BANKS>1 && ((BANKS & (BANKS-1))==0)) ? $clog2(BANKS) : 0,
         TW=$clog2(HOP+MEM_CYCLES+SESSION+2)+1;
     // One read port and one write port each. See the storage options below.
     reg [LW-1:0] mem [0:NL-1];
@@ -138,7 +139,15 @@ module dir_bank #(
     end
 
     generate for(g=0;g<PORTS;g=g+1) begin : g_line_match
-        assign line_match[g]=rq_line[(AW-OFF)*g+:AW-OFF]==line;
+        // The parent filters rq_valid by bank; for power-of-two banks the
+        // low line-address bits are therefore already equal.
+        if(BANK_BITS!=0) begin : g_bank_local_tag
+            assign line_match[g]=
+                rq_line[(AW-OFF)*g+BANK_BITS+:AW-OFF-BANK_BITS]==
+                line[BANK_BITS+:AW-OFF-BANK_BITS];
+        end else begin : g_full_line
+            assign line_match[g]=rq_line[(AW-OFF)*g+:AW-OFF]==line;
+        end
     end endgenerate
 
     wire is_owned=owned[x];
