@@ -11,10 +11,17 @@ lowest eligible bit and lowest stored-rider bit separately, then applies the
 moving that state mux off the line-match-to-grant priority reduction. It
 changes no state, request ordering, or protocol latency.
 
-An exhaustive selector-equivalence check passed 524,280 state/mask cases for
-widths 1–16. The byte-identical replay, mutation suites, and bounded-progress
-mutation checks are running; update this checkpoint with their final status
-before claiming validation. No physical route has started yet.
+Validation passed before routing:
+
+- The selector-equivalence check covered 524,280 state/mask cases for widths
+  1–16.
+- `JOBS=4 bash verify.sh | diff -u verify.txt -` matched the canonical replay
+  byte-for-byte.
+- `python3 mutants.py` passed the directed session and data/policy mutation
+  suites.
+- `python3 formal/progress_mutants.py` detected all 10 progress mutations.
+
+The physical route is launched separately only after these checks pass.
 
 If validation passes, run one matched P16 core-only route with the same
 Nangate45 setup (1.2 ns, 55% requested utilization, one job and thread). Save
