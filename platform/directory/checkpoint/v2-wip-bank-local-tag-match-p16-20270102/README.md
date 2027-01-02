@@ -37,5 +37,8 @@ claimed.
 
 No physical result exists yet. The next matched P16 run uses the same 1.2 ns
 target, 55% utilization, four banks, one OpenROAD thread, and a fresh output
-directory. Its result must be compared against the archived priority-factor
-parent. Intermediate routing counts are not final DRC.
+directory at
+`/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/bank-local-tag-match-rerun-20270102/`.
+The exact invocation is in `run.command`; hashes and tool version are in
+`source-lock.json`. Its result must be compared against the archived
+priority-factor parent. Intermediate routing counts are not final DRC.
