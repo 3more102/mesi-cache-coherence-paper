@@ -413,10 +413,11 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
             524,280 exhaustive selector-equivalence cases passed. The matched
             P16 physical flow is active at
             `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/priority-factor-rerun-20270102/`;
-            latest inspection found detailed-route optimization iteration 0
-            at 70%, reporting 5,871 intermediate violations. This is not final
-            DRC; no final metrics are available. Checksummed guide/log
-            snapshots at 30% and 60% are on the candidate branch. Do not
+            latest inspection found detailed-route iteration 0 complete at
+            100% with 11,352 intermediate violations, followed by iteration 1
+            at 10% with 15,593 intermediate violations. Neither count is final
+            DRC; no final metrics are available. Checksummed route-log
+            snapshots preserve the transition and earlier stages. Do not
             restart or duplicate the run.
             Its current state and exact command are in the
             [priority-factor WIP checkpoint](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-rider-priority-factor-20270102/platform/directory/checkpoint/v2-wip-priority-factor-p16-20270102/README.md).
