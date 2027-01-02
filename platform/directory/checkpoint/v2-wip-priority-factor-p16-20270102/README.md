@@ -38,4 +38,8 @@ python3 platform/directory/checkpoint/v2-wip/layout.py \
 
 The persistent output is under
 `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/priority-factor-rerun-20270102/`.
-Do not treat intermediate routing counts as final DRC.
+The checksummed
+[`progress-snapshot-placement-20270102/`](progress-snapshot-placement-20270102/)
+preserves the synthesized netlist, synthesis log, and route-log prefix from
+the pre-DRT placement/resizing phase. Do not treat intermediate routing
+counts as final DRC.
