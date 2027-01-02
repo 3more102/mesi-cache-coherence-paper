@@ -1,9 +1,10 @@
 # Related work and originality check
 
 Titles, authors and venues were confirmed against publisher or author pages on
-2026-12-31. Only abstracts and public summaries were consulted for this table,
-except where a full text link is given. Read the full papers before citing
-specific claims in the manuscript.
+2026-12-31; the coalescing papers below were checked on 2027-01-02. Full texts
+were consulted for the Cluster Cache Monitor journal article, Intra-Cluster
+Coalescing, and DL-MSHR. Other entries may still rely on abstracts or public
+summaries; read those papers before making specific manuscript claims.
 
 | Work | Relation to this repository |
 |---|---|
@@ -33,12 +34,17 @@ several requests are served by one trip. Both parts are old.
 | G. Kurian, O. Khan and S. Devadas, "The Locality-Aware Adaptive Cache Coherence Protocol," ISCA 2013. [doi](https://doi.org/10.1145/2485922.2485967) | Hardware profiles each line and caches privately only lines with high locality; others are accessed at the shared cache | **Closest for ordinary loads and stores.** Each core is a private or remote sharer of each line, chosen by comparing its past use with a threshold (4 in the paper). Remote sharers read and write single words at home. The directory keeps a mode, a utilization counter and a timestamp per tracked core. RIDE keeps none of these and decides from requests waiting now. [Re-implemented here](../platform/directory/locality/README.md) as a baseline |
 | G. Zhang, W. Horn and D. Sanchez, "Exploiting Commutativity to Reduce the Cost of Updates to Shared Data in Cache-Coherent Systems," MICRO 2015. [text](https://people.csail.mit.edu/sanchez/papers/2015.coup.micro.pdf) | Many cores buffer commutative updates at once | New instructions, commutative updates only |
 | V. Patel, S. Biswas and M. Chaudhuri, "Leveraging Cache Coherence to Detect and Repair False Sharing On-the-Fly," MICRO 2024. [text](https://www.cse.iitk.ac.in/users/swarnendu/files/papers/micro24.pdf) | Detects false sharing and lets cores keep private copies, with byte-level access metadata | Removes later false-sharing misses entirely, which RIDE does not. It ends privatization on true sharing, which RIDE also serves |
+| G. Li, O. Temam, Z. Liu, S. Guo and D. Wang, "Cluster Cache Monitor: Leveraging the Proximity Data in CMP," *International Journal of Parallel Programming* 43(6), 1054–1077, 2015. [doi](https://doi.org/10.1007/s10766-014-0339-0) | The journal version adds a Cluster Request Buffer (CRB): it records redundant same-address L1 misses within a cluster before NoC injection and forwards the returning data to the waiting interfaces | **Closest located miss-coalescing analogue.** RIDE lets requests reach the home bank, then serves eligible reads/stores within the active MESI transaction; it does not use cluster proximity or suppress those initial requests |
+| L. Wang, X. Zhao, D. R. Kaeli, Z.-Y. Wang and L. Eeckhout, "Intra-Cluster Coalescing to Reduce GPU NoC Pressure," IPDPS 2018, 990–999. [doi](https://doi.org/10.1109/IPDPS.2018.00108) | A cluster merge table coalesces L1 misses from different SMs before NoC injection and fans returned data out to the waiting SMs | GPU-side request aggregation before the network; RIDE operates at a directory bank after requests arrive |
+| Y. Gu and L. Chen, "Dynamically Linked MSHRs for Adaptive Miss Handling in GPUs," ICS 2019, 510–521. [doi](https://doi.org/10.1145/3330345.3330390) | Dynamically reallocates MSHR slot sets between primary-miss entries and secondary-miss capacity | Changes miss-tracking capacity, not the coherence service rule |
 | "VAMOs: Versatile Atomic Memory Operations for High-Performance Many-core Architectures," MICRO 2026. [text](https://webs.um.es/aros/papers/pdfs/jferrer-micro26.pdf) | **Closest use of the home queue.** Searches the incoming request queue at home for the same line and sends a contention hint that trains a near/far predictor | Atomics only. The queue does not change how the current request is served; the paper says so. RIDE serves the queued requests in the current transaction |
 | B. Ocalan et al., "PhasedStore," HPCA 2026. [text](https://iacoma.cs.uiuc.edu/iacoma-papers/hpca26_2.pdf) | Overlapped write-through stores with directory support and write coalescing | Different goal: ordering under TSO, not contention |
 
-The abstracts of all of these were read. For the Locality-Aware paper, VAMOs,
-Active Memory Operations and FSLite the relevant sections were also read. Read
-all of them in full before submission.
+The full Cluster Cache Monitor journal article was checked specifically for
+the CRB's queueing point and response fan-out; the Intra-Cluster Coalescing
+and DL-MSHR full texts were also consulted. For the Locality-Aware paper,
+VAMOs, Active Memory Operations and FSLite the relevant sections were read.
+The remaining sources still need full-text review before submission.
 
 ## What can be claimed
 
@@ -47,7 +53,9 @@ Defensible, if the final measurements support it:
 - A home-side rule that serves the *currently queued* ordinary loads and
   stores for a line inside one ownership transaction, then still hands the
   line to the requester. It needs no predictor, threshold, new instruction
-  or directory state. We found no earlier protocol with exactly this rule.
+  or directory state. The reviewed CCM CRB is a close but distinct
+  pre-NoC coalescer. This targeted search found no identical home-grant rule;
+  that is not an absolute novelty claim.
 - An inductive proof of coherence for that rule at RTL level, with a bound:
   a request waiting when a store transaction starts completes within it.
 - A measurement against a matched directory and a snooper whose hits run in

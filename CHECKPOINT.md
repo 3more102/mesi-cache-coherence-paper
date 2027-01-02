@@ -422,18 +422,21 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
             checksums are in the
             [final archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-rider-priority-factor-20270102/platform/directory/checkpoint/v2-wip-priority-factor-p16-20270102/final-route-20270102/README.md).
             The empty DRC report is not foundry DRC, LVS, or signoff. All
-            interim route snapshots remain labeled intermediate. The next
-            isolated candidate,
-            `experiment/p16-bank-local-tag-match-20270102`, narrows the
-            same-bank line comparator using the top-level bank-filter
-            invariant. Canonical replay, all mutation suites, and a P4/BANKS4
-            Yices progress proof passed. Its matched P16 route has started;
-            latest inspection found the OpenROAD process active and
-            `route.log` being written. Its timing lines are intermediate; no
-            final route metrics exist yet. Do not restart or duplicate it. The
-            WIP pointer and exact command are in
-            [the bank-local tag-match checkpoint](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-bank-local-tag-match-20270102/platform/directory/checkpoint/v2-wip-bank-local-tag-match-p16-20270102/README.md).
-            This follow-up remains experimental and is not timing closure.
+            interim route snapshots remain labeled intermediate. The isolated
+            `experiment/p16-bank-local-tag-match-20270102` candidate passed
+            canonical replay, all mutation suites, a P4/BANKS4 Yices progress
+            proof, and exhaustive comparator-equivalence checks. Its matched
+            P16 route exited 0 with zero final detailed-route violations.
+            Setup/hold WNS are -0.664733/+0.038775 ns; area is 53,519 um2,
+            wire 832,559 um, vias 309,012, and vectorless total power
+            45.708590 mW. Its path is `g_core[1].l1.out_line[2]` to
+            `g_bank[0].bank.mem[3][14]`; it misses the 1.2 ns target by
+            664.733 ps. Setup improves by 173.250 ps over priority-factor but
+            only 2.922 ps over direct-line-match. The final DEF/SPEF, netlists,
+            route guide/logs, summary, source lock, exit status, and SHA-256
+            manifest are in the
+            [verified final archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-bank-local-tag-match-20270102/platform/directory/checkpoint/v2-wip-bank-local-tag-match-p16-20270102/final-route-20270102/README.md).
+            This is not timing closure or foundry signoff.
             Verify both replay checks against the latest pushed research head;
             do not carry forward CI results from an older commit.
         The earlier highest-index variant changed 50 workload outputs despite

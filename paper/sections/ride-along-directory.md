@@ -99,6 +99,24 @@ and home-side execution, but focus on uncached shared memory or operations
 selected by software rather than ordinary accesses already queued for a
 cached MESI line.
 
+Miss coalescing is also established. Intra-Cluster Coalescing uses a cluster
+merge table to combine GPU L1 misses from different SMs before NoC injection,
+then fans the response out to waiting SMs
+([Wang et al., IPDPS 2018](https://doi.org/10.1109/IPDPS.2018.00108)).
+The closest reviewed analogue is the Cluster Request Buffer in the
+Cluster Cache Monitor journal article: it records same-address hits-on-miss
+within a cluster before NoC injection and forwards the returning data to the
+waiting network interfaces
+([Li et al., 2015](https://doi.org/10.1007/s10766-014-0339-0)). Dynamically
+Linked MSHRs instead changes how GPU miss-tracking slots are allocated between
+primary and secondary misses
+([Gu and Chen, ICS 2019](https://doi.org/10.1145/3330345.3330390)). These works
+mean that same-address request merging and response fan-out are not RIDE's
+novelty claim. RIDE lets requests reach the home bank, then serves eligible
+reads and stores inside the active MESI grant transaction before the original
+requester receives the line. The difference is the service point and
+transaction behavior, not coalescing by itself.
+
 Home-side access to ordinary data is closer. GLOW and Locality-Aware
 coherence let selected reads or writes use shared data without first moving a
 private line [Kaxiras and Goodman, 1996; Kurian et al., 2013]. Their mode or
@@ -115,10 +133,11 @@ RIDE changes service of eligible requests in the current MESI transaction.
 Ownership-delay designs such as Mirage and Lease/Release hold a page or line
 for a time window, which is a different policy from completing waiting
 requests at home. The repository's [related-work matrix](../../research/RELATED_WORK.md)
-records these differences and source-audit status. It is a targeted review:
-several entries were checked from abstracts or public summaries, so full-text
-review and a broader citation search remain necessary before submission. We
-therefore make no absolute “first” claim.
+records these differences and source-audit status. Full texts were consulted
+for the Cluster Cache Monitor journal article, Intra-Cluster Coalescing, and
+DL-MSHR. This remains a targeted review; several other entries rely on
+abstracts or public summaries, so a broader full-text citation search remains
+necessary before submission. We make no absolute “first” claim.
 
 ## Verification
 
@@ -313,8 +332,9 @@ cost of sessions.
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, predecode + static per-set/per-word L1 writes | -662.6 ps / 1.8626 ns | 53,079 µm² | 800,364 µm | 44.1161 / 1.2296 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, static writes + direct full-line match | -667.7 ps / 1.8677 ns | 53,025 µm² | 811,777 µm | 44.0436 / 1.2338 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, static writes + factored rider-priority selection | -838.0 ps / 2.0380 ns | 53,326 µm² | 873,416 µm | 44.7723 / 1.2347 mW |
+| 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, static writes + bank-local tag match | -664.7 ps / 1.8647 ns | 53,519 µm² | 832,559 µm | 44.4669 / 1.2417 mW |
 
-All nine configurations shown here report zero final detailed-route violations;
+All ten configurations shown here report zero final detailed-route violations;
 none meets
 1.2 ns. The additional P16 row is a same-source reproduction of the WIP
 lowest-index one-hot rider-selector implementation. It has +32.115 ps hold
@@ -379,6 +399,24 @@ archive contains the final DEF/SPEF/netlists, route guide/log, synthesis log,
 empty DRC report, source lock, summary, exact command, exit status, and
 SHA-256 manifest
 ([priority-factor P16 archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-rider-priority-factor-20270102/platform/directory/checkpoint/v2-wip-priority-factor-p16-20270102/final-route-20270102/README.md)).
+The empty DRC report is not foundry DRC, LVS, or signoff.
+
+A bank-local tag-match candidate compared only the address bits above the
+power-of-two bank index, relying on the existing top-level filter that routes
+requests to their selected bank. The canonical replay, 35/35 session/data/
+policy mutations, 10/10 progress mutations, a P4/BANKS4 Yices progress proof,
+and exhaustive same-bank comparator checks passed. The matched P16 route
+exited 0 and its final detailed-route summary reports zero violations. Setup/
+hold WNS are −664.733/+38.775 ps, with 53,519 µm² area, 832,559 µm wire,
+309,012 vias, and vectorless dynamic/leakage power of 44.466860/1.241731 mW.
+The measured critical path is `g_core[1].l1.out_line[2]` →
+`g_bank[0].bank.mem[3][14]` (2.0536 ns arrival, 1.3889 ns required). It misses
+the 1.2 ns target by 664.733 ps. Setup improves by 173.250 ps versus the
+priority-factor candidate but only 2.922 ps versus direct-line-match; area,
+wire, hold, vias, and power do not improve against direct-line-match. This is
+not timing closure. The final DEF/SPEF/netlists, route/timing/power logs,
+summary, source lock, exit status, and checksums are in the
+[bank-local tag-match route archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-bank-local-tag-match-20270102/platform/directory/checkpoint/v2-wip-bank-local-tag-match-p16-20270102/final-route-20270102/README.md).
 The empty DRC report is not foundry DRC, LVS, or signoff.
 
 A separately routed grant-ready gating rewrite completed with zero final
