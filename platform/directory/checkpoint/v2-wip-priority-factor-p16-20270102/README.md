@@ -23,7 +23,7 @@ Validation passed before routing:
 
 The single matched P16 physical-flow job remains active. At the latest
 inspection, optimization iteration 0 had reached 100% with 11,352
-intermediate violations and iteration 1 had reached 40% with 13,190.
+intermediate violations and iteration 1 had reached 60% with 11,016.
 Neither count is final DRC. No final timing, area, power, or routing result
 is available. Do not restart or duplicate this run.
 
@@ -53,5 +53,7 @@ preserves the 80% route-log prefix. The checksummed
 [`progress-snapshot-drt-iteration1-10pct-20270102/`](progress-snapshot-drt-iteration1-10pct-20270102/)
 preserves the iteration transition and 10% progress. The checksummed
 [`progress-snapshot-drt-iteration1-40pct-20270102/`](progress-snapshot-drt-iteration1-40pct-20270102/)
-preserves the subsequent 40% route-log prefix. All are intermediate only;
+preserves the 40% route-log prefix. The checksummed
+[`progress-snapshot-drt-iteration1-60pct-20270102/`](progress-snapshot-drt-iteration1-60pct-20270102/)
+preserves the subsequent 60% route-log prefix. All are intermediate only;
 do not treat progress counts as final DRC.
