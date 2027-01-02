@@ -1,0 +1,53 @@
+{
+  "source_commit": "64925bd8f5b4e4f25f210401e0a13778d882679b",
+  "parent_branch": "experiment/p16-rider-priority-factor-20270102",
+  "parent_commit": "c5fdcb6d320841262f13e1703d174de82912bd1f",
+  "source_files": {
+    "platform/directory/checkpoint/v2-wip/dir_bank.sv": "5f6852c20153cee4c4673e3d4c656710cc01c5a086200d0f6ff84e1a6718545d",
+    "platform/directory/checkpoint/v2-wip/dir_l1.sv": "760fc0be283fe9bd9cbb58d9f6408a879f256a11c757dbceeca85c898a046b61",
+    "platform/directory/checkpoint/v2-wip/layout.py": "5267ab1e12472478f561e0656c641ece6b2f0b1bed6d56791f2353ce43cc955e",
+    "platform/directory/checkpoint/v2-wip/mesi_directory.sv": "eff3a3979e2996675086ff08f19ca079dccb9232650faacd3908c7121807355f"
+  },
+  "run_parameters": {
+    "ports": 16,
+    "banks": 4,
+    "period_ns": 1.2,
+    "utilization_target_pct": 55,
+    "jobs": 1,
+    "threads": 1,
+    "core_only": true,
+    "design": "directory_session_p16",
+    "output": "/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/bank-local-tag-match-rerun-20270102"
+  },
+  "tools": {
+    "openroad_version": "26Q4-5229-g4460b8d2ae",
+    "openroad_path": "/opt/or/usr/bin/openroad",
+    "pdk_path": "/opt/pdk"
+  },
+  "results": {
+    "wrapper_exit_status": 0,
+    "final_detailed_route_violations": 0,
+    "drc_report_bytes": 0,
+    "setup_wns_ns": -0.664732713318017,
+    "hold_wns_ns": 0.03877453913503359,
+    "critical_path_start": "g_core[1].l1.out_line[2]",
+    "critical_path_end": "g_bank[0].bank.mem[3][14]",
+    "critical_path_arrival_ns": 2.0536,
+    "critical_path_required_ns": 1.3889,
+    "area_um2": 53519,
+    "utilization_pct": 66,
+    "wire_um": 832559,
+    "vias": 309012,
+    "vectorless_dynamic_mW": 44.46686,
+    "vectorless_leakage_mW": 1.241731,
+    "vectorless_total_mW": 45.70859,
+    "slack_adjusted_period_ns": 1.864732713318017,
+    "derived_fmax_MHz": 536.27
+  },
+  "notes": [
+    "The route wrapper exited 0; the final detailed-route summary reports zero violations.",
+    "The empty drc.rpt is not foundry DRC, LVS, or signoff.",
+    "PDK kit identity/version metadata was not captured separately.",
+    "The route is a one-corner vectorless experiment, not signoff."
+  ]
+}

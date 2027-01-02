@@ -35,12 +35,12 @@ claimed.
 
 ## Physical route
 
-The single matched P16 job has started, using the 1.2 ns target, 55%
-utilization, four banks, and one OpenROAD thread. At latest inspection, its
-OpenROAD process was active in the physical-design flow and `route.log` was
-being written. Timing in this log is intermediate, not final. Do not restart
-or duplicate it. No final route metrics or DRC result exists yet. The persistent output is
-`/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/bank-local-tag-match-rerun-20270102/`.
-The exact invocation is in `run.command`; hashes and tool version are in
-`source-lock.json`. Its result must be compared against the archived
-priority-factor parent. Intermediate routing counts are not final DRC.
+The matched P16 run completed with wrapper exit 0 and zero violations in the
+final detailed-route summary. Setup/hold WNS are -0.664733/+0.038775 ns;
+area is 53,519 µm², routed wire 832,559 µm, vias 309,012, and vectorless total
+power 45.708590 mW. The measured path is
+`g_core[1].l1.out_line[2]` → `g_bank[0].bank.mem[3][14]`; the run misses the
+1.2 ns target by 664.733 ps and is not timing closure. The full [final route
+archive](final-route-20270102/README.md) preserves the DEF/SPEF, final
+netlists, route guide and logs, source lock, summary, exit status, and
+checksums. Its empty DRC report is not foundry DRC, LVS, or signoff.

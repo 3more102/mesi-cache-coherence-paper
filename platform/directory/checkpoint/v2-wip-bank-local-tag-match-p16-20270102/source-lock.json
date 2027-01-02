@@ -25,7 +25,7 @@
     "pdk_path": "/opt/pdk"
   },
   "notes": [
-    "One matched route was launched; final result and wrapper exit status will be added only after it completes.",
+    "Final metrics and wrapper exit status are archived in final-route-20270102/.",
     "PDK kit identity/version metadata was not captured separately.",
     "The route is a one-corner vectorless experiment, not signoff."
   ]

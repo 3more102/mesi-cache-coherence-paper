@@ -1,0 +1,2 @@
+design,ports,target_ns,setup_slack_ns,hold_slack_ns,slack_adjusted_period_ns,derived_fmax_MHz,area_um2,utilization_pct,wire_um,vias,final_detailed_route_violations,dynamic_mW,leakage_mW,total_mW
+directory_session_p16,16,1.2,-0.664732713318,0.038774539135,1.864732713318,536.269886,53519,66,832559,309012,0,44.466860,1.241731,45.708590
