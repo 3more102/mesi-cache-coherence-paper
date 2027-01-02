@@ -10,9 +10,10 @@ compare.
 The canonical replay, all 35 session/data/policy mutations, all 10 progress
 mutations, and a P4/BANKS4 Yices progress proof passed before routing. One
 matched P16 physical-flow job has started with the same 1.2 ns target and 55%
-utilization as the measured priority-factor parent. At latest inspection,
-synthesis was in progress; no OpenROAD route metrics are available yet.
-Do not restart or duplicate it.
+utilization as the measured priority-factor parent. OpenROAD is active and
+`route.log` is being written. Any current timing entries are intermediate;
+there are no final route metrics or DRC results yet. Do not restart or
+duplicate it.
 
 The exact command, source hashes, and tool version are recorded on the
 isolated branch. The persistent output is
