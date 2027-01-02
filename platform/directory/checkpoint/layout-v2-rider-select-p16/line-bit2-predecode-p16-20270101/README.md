@@ -39,7 +39,7 @@ candidate.
 
 ## Completed-attempt status
 
-The route process has exited and is no longer active. Its wrapper reported
+The original route process has exited and is no longer active. Its wrapper reported
 `exit_code=0`, but the live output tree was in a temporary worktree that
 disappeared during the sandbox reset before final artifacts were archived. No
 route restart occurred. This archive preserves the immutable placement log and
@@ -68,3 +68,14 @@ The original 1.2 ns target still applies. Report setup/hold slack, critical
 path, area, utilization, routed wire, power, and final DRT only from the
 completed rerun's final outputs. This one-corner flow is not LVS or foundry
 signoff.
+
+## Replacement route progress
+
+After checking that no OpenROAD process was running, one replacement attempt
+was started with output directed to the persistent `/mesi` checkout. Its
+immutable progress snapshot is in
+`../line-bit2-predecode-rerun-20270102/progress-snapshot-drt-opt1-60pct-20270102/`.
+At capture, detailed-route optimization iteration 1 was 60% complete and the
+log reported 10,150 violations. This is intermediate routing data, not final
+DRC. The replacement route remains active; no final timing, area, power, or
+DRT result is claimed.
