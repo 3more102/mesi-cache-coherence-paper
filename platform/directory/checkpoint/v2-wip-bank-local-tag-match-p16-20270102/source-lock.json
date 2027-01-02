@@ -25,7 +25,7 @@
     "pdk_path": "/opt/pdk"
   },
   "notes": [
-    "This is a pre-run lock; final result and wrapper exit status will be added only after the single matched route completes.",
+    "One matched route was launched; final result and wrapper exit status will be added only after it completes.",
     "PDK kit identity/version metadata was not captured separately.",
     "The route is a one-corner vectorless experiment, not signoff."
   ]

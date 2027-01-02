@@ -35,9 +35,10 @@ claimed.
 
 ## Physical route
 
-No physical result exists yet. The next matched P16 run uses the same 1.2 ns
-target, 55% utilization, four banks, one OpenROAD thread, and a fresh output
-directory at
+The single matched P16 job has started, using the 1.2 ns target, 55%
+utilization, four banks, and one OpenROAD thread. At latest inspection, its
+synthesis log was being written and no OpenROAD routing result existed. Do not
+restart or duplicate it. The persistent output is
 `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/bank-local-tag-match-rerun-20270102/`.
 The exact invocation is in `run.command`; hashes and tool version are in
 `source-lock.json`. Its result must be compared against the archived
