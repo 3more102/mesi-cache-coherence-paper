@@ -10,10 +10,12 @@ The byte-identical 207-case replay, session/data/policy mutation suites,
 across widths 1–16 passed. One matched P16 physical-flow job is active at
 `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/priority-factor-rerun-20270102/`.
 At latest inspection, detailed-route optimization iteration 0 had reached
-100% with 11,352 intermediate violations, then iteration 1 began at 10% with
-15,593 intermediate violations. Neither count is final DRC. There is no final
-timing, area, power, or routing result. Checksummed log snapshots preserve
-the transition and earlier progress. Do not restart or duplicate the run.
+100% with 11,352 intermediate violations, then iteration 1 reached 60% with
+11,016 intermediate violations (down from 13,190 at 40%). These are progress
+counts, not final DRC.
+There is no final timing, area, power, or routing result. Checksummed log
+snapshots preserve the transition and earlier progress. Do not restart or
+duplicate the run.
 
 The isolated README has the exact command and parameters. The final route,
 if completed, must be archived separately and compared against the completed
