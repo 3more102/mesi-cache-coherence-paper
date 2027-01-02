@@ -347,13 +347,17 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
          eligibility, and rider cone; do not describe zero DRT as LVS or
          foundry signoff.
          A separate registered line-bit predecode candidate passed its 207-case
-         replay and focused invariant proof, but its P16 route output was lost
-         when the temporary worktree disappeared after the route wrapper exited
-         with code 0. Its branch preserves placement and 50%-DRT progress
-         snapshots only; the 2,409 snapshot violations are intermediate, not
-         final DRC. No final predecode timing, area, power, or DRC result is
-         available. The old route is no longer running and was not restarted;
-         the candidate archive README gives a durable-output rerun command.
+         replay and focused invariant proof, but the original route output was
+         lost when its temporary worktree disappeared after the wrapper exited
+         with code 0. The original branch preserves placement and 50%-DRT
+         snapshots only; its 2,409 violations are intermediate, not final DRC.
+         No final predecode result is claimed from that attempt. After verifying
+         the old route had exited and no OpenROAD process remained, one durable
+         replacement route was launched. Its persistent output is
+         `platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-predecode-rerun-20270102/`;
+         the latest immutable branch snapshot is at first DRT optimization
+         iteration 1, 60%, with 10,150 intermediate violations. The route is
+         still running; no final timing, area, power, or DRC result is claimed.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under
