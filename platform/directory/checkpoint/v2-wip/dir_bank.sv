@@ -89,13 +89,19 @@ module dir_bank #(
     wire due=!rst && fsm==GRANT && left==0;
     wire riding=(due || open) && ride_set!=0;
     wire [PORTS-1:0] pick;
+    wire [PORTS-1:0] elig_first;
+    wire [PORTS-1:0] riders_first;
     wire [PORTS-1:0] pick_getm;
     generate for(pick_core=0;pick_core<PORTS;pick_core=pick_core+1) begin : g_pick
         if(pick_core==0) begin
-            assign pick[pick_core]=ride_set[pick_core];
+            assign elig_first[pick_core]=elig[pick_core];
+            assign riders_first[pick_core]=riders[pick_core];
         end else begin
-            assign pick[pick_core]=ride_set[pick_core] && !(|ride_set[pick_core-1:0]);
+            assign elig_first[pick_core]=elig[pick_core] && !(|elig[pick_core-1:0]);
+            assign riders_first[pick_core]=riders[pick_core] && !(|riders[pick_core-1:0]);
         end
+        assign pick[pick_core]=closed ? riders_first[pick_core] :
+            open && left==0 ? 0 : elig_first[pick_core];
         assign pick_getm[pick_core]=pick[pick_core] && rq_type[2*pick_core+:2]==GETM;
     end endgenerate
     wire selected_getm=|pick_getm;
