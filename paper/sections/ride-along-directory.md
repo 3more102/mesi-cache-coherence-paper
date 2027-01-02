@@ -309,8 +309,10 @@ cost of sessions.
 | 16 | `RIDE=0`, sessions off | -651.0 ps / 1.8510 ns | 47,896 µm² | 722,473 µm | 40.6190 / 1.1034 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24` | -795.0 ps / 1.9950 ns | 51,419 µm² | 770,368 µm | 42.8847 / 1.1828 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, explicit lowest-index one-hot rider selector | -732.4 ps / 1.9324 ns | 53,432 µm² | 836,304 µm | 43.7690 / 1.2274 mW |
+| 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, one-hot selector + registered line-bit2 predecode | -795.9 ps / 1.9959 ns | 53,446 µm² | 823,868 µm | 43.7677 / 1.2270 mW |
 
-All five routes report zero final detailed-route violations; none meets
+All six configurations shown here report zero final detailed-route violations;
+none meets
 1.2 ns. The additional P16 row is a same-source reproduction of the WIP
 lowest-index one-hot rider-selector implementation. It has +32.115 ps hold
 slack, a 1.932391 ns slack-adjusted period (517.5 MHz derived), and its
@@ -318,6 +320,18 @@ worst setup path runs from `g_bank[3].bank.line[2]` to `req_ready[1]`.
 The 1.2 ns target is missed by 0.732391 ns. Its final netlist, DEF, SPEF,
 route/timing log, empty DRC report, summary, and checksums are in the
 [persistent P16 route archive](../../platform/directory/checkpoint/layout-v2-rider-select-p16/reproduced-route-20270101/README.md).
+
+A registered line-bit2 predecode candidate passed the 207-case replay and a
+focused invariant proof, then completed routing with zero final detailed-route
+violations. It still misses the target by 795.885 ps, 63.5 ps worse than the
+same-source reproduction. Its worst routed path moved to
+`g_core[10].l1.out_line[3]` → `g_core[7].l1.cache[0][6]`; it has +20.135 ps
+hold slack and 501.031 MHz derived slack-adjusted frequency. Area increased
+14 µm² while routed wire fell by 12,436 µm; vectorless total power changed by
+−0.00165 mW. This result does not support the predecode as a timing
+improvement. The final DEF, SPEF, netlists, route/timing log, empty DRC report,
+summary, and SHA-256 manifest are in the
+[completed predecode route archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-line-bit2-predecode-20270101/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-predecode-rerun-20270102/README.md).
 
 A separately routed grant-ready gating rewrite completed with zero final
 detailed-route violations and the same P16 summary metrics as the one-hot

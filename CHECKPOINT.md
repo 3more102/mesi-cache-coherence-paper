@@ -346,19 +346,30 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
          Continue with a distinct optimization on the measured line-match,
          eligibility, and rider cone; do not describe zero DRT as LVS or
          foundry signoff.
-         A separate registered line-bit predecode candidate passed its 207-case
-         replay and focused invariant proof, but the original route output was
-         lost when its temporary worktree disappeared after the wrapper exited
-         with code 0. The original branch preserves placement and 50%-DRT
-         snapshots only; its 2,409 violations are intermediate, not final DRC.
-         No final predecode result is claimed from that attempt. After verifying
-         the old route had exited and no OpenROAD process remained, one durable
-         replacement route was launched. Its persistent output is
-         `platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-predecode-rerun-20270102/`;
-         the latest immutable branch snapshot is at DRT optimization iteration
-         2, 30%, with 6,059 intermediate violations. An earlier iteration-1,
-         60% snapshot remains available separately. The route is still running;
-         no final timing, area, power, or DRC result is claimed.
+          A registered line-bit2 predecode candidate passed the 207-case replay
+          and focused invariant proof. Its first routed attempt's temporary
+          output was lost; only placement and progress snapshots survived, so
+          those intermediate violation counts are not final DRC evidence. After
+          confirming no OpenROAD process remained, one replacement route wrote
+          to a persistent output directory and exited with code 0. The completed
+          archive, exact command, logs, final DEF/SPEF/netlists, empty DRC report,
+          summary, and SHA-256 manifest are on the isolated
+          [predecode branch](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-line-bit2-predecode-20270101/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-predecode-rerun-20270102/README.md).
+          Final detailed routing reported zero violations. Setup WNS is
+          -0.795885 ns, hold WNS +0.020135 ns, area 53,446 um2, utilization
+          66%, routed wire 823,868 um, vias 291,406, and vectorless total power
+          44.99471 mW. The slack-adjusted period is 1.995885 ns (501.031 MHz
+          derived), missing 1.2 ns by 795.885 ps. The actual critical path is
+          `g_core[10].l1.out_line[3]` to `g_core[7].l1.cache[0][6]`; this is
+          63.5 ps worse than the same-source P16 reproduction. The predecode
+          changed the critical path but did not close timing. These one-corner,
+          vectorless results are not signoff. No route is active. Do not rerun
+          this identical candidate; a new isolated optimization should target
+          the measured L1 output-to-cache path and preserve this result.
+          Exact reproduction command:
+          `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-predecode-rerun-20270102 --jobs 1 --threads 1 --ports 16 --period 1.2 --util 55 --core-only --only directory_session_p16`.
+          Both replay checks passed on pre-update PR head `5fefbe0`; recheck
+          them after pushing this checkpoint update.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under
