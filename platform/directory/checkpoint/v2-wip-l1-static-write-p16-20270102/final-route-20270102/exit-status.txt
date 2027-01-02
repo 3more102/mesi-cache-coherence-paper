@@ -1,0 +1,4 @@
+route_wrapper_exit_code=0
+openroad_process_stopped=yes
+final_summary_marker=RESULT vias_wires done
+final_detailed_route_violations=0

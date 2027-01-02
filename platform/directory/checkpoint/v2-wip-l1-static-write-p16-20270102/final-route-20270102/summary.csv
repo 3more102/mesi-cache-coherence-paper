@@ -1,0 +1,21 @@
+metric,value,units,notes
+route_wrapper_exit_code,0,code,Observed background task exit
+requested_target_period,1.2,ns,OpenROAD target
+setup_wns,-0.662593091505,ns,Final extracted timing report
+hold_wns,0.016466328301,ns,Final extracted timing report
+slack_adjusted_period,1.862593091505,ns,Derived target minus setup WNS
+slack_adjusted_frequency,536.885917,MHz,Derived reciprocal of slack-adjusted period
+critical_path_startpoint,g_core[1].l1.out_line[2],register,Physical flop _56098_
+critical_path_endpoint,req_ready[10],output,Output delay 0.240 ns
+critical_path_data_arrival,1.6226,ns,Final timing report
+critical_path_data_required,0.9600,ns,Final timing report
+cell_area,53079,um^2,Final synthesis/route report
+reported_utilization,66,percent,55 percent requested
+final_routed_wire_length,800364,um,Final global detailed-route result
+final_via_count,301770,count,Final detailed-route result
+final_detailed_route_violations,0,count,Final DRT iteration completion
+final_drc_report_bytes,0,bytes,Empty report; not foundry signoff
+vectorless_dynamic_power,44.11605,mW,Internal plus switching power
+vectorless_leakage_power,1.229590,mW,Final vectorless power report
+vectorless_total_power,45.34564,mW,Final vectorless power report
+source_commit,7bb674f41f1cd582150a4b961ff12026d0b2f86c,git commit,Static-write change atop predecode source
