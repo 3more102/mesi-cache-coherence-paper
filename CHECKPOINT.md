@@ -407,10 +407,19 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
             manifest are on the isolated
             [direct-match branch](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-direct-line-match-20270102/platform/directory/checkpoint/v2-wip-direct-line-match-p16-20270102/final-route-20270102/README.md);
             earlier staged log snapshots remain labeled intermediate.
-            No route is active. A next isolated timing candidate must target
-            the measured bank-line-to-`req_ready[1]` cone; the direct full-line
-            comparator and static-write variants are completed experiments,
-            not timing closure.
+            A priority-factor follow-up is pushed on
+            `experiment/p16-rider-priority-factor-20270102`. Its replay,
+            session/data/policy mutations, 10/10 progress mutations, and
+            524,280 exhaustive selector-equivalence cases passed. The matched
+            P16 physical flow is active at
+            `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/priority-factor-rerun-20270102/`;
+            latest inspection found OpenROAD in resizing before detailed-route
+            progress, with no final metrics. Do not restart or duplicate it.
+            Its current state and exact command are in the
+            [priority-factor WIP checkpoint](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-rider-priority-factor-20270102/platform/directory/checkpoint/v2-wip-priority-factor-p16-20270102/README.md).
+            The next optimization decision should use this route's measured
+            critical path; the direct full-line comparator and static-write
+            variants are completed experiments, not timing closure.
             Verify both replay checks against the latest pushed research head;
             do not carry forward CI results from an older commit.
         The earlier highest-index variant changed 50 workload outputs despite
