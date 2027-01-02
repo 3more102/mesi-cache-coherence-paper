@@ -6,7 +6,8 @@ at `g_core[1].l1.out_line[2]`; inspection traced the first comparator arc
 through a MUX used to select the bank's registered line-bit2 predecode. This
 candidate removes that bank-side predecode state and restores direct full-line
 equality in `dir_bank.sv`. The hypothesis is to shorten the requester-line
-match on the now-critical path. No physical result is claimed yet.
+match on the now-critical path. The completed matched-route measurement is
+reported below.
 
 ## Validation
 
