@@ -1,4 +1,4 @@
-# Checkpoint, 2027-01-01
+# Checkpoint, 2027-01-02
 
 Branch `research/directory-coherence-20261231`, draft PR #2. `main` is untouched (44ccf75).
 
@@ -361,15 +361,39 @@ python3 formal/run.py --out /tmp/s4 --PORTS 4 --SETS 1 --AW 2 --DW 1 --SESSION 4
           44.99471 mW. The slack-adjusted period is 1.995885 ns (501.031 MHz
           derived), missing 1.2 ns by 795.885 ps. The actual critical path is
           `g_core[10].l1.out_line[3]` to `g_core[7].l1.cache[0][6]`; this is
-          63.5 ps worse than the same-source P16 reproduction. The predecode
-          changed the critical path but did not close timing. These one-corner,
-          vectorless results are not signoff. No route is active. Do not rerun
-          this identical candidate; a new isolated optimization should target
-          the measured L1 output-to-cache path and preserve this result.
+           63.5 ps worse than the same-source P16 reproduction. The predecode
+           changed the critical path but did not close timing. These one-corner,
+           vectorless results are not signoff.
           Exact reproduction command:
           `python3 platform/directory/checkpoint/v2-wip/layout.py --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad --out /mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-predecode-rerun-20270102 --jobs 1 --threads 1 --ports 16 --period 1.2 --util 55 --core-only --only directory_session_p16`.
-          Both replay checks passed on pre-update PR head `5fefbe0`; recheck
-          them after pushing this checkpoint update.
+           A follow-on static per-set/per-word cache-write candidate started
+           from the predecode parent and changed only `dir_l1.sv`. The
+           byte-identical 207-case replay, RAM=0/1 directed session mutations,
+           35/35 data/policy mutants, and 10/10 progress mutants passed before
+           routing. The isolated source commit is `7bb674f`; its full route
+           exited 0, finished with zero final DRT violations, and has an empty
+           DRC report. Final metrics are setup WNS -0.662593 ns, hold
+           +0.016466 ns, 1.862593 ns slack-adjusted period (536.886 MHz
+           derived), 53,079 um2 at 66% reported utilization, 800,364 um routed
+           wire, 301,770 vias, and vectorless dynamic/leakage/total power
+           44.11605/1.229590/45.34564 mW. It misses the 1.2 ns target by
+           662.593 ps; these one-corner vectorless estimates are not signoff.
+           The measured setup path is `g_core[1].l1.out_line[2]` (flop
+           `_56098_`) to `req_ready[10]`, with 1.6226 ns data arrival and
+           0.9600 ns required time. Against the paired predecode-only parent,
+           setup improves 133.292 ps, area drops 367 um2, and wire drops
+           23,504 um; hold slack drops 3.669 ps, vias increase 10,364, and
+           total power increases 0.35093 mW. The predecode and static-write
+           commits are both present in this candidate, so comparison to the
+           older one-hot-only route is context, not a single-change
+           attribution. Full DEF/SPEF/netlists/logs/summary/source hashes and
+           SHA-256 manifest are on the isolated
+           [static-write branch](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-l1-static-write-20270102/platform/directory/checkpoint/v2-wip-l1-static-write-p16-20270102/final-route-20270102/README.md).
+           No route is active. A next isolated timing experiment should target
+           the new request/bank/probe arbitration path to `req_ready[10]`;
+           do not repeat the completed static-write route.
+           Both replay checks passed on research head `17438f4`; this
+           checkpoint push will trigger fresh checks on the new head.
         The earlier highest-index variant changed 50 workload outputs despite
         all assertions passing; its source, full output, reference, and diff are
         archived under

@@ -310,8 +310,9 @@ cost of sessions.
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24` | -795.0 ps / 1.9950 ns | 51,419 µm² | 770,368 µm | 42.8847 / 1.1828 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, explicit lowest-index one-hot rider selector | -732.4 ps / 1.9324 ns | 53,432 µm² | 836,304 µm | 43.7690 / 1.2274 mW |
 | 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, one-hot selector + registered line-bit2 predecode | -795.9 ps / 1.9959 ns | 53,446 µm² | 823,868 µm | 43.7677 / 1.2270 mW |
+| 16 | `RIDE=3`, `SESSION=128`, `LINGER=24`, predecode + static per-set/per-word L1 writes | -662.6 ps / 1.8626 ns | 53,079 µm² | 800,364 µm | 44.1161 / 1.2296 mW |
 
-All six configurations shown here report zero final detailed-route violations;
+All seven configurations shown here report zero final detailed-route violations;
 none meets
 1.2 ns. The additional P16 row is a same-source reproduction of the WIP
 lowest-index one-hot rider-selector implementation. It has +32.115 ps hold
@@ -332,6 +333,19 @@ hold slack and 501.031 MHz derived slack-adjusted frequency. Area increased
 improvement. The final DEF, SPEF, netlists, route/timing log, empty DRC report,
 summary, and SHA-256 manifest are in the
 [completed predecode route archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-line-bit2-predecode-20270101/platform/directory/checkpoint/layout-v2-rider-select-p16/line-bit2-predecode-rerun-20270102/README.md).
+
+The paired static per-set/per-word write-decode candidate also completed with
+zero final detailed-route violations. Compared with its predecode-only parent,
+setup WNS improves by 133.292 ps, while hold slack decreases by 3.669 ps,
+area decreases by 367 µm², routed wire decreases by 23,504 µm, vias increase
+by 10,364, and vectorless total power increases by 0.35093 mW. The measured
+critical path moves to `g_core[1].l1.out_line[2]` → `req_ready[10]`; arrival is
+1.6226 ns and required time is 0.9600 ns. It still misses 1.2 ns by
+662.593 ps, so the result is an improvement over the paired predecode-only
+route, not timing closure. The exact source, completed DEF/SPEF/netlists,
+timing/power/routing logs, empty DRC report, summary, and manifest are in the
+[static-write route archive](https://github.com/3more102/mesi-cache-coherence-paper/blob/experiment/p16-l1-static-write-20270102/platform/directory/checkpoint/v2-wip-l1-static-write-p16-20270102/final-route-20270102/README.md).
+These one-corner vectorless estimates are not signoff.
 
 A separately routed grant-ready gating rewrite completed with zero final
 detailed-route violations and the same P16 summary metrics as the one-hot
