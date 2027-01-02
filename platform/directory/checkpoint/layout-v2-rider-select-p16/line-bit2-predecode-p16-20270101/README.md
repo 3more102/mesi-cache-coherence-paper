@@ -73,9 +73,10 @@ signoff.
 
 After checking that no OpenROAD process was running, one replacement attempt
 was started with output directed to the persistent `/mesi` checkout. Its
-immutable progress snapshot is in
-`../line-bit2-predecode-rerun-20270102/progress-snapshot-drt-opt1-60pct-20270102/`.
-At capture, detailed-route optimization iteration 1 was 60% complete and the
-log reported 10,150 violations. This is intermediate routing data, not final
+latest immutable progress snapshot is in
+`../line-bit2-predecode-rerun-20270102/progress-snapshot-drt-opt2-20270102/`.
+At capture, detailed-route optimization iteration 2 was 30% complete and the
+log reported 6,059 violations. The earlier iteration-1 60% snapshot remains
+available separately. Both counts are intermediate routing data, not final
 DRC. The replacement route remains active; no final timing, area, power, or
 DRT result is claimed.
