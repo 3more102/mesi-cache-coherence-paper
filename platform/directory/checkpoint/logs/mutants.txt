@@ -1,0 +1,24 @@
+control: PASS
+accept-stale-putm: owner lost
+drop-putm-data: memory line 3
+forget-owner-as-sharer: sharer lost
+forget-new-sharer: sharer lost
+skip-first-sharer-probe: copy data line 2
+exclusive-with-sharers: SWMR
+ignore-dirty-reply: copy data line 2
+lose-dirty-downgrade: memory line 1
+victim-buffer-silent: stale load port 3 addr 4 got 0d9b1166 want 293c6f44 cycle 115
+probe-keeps-copy: SWMR
+downgrade-keeps-owner: SWMR
+store-hit-in-shared: copy data line 0
+drop-dirty-victim: stale load port 2 addr 5 got 00000000 want 59bf08a1 cycle 23
+fill-drops-store: store echo
+close-on-first-reply: copy data line 2
+probe-misses-victim: stale load port 3 addr 4 got 0d9b1166 want 293c6f44 cycle 115
+hit-during-probe: SWMR
+rider-store-lost: copy data line 0
+upgrade-keeps-copy: copy data line 1
+rider-not-recorded: sharer lost
+reader-rides-on-exclusive: SWMR
+rider-keeps-line: SWMR
+DETECTED 22/22

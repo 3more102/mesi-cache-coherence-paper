@@ -1,0 +1,1 @@
+cd /tmp/f; S=$1; D=$2; T=$3; rm -rf $D.$S; mkdir $D.$S; cp $D/design.sv $D.$S/; sed "s/smtbmc --unroll z3/smtbmc $S/; s/^timeout .*/timeout $T/" $D/job.sby > $D.$S/job.sby; cd $D.$S; s=$SECONDS; sby -f job.sby > sby.log 2>&1; echo "$D $S rc=$? $((SECONDS-s))s"

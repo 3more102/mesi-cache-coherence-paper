@@ -1,0 +1,5 @@
+design,ports,target_ns,setup_slack_ns,hold_slack_ns,achieved_ns,fmax_MHz,area_um2,utilization,wire_um,router_violations,dynamic_mW,leakage_mW
+directory_p8,8,1.2,-0.1871,0.0674,1.3871,720.9,25143,63,278886,0,21.4584,0.5583
+directory_session_p8,8,1.2,-0.5766,0.0426,1.7766,562.9,28482,64,334753,0,23.5251,0.6467
+directory_p16,16,1.2,-0.651,0.0364,1.851,540.2,47896,65,722473,0,40.619,1.1034
+directory_session_p16,16,1.2,-0.795,0.0399,1.995,501.3,51419,65,770368,0,42.8847,1.1828

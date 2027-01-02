@@ -1,0 +1,16 @@
+14:    output reg [PORTS-1:0] req_ready, resp_valid,
+15:    output reg [DW*PORTS-1:0] resp_data,
+16:    output wire bus_busy,
+17:    output wire [PORTS-1:0] ev_hit, ev_useful, ev_dirty,
+18:    output wire ev_txn, ev_evict
+design,ports,target_ns,setup_slack_ns,hold_slack_ns,achieved_ns,fmax_MHz,area_um2,utilization,wire_um,router_violations,dynamic_mW,leakage_mW
+directory_session_p4,4,1.2,-0.0033,0.0855,1.2033,831.0,12458,59,111524,0,11.0622,0.2669
+directory_session_p4 done
+
+real	5m25.379s
+user	3m35.825s
+sys	0m8.941s
+340 rows 4 16
+snoop_serial_p16 done
+snoop_parallel_p8 done
+directory_p8 done

@@ -1,0 +1,86 @@
+SBY 20:20:23 [job] Removing directory '/tmp/f/c2/job'.
+SBY 20:20:23 [job] Copy '/tmp/f/c2/design.sv' to '/tmp/f/c2/job/src/design.sv'.
+SBY 20:20:23 [job] engine_0: smtbmc --unroll yices
+SBY 20:20:23 [job] base: starting process "cd job/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:20:26 [job] base: finished (returncode=0)
+SBY 20:20:26 [job] prep: starting process "cd job/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:20:27 [job] prep: finished (returncode=0)
+SBY 20:20:27 [job] smt2: starting process "cd job/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 20:20:27 [job] smt2: finished (returncode=0)
+SBY 20:20:27 [job] engine_0: starting process "cd job; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 20  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 20:20:27 [job] engine_0: ##   0:00:00  Solver: yices
+SBY 20:20:27 [job] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 20:20:28 [job] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 20:20:28 [job] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 20:20:28 [job] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 20:20:28 [job] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 20:20:28 [job] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 20:20:28 [job] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 20:20:28 [job] engine_0: ##   0:00:00  Reached cover statement in step 6 at mesi_directory: design.sv:728.17-728.70 (_witness_.check_cover_design_sv_728_3151)
+SBY 20:20:28 [job] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 20:20:29 [job] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 20:20:29 [job] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 20:20:29 [job] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 20:20:29 [job] engine_0: ##   0:00:01  Checking cover reachability in step 6..
+SBY 20:20:29 [job] engine_0: ##   0:00:01  Checking cover reachability in step 7..
+SBY 20:20:29 [job] engine_0: ##   0:00:01  Checking cover reachability in step 8..
+SBY 20:20:29 [job] engine_0: ##   0:00:01  Checking cover reachability in step 9..
+SBY 20:20:29 [job] engine_0: ##   0:00:01  Reached cover statement in step 9 at mesi_directory: design.sv:723.3-723.60 (_witness_.check_cover_design_sv_723_3125)
+SBY 20:20:29 [job] engine_0: ##   0:00:02  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 20:20:29 [job] engine_0: ##   0:00:02  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 20:20:29 [job] engine_0: ##   0:00:02  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 20:20:29 [job] engine_0: ##   0:00:02  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 20:20:30 [job] engine_0: ##   0:00:02  Checking cover reachability in step 9..
+SBY 20:20:30 [job] engine_0: ##   0:00:02  Checking cover reachability in step 10..
+SBY 20:20:30 [job] engine_0: ##   0:00:02  Reached cover statement in step 10 at mesi_directory: design.sv:725.3-725.52 (_witness_.check_cover_design_sv_725_3141)
+SBY 20:20:30 [job] engine_0: ##   0:00:02  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 20:20:30 [job] engine_0: ##   0:00:03  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 20:20:30 [job] engine_0: ##   0:00:03  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 20:20:30 [job] engine_0: ##   0:00:03  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 20:20:30 [job] engine_0: ##   0:00:03  Checking cover reachability in step 10..
+SBY 20:20:31 [job] engine_0: ##   0:00:03  Checking cover reachability in step 11..
+SBY 20:20:31 [job] engine_0: ##   0:00:03  Reached cover statement in step 11 at mesi_directory: design.sv:727.5-727.42 (_witness_.check_cover_design_sv_727_3147)
+SBY 20:20:31 [job] engine_0: ##   0:00:03  Writing trace to VCD file: engine_0/trace3.vcd
+SBY 20:20:32 [job] engine_0: ##   0:00:04  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY 20:20:32 [job] engine_0: ##   0:00:04  Writing trace to constraints file: engine_0/trace3.smtc
+SBY 20:20:32 [job] engine_0: ##   0:00:04  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY 20:20:32 [job] engine_0: ##   0:00:04  Checking cover reachability in step 11..
+SBY 20:20:32 [job] engine_0: ##   0:00:05  Checking cover reachability in step 12..
+SBY 20:20:33 [job] engine_0: ##   0:00:05  Reached cover statement in step 12 at mesi_directory: design.sv:730.17-730.69 (_witness_.check_cover_design_sv_730_3157)
+SBY 20:20:33 [job] engine_0: ##   0:00:05  Writing trace to VCD file: engine_0/trace4.vcd
+SBY 20:20:33 [job] engine_0: ##   0:00:05  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY 20:20:33 [job] engine_0: ##   0:00:05  Writing trace to constraints file: engine_0/trace4.smtc
+SBY 20:20:33 [job] engine_0: ##   0:00:05  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY 20:20:33 [job] engine_0: ##   0:00:06  Checking cover reachability in step 12..
+SBY 20:20:33 [job] engine_0: ##   0:00:06  Reached cover statement in step 12 at mesi_directory: design.sv:724.3-724.75 (_witness_.check_cover_design_sv_724_3133)
+SBY 20:20:33 [job] engine_0: ##   0:00:06  Writing trace to VCD file: engine_0/trace5.vcd
+SBY 20:20:34 [job] engine_0: ##   0:00:06  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY 20:20:34 [job] engine_0: ##   0:00:06  Writing trace to constraints file: engine_0/trace5.smtc
+SBY 20:20:34 [job] engine_0: ##   0:00:07  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY 20:20:34 [job] engine_0: ##   0:00:07  Checking cover reachability in step 12..
+SBY 20:20:35 [job] engine_0: ##   0:00:07  Checking cover reachability in step 13..
+SBY 20:20:36 [job] engine_0: ##   0:00:08  Checking cover reachability in step 14..
+SBY 20:20:36 [job] engine_0: ##   0:00:08  Reached cover statement in step 14 at mesi_directory: design.sv:722.3-722.78 (_witness_.check_cover_design_sv_722_3116)
+SBY 20:20:36 [job] engine_0: ##   0:00:08  Writing trace to VCD file: engine_0/trace6.vcd
+SBY 20:20:37 [job] engine_0: ##   0:00:09  Writing trace to Verilog testbench: engine_0/trace6_tb.v
+SBY 20:20:37 [job] engine_0: ##   0:00:09  Writing trace to constraints file: engine_0/trace6.smtc
+SBY 20:20:37 [job] engine_0: ##   0:00:09  Writing trace to Yosys witness file: engine_0/trace6.yw
+SBY 20:20:37 [job] engine_0: ##   0:00:09  Status: passed
+SBY 20:20:37 [job] engine_0: finished (returncode=0)
+SBY 20:20:37 [job] engine_0: Status returned by engine: pass
+SBY 20:20:37 [job] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:14 (14)
+SBY 20:20:37 [job] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:07 (7)
+SBY 20:20:37 [job] summary: engine_0 (smtbmc --unroll yices) returned pass
+SBY 20:20:37 [job] summary: cover trace: job/engine_0/trace0.vcd
+SBY 20:20:37 [job] summary:   reached cover statement mesi_directory._witness_.check_cover_design_sv_728_3151 at design.sv:728.17-728.70 in step 6
+SBY 20:20:37 [job] summary: cover trace: job/engine_0/trace1.vcd
+SBY 20:20:37 [job] summary:   reached cover statement mesi_directory._witness_.check_cover_design_sv_723_3125 at design.sv:723.3-723.60 in step 9
+SBY 20:20:37 [job] summary: cover trace: job/engine_0/trace2.vcd
+SBY 20:20:37 [job] summary:   reached cover statement mesi_directory._witness_.check_cover_design_sv_725_3141 at design.sv:725.3-725.52 in step 10
+SBY 20:20:37 [job] summary: cover trace: job/engine_0/trace3.vcd
+SBY 20:20:37 [job] summary:   reached cover statement mesi_directory._witness_.check_cover_design_sv_727_3147 at design.sv:727.5-727.42 in step 11
+SBY 20:20:37 [job] summary: cover trace: job/engine_0/trace4.vcd
+SBY 20:20:37 [job] summary:   reached cover statement mesi_directory._witness_.check_cover_design_sv_730_3157 at design.sv:730.17-730.69 in step 12
+SBY 20:20:37 [job] summary: and 2 further traces
+SBY 20:20:37 [job] summary: see job/PASS for a complete summary
+SBY 20:20:37 [job] DONE (PASS, rc=0)

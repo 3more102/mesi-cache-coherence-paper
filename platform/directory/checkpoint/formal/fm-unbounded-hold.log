@@ -1,0 +1,47 @@
+SBY 20:19:41 [job] Removing directory '/tmp/fm/unbounded-hold/job'.
+SBY 20:19:41 [job] Copy '/tmp/fm/unbounded-hold/design.sv' to '/tmp/fm/unbounded-hold/job/src/design.sv'.
+SBY 20:19:41 [job] engine_0: smtbmc --unroll yices
+SBY 20:19:41 [job] base: starting process "cd job/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:19:44 [job] base: finished (returncode=0)
+SBY 20:19:44 [job] prep: starting process "cd job/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:19:44 [job] prep: finished (returncode=0)
+SBY 20:19:44 [job] smt2: starting process "cd job/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 20:19:44 [job] smt2: finished (returncode=0)
+SBY 20:19:44 [job] engine_0: starting process "cd job; yosys-smtbmc -s yices --presat --unroll --noprogress -t 18  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Solver: yices
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 20:19:45 [job] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 20:19:46 [job] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 20:19:46 [job] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 20:19:46 [job] engine_0: ##   0:00:01  BMC failed!
+SBY 20:19:46 [job] engine_0: ##   0:00:01  Value for anyconst mesi_directory.f_watch (design.sv:0.0-0.0): 2
+SBY 20:19:46 [job] engine_0: ##   0:00:01  Assert failed in mesi_directory: design.sv:210.27-210.47 (_witness_.check_flatten_g_core_1__l1__assert_design_sv_210_1208)
+SBY 20:19:46 [job] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace.vcd
+SBY 20:19:46 [job] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 20:19:46 [job] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace.smtc
+SBY 20:19:46 [job] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 20:19:46 [job] engine_0: ##   0:00:01  Status: failed
+SBY 20:19:46 [job] engine_0: finished (returncode=1)
+SBY 20:19:46 [job] engine_0: Status returned by engine: FAIL
+SBY 20:19:46 [job] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY 20:19:46 [job] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 20:19:46 [job] summary: engine_0 (smtbmc --unroll yices) returned FAIL
+SBY 20:19:46 [job] summary: counterexample trace: job/engine_0/trace.vcd
+SBY 20:19:46 [job] summary:   failed assertion mesi_directory._witness_.check_flatten_g_core_1__l1__assert_design_sv_210_1208 at design.sv:210.27-210.47 in step 9
+SBY 20:19:46 [job] DONE (FAIL, rc=0)

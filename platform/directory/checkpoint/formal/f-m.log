@@ -1,0 +1,48 @@
+SBY 19:35:17 [job] Removing directory '/tmp/f/m/job'.
+SBY 19:35:17 [job] Copy '/tmp/f/m/design.sv' to '/tmp/f/m/job/src/design.sv'.
+SBY 19:35:17 [job] engine_0: smtbmc --unroll z3
+SBY 19:35:17 [job] base: starting process "cd job/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:35:20 [job] base: finished (returncode=0)
+SBY 19:35:20 [job] prep: starting process "cd job/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:35:20 [job] prep: finished (returncode=0)
+SBY 19:35:20 [job] smt2: starting process "cd job/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:35:21 [job] smt2: finished (returncode=0)
+SBY 19:35:21 [job] engine_0: starting process "cd job; yosys-smtbmc -s z3 --presat --unroll --noprogress -t 18  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Solver: z3
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:35:21 [job] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 19:35:22 [job] engine_0: ##   0:00:01  Checking assumptions in step 7..
+SBY 19:35:22 [job] engine_0: ##   0:00:01  Checking assertions in step 7..
+SBY 19:35:23 [job] engine_0: ##   0:00:02  Checking assumptions in step 8..
+SBY 19:35:23 [job] engine_0: ##   0:00:02  Checking assertions in step 8..
+SBY 19:35:25 [job] engine_0: ##   0:00:04  Checking assumptions in step 9..
+SBY 19:35:26 [job] engine_0: ##   0:00:05  Checking assertions in step 9..
+SBY 19:35:30 [job] engine_0: ##   0:00:09  Checking assumptions in step 10..
+SBY 19:35:30 [job] engine_0: ##   0:00:09  Checking assertions in step 10..
+SBY 19:35:37 [job] engine_0: ##   0:00:16  Checking assumptions in step 11..
+SBY 19:35:37 [job] engine_0: ##   0:00:16  Checking assertions in step 11..
+SBY 19:35:50 [job] engine_0: ##   0:00:29  Checking assumptions in step 12..
+SBY 19:35:51 [job] engine_0: ##   0:00:30  Checking assertions in step 12..
+SBY 19:36:02 [job] engine_0: ##   0:00:41  Checking assumptions in step 13..
+SBY 19:36:02 [job] engine_0: ##   0:00:41  Checking assertions in step 13..
+SBY 19:36:12 [job] engine_0: ##   0:00:51  Checking assumptions in step 14..
+SBY 19:36:13 [job] engine_0: ##   0:00:51  Checking assertions in step 14..
+SBY 19:36:19 [job] Reached TIMEOUT (60 seconds). Terminating all subprocesses.
+SBY 19:36:19 [job] engine_0: terminating process
+SBY 19:36:19 [job] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:01 (61)
+SBY 19:36:19 [job] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 19:36:19 [job] summary: engine_0 (smtbmc --unroll z3) did not return a status
+SBY 19:36:19 [job] summary: engine_0 did not produce any traces
+SBY 19:36:19 [job] DONE (TIMEOUT, rc=8)

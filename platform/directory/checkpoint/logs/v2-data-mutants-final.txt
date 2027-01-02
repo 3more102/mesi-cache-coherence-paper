@@ -1,0 +1,43 @@
+control RAM=0: PASS
+session-keeps-old-owner RAM=0: rejected
+handover-without-store RAM=0: rejected
+control RAM=1: PASS
+session-keeps-old-owner RAM=1: rejected
+handover-without-store RAM=1: rejected
+control: PASS
+accept-stale-putm: owner lost
+drop-putm-data: memory line 3
+forget-owner-as-sharer: sharer lost
+forget-new-sharer: sharer lost
+skip-first-sharer-probe: copy data line 2
+exclusive-with-sharers: SWMR
+ignore-dirty-reply: copy data line 2
+lose-dirty-downgrade: memory line 1
+victim-buffer-silent: stale load port 3 addr 4 got 0d9b1166 want 293c6f44 cycle 115
+probe-keeps-copy: SWMR
+downgrade-keeps-owner: SWMR
+store-hit-in-shared: copy data line 0
+drop-dirty-victim: stale load port 2 addr 5 got 00000000 want 59bf08a1 cycle 23
+fill-drops-store: store echo
+close-on-first-reply: copy data line 2
+probe-misses-victim: stale load port 3 addr 4 got 0d9b1166 want 293c6f44 cycle 115
+hit-during-probe: SWMR
+rider-store-lost: copy data line 0
+upgrade-keeps-copy: copy data line 1
+rider-not-recorded: sharer lost
+reader-rides-on-exclusive: SWMR
+rider-keeps-line: SWMR
+session-store-lost: memory line 1
+session-requester-store-lost: memory line 0
+session-requester-keeps-copy: owner lost
+session-not-written-back: memory line 0
+session-keeps-old-owner: directed RAM 0/1 session regression
+handover-forgets-owner: owner lost
+handover-names-wrong-owner: owner lost
+handover-without-store: directed RAM 0/1 session regression
+ram-reads-previous-request: stale load port 2 addr 5 got 00000000 want 59bf08a1 cycle 26
+ram-entry-not-forwarded: open session retains directory owner
+ram-forgets-written-line: memory line 3
+probe-acknowledged-by-all-banks: copy data line 12
+request-seen-by-wrong-bank: stale load port 0 addr 7 got 00000000 want d56c5ee4 cycle 94
+DETECTED 35/35

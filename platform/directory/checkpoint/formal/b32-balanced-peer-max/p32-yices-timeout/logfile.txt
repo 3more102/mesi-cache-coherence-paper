@@ -1,0 +1,31 @@
+SBY 10:42:25 [job] Removing directory '/tmp/progress-balanced-max-p32-yices/job'.
+SBY 10:42:25 [job] Copy '/tmp/progress-balanced-max-p32-yices/design.sv' to '/tmp/progress-balanced-max-p32-yices/job/src/design.sv'.
+SBY 10:42:25 [job] engine_0: smtbmc --unroll yices
+SBY 10:42:25 [job] base: starting process "cd job/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 10:42:46 [job] base: finished (returncode=0)
+SBY 10:42:46 [job] prep: starting process "cd job/model; yosys -ql design_prep.log design_prep.ys"
+SBY 10:42:48 [job] prep: finished (returncode=0)
+SBY 10:42:48 [job] smt2: starting process "cd job/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 10:42:49 [job] smt2: finished (returncode=0)
+SBY 10:42:49 [job] engine_0.basecase: starting process "cd job; yosys-smtbmc -s yices --presat --unroll --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 10:42:49 [job] engine_0.induction: starting process "cd job; yosys-smtbmc -s yices --presat --unroll -i --noprogress -t 2  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 10:42:49 [job] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 10:42:49 [job] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 10:42:50 [job] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 10:42:50 [job] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 10:42:51 [job] engine_0.induction: ##   0:00:01  Trying induction in step 2..
+SBY 10:42:51 [job] engine_0.basecase: ##   0:00:01  Checking assumptions in step 1..
+SBY 10:42:51 [job] engine_0.basecase: ##   0:00:01  Checking assertions in step 1..
+SBY 10:42:51 [job] engine_0.basecase: ##   0:00:01  Status: passed
+SBY 10:42:51 [job] engine_0.basecase: finished (returncode=0)
+SBY 10:42:51 [job] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 10:42:51 [job] engine_0.induction: ##   0:00:02  Trying induction in step 1..
+SBY 10:42:52 [job] engine_0.induction: ##   0:00:02  Trying induction in step 0..
+SBY 10:43:52 [job] engine_0.induction: ##   0:01:02  waiting for solver (1 minute)
+SBY 10:47:27 [job] Reached TIMEOUT (300 seconds). Terminating all subprocesses.
+SBY 10:47:27 [job] engine_0.induction: terminating process
+SBY 10:47:27 [job] summary: Elapsed clock time [H:MM:SS (secs)]: 0:05:01 (301)
+SBY 10:47:27 [job] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:26 (26)
+SBY 10:47:27 [job] summary: engine_0 (smtbmc --unroll yices) returned pass for basecase
+SBY 10:47:27 [job] summary: engine_0 did not produce any traces
+SBY 10:47:27 [job] DONE (TIMEOUT, rc=8)

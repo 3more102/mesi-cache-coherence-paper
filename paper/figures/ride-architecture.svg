@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">RIDE architecture and grant-time service</title>
+  <desc id="desc">A banked directory connects private MESI L1 caches through a message network. At grant time, the home bank serves requests for the same line that are already waiting before giving the updated line to the original requester.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#3c7686"/>
+    </marker>
+    <marker id="arrow-muted" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#6a7880"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #18252c; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #44545d; }
+      .panel-title { font-size: 23px; font-weight: 700; }
+      .label { font-size: 19px; font-weight: 700; }
+      .body { font-size: 16px; }
+      .small { font-size: 14px; fill: #44545d; }
+      .panel { fill: #ffffff; stroke: #d5dfe3; stroke-width: 2; rx: 18; }
+      .core { fill: #eef4f6; stroke: #6d8a95; stroke-width: 2; rx: 12; }
+      .plain { fill: #ffffff; stroke: #aab7bd; stroke-width: 1.7; rx: 12; }
+      .network { fill: #f3f5f6; stroke: #8d9aa0; stroke-width: 1.7; rx: 14; }
+      .bank { fill: #f8f7f1; stroke: #9da18d; stroke-width: 1.7; rx: 12; }
+      .home { fill: #e8f3f6; stroke: #3c7686; stroke-width: 2.5; rx: 12; }
+      .queue { fill: #e8f2e8; stroke: #44986d; stroke-width: 2; rx: 12; }
+      .rider { fill: #fff0e1; stroke: #bd742f; stroke-width: 2; rx: 12; }
+      .grant { fill: #e8f2e8; stroke: #44986d; stroke-width: 2; rx: 12; }
+      .arrow { fill: none; stroke: #3c7686; stroke-width: 2.8; marker-end: url(#arrow); }
+      .arrow-muted { fill: none; stroke: #6a7880; stroke-width: 2.2; marker-end: url(#arrow-muted); }
+      .divider { stroke: #d9e0e3; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#fbfcfc"/>
+  <text x="64" y="62" class="title">RIDE serves same-line requests at the home bank</text>
+  <text x="64" y="98" class="subtitle">The ordinary MESI transaction establishes a safe grant point; the bank then completes eligible waiters before returning ownership.</text>
+
+  <rect x="64" y="132" width="690" height="704" class="panel"/>
+  <text x="96" y="176" class="panel-title">Banked directory organization</text>
+  <text x="96" y="205" class="small">Private L1s miss independently; each line maps to one home bank.</text>
+
+  <rect x="96" y="232" width="132" height="116" class="core"/>
+  <text x="162" y="264" text-anchor="middle" class="label">Core 0</text>
+  <text x="162" y="292" text-anchor="middle" class="body">MESI L1</text>
+  <text x="162" y="318" text-anchor="middle" class="small">one miss · victim</text>
+
+  <rect x="248" y="232" width="132" height="116" class="core"/>
+  <text x="314" y="264" text-anchor="middle" class="label">Core 1</text>
+  <text x="314" y="292" text-anchor="middle" class="body">MESI L1</text>
+  <text x="314" y="318" text-anchor="middle" class="small">one miss · victim</text>
+
+  <rect x="400" y="232" width="132" height="116" class="core"/>
+  <text x="466" y="264" text-anchor="middle" class="label">Core 2</text>
+  <text x="466" y="292" text-anchor="middle" class="body">MESI L1</text>
+  <text x="466" y="318" text-anchor="middle" class="small">one miss · victim</text>
+
+  <rect x="552" y="232" width="132" height="116" class="core"/>
+  <text x="618" y="264" text-anchor="middle" class="label">Core P−1</text>
+  <text x="618" y="292" text-anchor="middle" class="body">MESI L1</text>
+  <text x="618" y="318" text-anchor="middle" class="small">one miss · victim</text>
+
+  <path d="M162 348 V380" class="arrow"/>
+  <path d="M314 348 V380" class="arrow"/>
+  <path d="M466 348 V380" class="arrow"/>
+  <path d="M618 348 V380" class="arrow"/>
+  <rect x="96" y="384" width="588" height="94" class="network"/>
+  <text x="390" y="419" text-anchor="middle" class="label">Message network</text>
+  <text x="390" y="448" text-anchor="middle" class="body">requests · probes · dirty replies · grants · unblocks</text>
+  <text x="390" y="468" text-anchor="middle" class="small">HOP cycles per traversal</text>
+
+  <path d="M184 478 V518" class="arrow-muted"/>
+  <path d="M390 478 V518" class="arrow"/>
+  <path d="M596 478 V518" class="arrow-muted"/>
+  <rect x="96" y="522" width="176" height="142" class="bank"/>
+  <text x="184" y="555" text-anchor="middle" class="label">Home bank 0</text>
+  <text x="184" y="584" text-anchor="middle" class="body">directory + data</text>
+  <text x="184" y="611" text-anchor="middle" class="small">one transaction</text>
+  <text x="184" y="635" text-anchor="middle" class="small">at a time</text>
+
+  <rect x="302" y="522" width="176" height="142" class="home"/>
+  <text x="390" y="555" text-anchor="middle" class="label">Home bank H(x)</text>
+  <text x="390" y="584" text-anchor="middle" class="body">arbiter · directory · data</text>
+  <text x="390" y="611" text-anchor="middle" class="small">same-line queue</text>
+  <text x="390" y="635" text-anchor="middle" class="small">RIDE at grant time</text>
+
+  <rect x="508" y="522" width="176" height="142" class="bank"/>
+  <text x="596" y="555" text-anchor="middle" class="label">Home bank B−1</text>
+  <text x="596" y="584" text-anchor="middle" class="body">directory + data</text>
+  <text x="596" y="611" text-anchor="middle" class="small">one transaction</text>
+  <text x="596" y="635" text-anchor="middle" class="small">at a time</text>
+
+  <rect x="112" y="704" width="594" height="88" class="plain"/>
+  <text x="136" y="738" class="label">Parallelism is retained</text>
+  <text x="136" y="764" class="body">Different banks serve misses concurrently.</text>
+  <text x="136" y="786" class="body">Each bank handles one active transaction.</text>
+
+  <rect x="786" y="132" width="750" height="704" class="panel"/>
+  <text x="818" y="176" class="panel-title">One store grant with ride-along service</text>
+
+  <rect x="830" y="204" width="660" height="118" class="home"/>
+  <text x="860" y="241" class="label">1 · MESI transaction for line x</text>
+  <text x="860" y="273" class="body">Core 0 wins GETM; probes finish and the home holds the newest data.</text>
+  <text x="860" y="299" class="small">Other cores' requests for x may already be queued at this bank.</text>
+
+  <path d="M1160 322 V360" class="arrow"/>
+  <rect x="830" y="364" width="660" height="118" class="queue"/>
+  <text x="860" y="402" class="label">2 · Freeze the eligible rider set</text>
+  <text x="860" y="434" class="body">Serve only same-line requests already waiting on the first grant cycle.</text>
+  <text x="860" y="460" class="small">At most P−1 riders; later arrivals cannot extend this grant.</text>
+
+  <path d="M1160 482 V516 H1000 V538" class="arrow"/>
+  <rect x="846" y="542" width="300" height="132" class="rider"/>
+  <text x="872" y="578" class="label">3 · GETS rider</text>
+  <text x="872" y="610" class="body">Returns current data</text>
+  <text x="872" y="638" class="small">without allocating an L1 copy</text>
+
+  <path d="M1146 608 H1176" class="arrow"/>
+  <rect x="1182" y="542" width="300" height="132" class="rider"/>
+  <text x="1208" y="578" class="label">4 · GETM rider</text>
+  <text x="1208" y="610" class="body">Merges its word store at home</text>
+  <text x="1208" y="638" class="small">without allocating an L1 copy</text>
+
+  <path d="M1332 674 V706" class="arrow"/>
+  <rect x="830" y="710" width="660" height="82" class="grant"/>
+  <text x="860" y="744" class="label">5 · Original requester receives M last</text>
+  <text x="860" y="772" class="body">Its granted line includes every earlier rider store.</text>
+
+  <text x="96" y="862" class="small">For a GETS winner, queued GETS requests may receive S copies; the original E grant becomes shared. Schematic, not to scale.</text>
+</svg>

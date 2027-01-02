@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-labelledby="title desc">
+  <title id="title">Bounded line-session service at a home bank</title>
+  <desc id="desc">A home bank performs ordinary MESI lookup and invalidation, then serves same-line requests already waiting at grant. Optional sessions serve later same-line requests until a budget, idle limit, or competing line closes the session.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#3C7686"/>
+    </marker>
+    <marker id="arrow-muted" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#666666"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #18252c; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #44545d; }
+      .section { font-size: 19px; font-weight: 700; }
+      .label { font-size: 15px; font-weight: 700; }
+      .body { font-size: 14px; }
+      .small { font-size: 12px; fill: #44545d; }
+      .state { fill: #e8f3f6; stroke: #3c7686; stroke-width: 2; rx: 12; }
+      .active { fill: #e8f2e8; stroke: #44986d; stroke-width: 2; rx: 12; }
+      .session { fill: #f2f4d7; stroke: #a3a537; stroke-width: 2; rx: 12; }
+      .warn { fill: #fff0e1; stroke: #ab6821; stroke-width: 2; rx: 12; }
+      .plain { fill: #ffffff; stroke: #aab5bb; stroke-width: 1.5; rx: 10; }
+      .arrow { fill: none; stroke: #3c7686; stroke-width: 2.5; marker-end: url(#arrow); }
+      .arrow-dash { fill: none; stroke: #666666; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#arrow-muted); }
+      .divider { stroke: #d9e0e3; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1440" height="920" fill="#ffffff"/>
+  <text x="64" y="64" class="title">Bounded line sessions reuse a queued grant</text>
+  <text x="64" y="96" class="subtitle">V2 preserves the MESI acquisition path, then completes eligible same-line requests at home without allocating another private copy.</text>
+
+  <rect x="64" y="128" width="1312" height="82" class="plain"/>
+  <text x="92" y="160" class="section">Requests waiting at the home bank</text>
+  <text x="92" y="187" class="body">One rotating-arbitration winner starts a transaction. Other requests remain queued and are eligible only if they name the active line and satisfy the request-type policy.</text>
+
+  <text x="64" y="258" class="section">Normal MESI transaction</text>
+  <rect x="64" y="282" width="180" height="88" class="state"/>
+  <text x="154" y="318" text-anchor="middle" class="label">IDLE → LOOKUP</text>
+  <text x="154" y="343" text-anchor="middle" class="small">select request; read tag</text>
+
+  <rect x="300" y="282" width="190" height="88" class="state"/>
+  <text x="395" y="318" text-anchor="middle" class="label">PROBE / ACK</text>
+  <text x="395" y="343" text-anchor="middle" class="small">invalidate or downgrade</text>
+
+  <rect x="546" y="282" width="190" height="88" class="state"/>
+  <text x="641" y="318" text-anchor="middle" class="label">MEMORY (if needed)</text>
+  <text x="641" y="343" text-anchor="middle" class="small">use forwarded dirty data</text>
+
+  <rect x="792" y="282" width="180" height="88" class="active"/>
+  <text x="882" y="318" text-anchor="middle" class="label">GRANT DUE</text>
+  <text x="882" y="343" text-anchor="middle" class="small">home holds newest data</text>
+
+  <path d="M244 326 H292" class="arrow"/>
+  <path d="M490 326 H538" class="arrow"/>
+  <path d="M736 326 H784" class="arrow"/>
+  <text x="515" y="270" text-anchor="middle" class="small">when no probe targets</text>
+  <text x="758" y="270" text-anchor="middle" class="small">or after ACK</text>
+
+  <rect x="1030" y="264" width="346" height="124" class="active"/>
+  <text x="1054" y="296" class="label">Eligible same-line waiters?</text>
+  <text x="1054" y="324" class="body">Freeze the rider set on the first grant cycle.</text>
+  <text x="1054" y="350" class="body">Serve one eligible request per cycle; requester goes last.</text>
+  <text x="1054" y="374" class="small">No later arrival can extend this grant's rider set.</text>
+  <path d="M972 326 H1022" class="arrow"/>
+
+  <line x1="64" y1="430" x2="1376" y2="430" class="divider"/>
+  <text x="64" y="474" class="section">Optional bounded session (SESSION &gt; 0)</text>
+
+  <rect x="64" y="504" width="260" height="126" class="session"/>
+  <text x="194" y="538" text-anchor="middle" class="label">RIDE at GRANT</text>
+  <text x="194" y="566" text-anchor="middle" class="body">A store rider joins the active line.</text>
+  <text x="194" y="590" text-anchor="middle" class="body">The requester can complete at home.</text>
+  <text x="194" y="614" text-anchor="middle" class="small">Directory records no private owner.</text>
+
+  <rect x="390" y="504" width="260" height="126" class="session"/>
+  <text x="520" y="538" text-anchor="middle" class="label">OPEN</text>
+  <text x="520" y="566" text-anchor="middle" class="body">Later same-line requests can join</text>
+  <text x="520" y="590" text-anchor="middle" class="body">in rounds, one request per cycle.</text>
+  <text x="520" y="614" text-anchor="middle" class="small">Stores update the outgoing line data.</text>
+
+  <rect x="716" y="504" width="286" height="126" class="warn"/>
+  <text x="859" y="538" text-anchor="middle" class="label">Close conditions</text>
+  <text x="740" y="566" class="body">• session cycle budget expires</text>
+  <text x="740" y="590" class="body">• idle LINGER budget expires</text>
+  <text x="740" y="614" class="body">• a different-line request waits</text>
+
+  <rect x="1068" y="504" width="308" height="126" class="plain"/>
+  <text x="1222" y="538" text-anchor="middle" class="label">Handover is store-only</text>
+  <text x="1092" y="566" class="body">If another line waits, the last same-line</text>
+  <text x="1092" y="590" class="body">GETM may receive M. Otherwise the bank</text>
+  <text x="1092" y="614" class="body">closes the session and resumes arbitration.</text>
+
+  <path d="M324 567 H382" class="arrow"/>
+  <path d="M650 567 H708" class="arrow"/>
+  <path d="M1002 567 H1060" class="arrow"/>
+  <path d="M520 504 C520 456 520 456 520 378" class="arrow-dash"/>
+  <text x="536" y="462" class="small">repeat while open and eligible</text>
+  <path d="M859 630 C859 670 520 670 520 638" class="arrow-dash"/>
+  <text x="700" y="693" class="small">if session remains active and no close condition holds</text>
+
+  <line x1="64" y1="722" x2="1376" y2="722" class="divider"/>
+  <text x="64" y="764" class="section">Response semantics</text>
+  <rect x="64" y="786" width="620" height="96" class="plain"/>
+  <text x="90" y="820" class="label">Riders</text>
+  <text x="90" y="848" class="body">GETS receives data without a copy; GETM applies its word store at home without a copy.</text>
+  <text x="90" y="870" class="small">The latest data stays at the home bank until a later ownership grant.</text>
+  <rect x="724" y="786" width="652" height="96" class="plain"/>
+  <text x="750" y="820" class="label">Invariant and scope</text>
+  <text x="750" y="848" class="body">While OPEN, the home bank holds the line and no private cache owns it.</text>
+  <text x="750" y="870" class="small">V2 session proofs and full performance coverage are still in progress.</text>
+</svg>

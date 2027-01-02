@@ -45,6 +45,15 @@ response/service timing, reset cancellations and event conservation.
 Run `bash reproduce_cycle_ledger.sh`; original paper results and RTL are
 unchanged. This is synthetic simulation evidence, not processor timing.
 
+## Directory coherence for 2 to 32 cores
+
+[platform/directory](platform/directory/README.md) adds a banked directory
+MESI in which misses overlap, a snooping control whose caches hit in
+parallel, and ride-along service for contended lines. It has inductive proofs at fixed
+sizes, fault injection, a measured sweep, FPGA routing and ASIC layout
+scripts. `bash regress.sh` replays its simulations. Open items are in the
+[research backlog](research/BACKLOG.md).
+
 ## Follow-up: paced arrivals
 
 The [paced-write supplement](reproduction/pacing/README.md) adds a 60-condition

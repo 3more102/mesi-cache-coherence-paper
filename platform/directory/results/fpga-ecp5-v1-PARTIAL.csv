@@ -1,0 +1,15 @@
+design,seeds_done,lut4,ff,bram,fmax_mid_MHz,fmax_min,fmax_max
+directory_p2,3,2301,658,0,92.58,91.96,95.08
+directory_p4,3,4449,1058,0,72.38,71.15,72.81
+directory_p8,3,9505,1888,0,42.74,41.36,43.09
+directory_ride_p2,3,2183,658,0,93.47,92.11,93.47
+directory_ride_p4,3,4834,1058,0,66.84,65.81,68.15
+directory_ride_p8,3,9776,1888,0,43.63,43.43,43.87
+snoop_parallel_p16,3,9137,2126,0,26.22,26.13,26.59
+snoop_parallel_p2,3,1868,496,0,79.47,78.98,79.5
+snoop_parallel_p4,3,2655,730,0,58.42,57.15,60.67
+snoop_parallel_p8,3,4736,1196,0,34.82,34.35,36.34
+snoop_serial_p16,3,6561,1866,0,12.02,11.72,12.15
+snoop_serial_p2,3,2075,496,0,76.06,72.2,77.5
+snoop_serial_p4,3,3365,694,0,50.62,44.88,53.5
+snoop_serial_p8,3,4431,1086,0,33.52,32.52,33.8

@@ -1,0 +1,35 @@
+SBY 20:42:09 [job] Removing directory '/tmp/b32/job'.
+SBY 20:42:09 [job] Copy '/tmp/b32/design.sv' to '/tmp/b32/job/src/design.sv'.
+SBY 20:42:10 [job] engine_0: smtbmc --unroll yices
+SBY 20:42:10 [job] base: starting process "cd job/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:43:06 [job] base: finished (returncode=0)
+SBY 20:43:06 [job] prep: starting process "cd job/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:43:15 [job] prep: finished (returncode=0)
+SBY 20:43:15 [job] smt2: starting process "cd job/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 20:43:16 [job] smt2: finished (returncode=0)
+SBY 20:43:16 [job] engine_0.basecase: starting process "cd job; yosys-smtbmc -s yices --presat --unroll --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 20:43:16 [job] engine_0.induction: starting process "cd job; yosys-smtbmc -s yices --presat --unroll -i --noprogress -t 2  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 20:43:16 [job] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 20:43:16 [job] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 20:43:18 [job] engine_0.basecase: ##   0:00:01  Checking assumptions in step 0..
+SBY 20:43:18 [job] engine_0.basecase: ##   0:00:01  Checking assertions in step 0..
+SBY 20:43:18 [job] engine_0.induction: ##   0:00:02  Trying induction in step 2..
+SBY 20:43:19 [job] engine_0.basecase: ##   0:00:03  Checking assumptions in step 1..
+SBY 20:43:19 [job] engine_0.basecase: ##   0:00:03  Checking assertions in step 1..
+SBY 20:43:19 [job] engine_0.induction: ##   0:00:03  Trying induction in step 1..
+SBY 20:43:19 [job] engine_0.basecase: ##   0:00:03  Status: passed
+SBY 20:43:20 [job] engine_0.basecase: finished (returncode=0)
+SBY 20:43:20 [job] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 20:43:20 [job] engine_0.induction: ##   0:00:04  Trying induction in step 0..
+SBY 20:44:20 [job] engine_0.induction: ##   0:01:04  waiting for solver (1 minute)
+SBY 20:48:20 [job] engine_0.induction: ##   0:05:04  waiting for solver (5 minutes)
+SBY 20:53:21 [job] engine_0.induction: ##   0:10:04  waiting for solver (10 minutes)
+SBY 20:58:21 [job] engine_0.induction: ##   0:15:04  waiting for solver (15 minutes)
+SBY 21:13:21 [job] engine_0.induction: ##   0:30:04  waiting for solver (30 minutes)
+SBY 21:38:51 [job] Reached TIMEOUT (3400 seconds). Terminating all subprocesses.
+SBY 21:38:51 [job] engine_0.induction: terminating process
+SBY 21:38:51 [job] summary: Elapsed clock time [H:MM:SS (secs)]: 0:56:41 (3401)
+SBY 21:38:51 [job] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:33 (33)
+SBY 21:38:51 [job] summary: engine_0 (smtbmc --unroll yices) returned pass for basecase
+SBY 21:38:51 [job] summary: engine_0 did not produce any traces
+SBY 21:38:51 [job] DONE (TIMEOUT, rc=8)

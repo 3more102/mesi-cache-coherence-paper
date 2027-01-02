@@ -1,0 +1,83 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `mesi_directory'. Setting top module to mesi_directory.
+
+2.1. Analyzing design hierarchy..
+Top module:  \mesi_directory
+
+2.2. Analyzing design hierarchy..
+Top module:  \mesi_directory
+Removed 0 unused modules.
+Module mesi_directory directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== mesi_directory ===
+
+   Number of wires:              18848
+   Number of wire bits:          52175
+   Number of public wires:        4263
+   Number of public wire bits:   18422
+   Number of ports:                  6
+   Number of port bits:            130
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              19138
+     $add                          368
+     $and                         1036
+     $anyconst                       1
+     $anyinit                      678
+     $assert                      2320
+     $assume                         2
+     $eq                          1022
+     $ff                          3001
+     $ge                            65
+     $gt                            32
+     $le                           132
+     $logic_and                   3824
+     $logic_not                   1856
+     $logic_or                     592
+     $lt                            34
+     $mul                           32
+     $mux                         2913
+     $ne                           122
+     $neg                            4
+     $not                          179
+     $or                           233
+     $pmux                           8
+     $reduce_and                   105
+     $reduce_bool                  243
+     $reduce_or                    110
+     $scopeinfo                     33
+     $shift                          8
+     $shiftx                        46
+     $shl                            4
+     $sub                          135
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module mesi_directory.
+
+End of script. Logfile hash: a8e6c58edf, CPU: user 2.16s system 0.21s, MEM: 68.85 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 51% 2x write_smt2 (0 sec), 42% 2x read_rtlil (0 sec), ...

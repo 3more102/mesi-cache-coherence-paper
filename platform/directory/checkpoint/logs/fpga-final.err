@@ -1,0 +1,20 @@
+snoop_serial_p2 done
+snoop_parallel_p2 done
+directory_p2 done
+directory_ride_p2 done
+snoop_serial_p4 done
+snoop_parallel_p4 done
+directory_p4 done
+directory_ride_p4 done
+snoop_serial_p8 done
+snoop_parallel_p8 done
+directory_p8 done
+directory_ride_p8 done
+snoop_serial_p16 done
+snoop_parallel_p16 done
+directory_p16 done
+directory_ride_p16 done
+
+real	61m56.384s
+user	37m41.236s
+sys	0m52.241s
