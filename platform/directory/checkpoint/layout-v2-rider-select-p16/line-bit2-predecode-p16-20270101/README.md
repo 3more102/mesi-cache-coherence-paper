@@ -1,6 +1,6 @@
 # P16 line-bit predecode candidate — WIP
 
-**The physical route is in progress; do not rerun it while active.** This isolated candidate changes the
+**The replacement physical route completed with exit code 0.** This isolated candidate changes the
 measured `g_bank[3].bank.line[2]` comparison on the critical path to
 `req_ready[1]`. Instead of recomputing that equality from the binary `line[2]`
 state, each bank keeps a two-bit one-hot copy, updated on reset and whenever
@@ -69,14 +69,17 @@ path, area, utilization, routed wire, power, and final DRT only from the
 completed rerun's final outputs. This one-corner flow is not LVS or foundry
 signoff.
 
-## Replacement route progress
+## Completed replacement route
 
 After checking that no OpenROAD process was running, one replacement attempt
 was started with output directed to the persistent `/mesi` checkout. Its
-latest immutable progress snapshot is in
-`../line-bit2-predecode-rerun-20270102/progress-snapshot-drt-opt3-90pct-20270102/`.
-At capture, detailed-route optimization iteration 3 was 90% complete and the
-log reported 1,477 violations. Earlier iteration-1 and iteration-2 snapshots
-and the 10% iteration-3 snapshot remain available separately. All counts are
-intermediate routing data, not final DRC. The replacement route remains
-active; no final timing, area, power, or DRT result is claimed.
+final results and route artifacts are archived in
+`../line-bit2-predecode-rerun-20270102/`. Detailed routing completed with zero
+violations and an empty final `drc.rpt`. Setup WNS is −0.795885 ns, hold WNS
+is +0.020135 ns, area is 53,446 µm², total routed wire is 823,868 µm, and
+vectorless total power is 44.99471 mW. The candidate misses the 1.2 ns target;
+the final critical path is `g_core[10].l1.out_line[3]` to
+`g_core[7].l1.cache[0][6]`. Full measurements, reproduction command, and
+comparison with prior P16 results are in the rerun archive README and
+`summary.csv`. Earlier progress snapshots remain preserved separately; their
+violation counts are intermediate and are not final DRC results.

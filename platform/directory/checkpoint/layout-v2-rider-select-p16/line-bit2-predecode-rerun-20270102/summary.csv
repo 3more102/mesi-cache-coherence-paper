@@ -1,0 +1,2 @@
+run,source_commit,dir_bank_sha256,ports,target_period_ns,exit_code,final_drt_violations,setup_wns_ns,hold_wns_ns,slack_adjusted_period_ns,slack_adjusted_fmax_mhz,area_um2,utilization_pct,total_wire_um,total_vias,dynamic_power_mw,leakage_power_mw,total_power_mw,drc_report_bytes
+line-bit2-predecode-rerun-20270102,d6c94373d7f22785f293ef6f6c51215240c83cad,c618dd14645ee40ddb9f5f50881fe1a7b78e81797bb929555882534d2bc1ade6,16,1.2,0,0,-0.795885135574,0.020134838241,1.995885135574,501.030836984,53446,66,823868,291406,43.76773,1.226975,44.99471,0
