@@ -21,10 +21,21 @@ Validation passed before routing:
   suites.
 - `python3 formal/progress_mutants.py` detected all 10 progress mutations.
 
-The physical route is launched separately only after these checks pass.
+The single matched P16 physical-flow job has started. At the latest inspection,
+OpenROAD was active in resizing before detailed-route progress; no final
+timing, area, power, or routing result is available. Do not restart or
+duplicate this run.
 
-If validation passes, run one matched P16 core-only route with the same
-Nangate45 setup (1.2 ns, 55% requested utilization, one job and thread). Save
-the result under
+Exact command:
+
+```sh
+python3 platform/directory/checkpoint/v2-wip/layout.py \
+  --pdk /opt/pdk --openroad /opt/or/usr/bin/openroad \
+  --out /mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/priority-factor-rerun-20270102 \
+  --jobs 1 --threads 1 --ports 16 --period 1.2 --util 55 \
+  --core-only --only directory_session_p16
+```
+
+The persistent output is under
 `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/priority-factor-rerun-20270102/`.
 Do not treat intermediate routing counts as final DRC.
