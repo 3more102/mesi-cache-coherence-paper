@@ -9,9 +9,10 @@ The byte-identical 207-case replay, session/data/policy mutation suites,
 10/10 bounded-progress mutations, and 524,280 selector-equivalence cases
 across widths 1–16 passed. One matched P16 physical-flow job is active at
 `/mesi/platform/directory/checkpoint/layout-v2-rider-select-p16/priority-factor-rerun-20270102/`.
-At latest inspection, OpenROAD was still in resizing before detailed-route
-progress. No timing, area, power, or DRT result is available; do not restart
-or duplicate the run.
+At latest inspection, OpenROAD was in detailed-route optimization iteration
+0 at 40%, reporting 2,816 intermediate violations. This is not final DRC;
+there is no final timing, area, power, or routing result. Do not restart or
+duplicate the run.
 
 The isolated README has the exact command and parameters. The final route,
 if completed, must be archived separately and compared against the completed
